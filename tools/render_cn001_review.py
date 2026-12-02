@@ -172,7 +172,7 @@ def main():
         "source_url": SOURCE, "voice_rights_url": VOICE_RIGHTS, "voice_preset": "Anh Khôi" if model is not None else None,
         "music": "Original synthesized waveforms" if model is not None else None,
         "visuals": "Original educational diagrams, no native screen captures",
-        "voice_over_music_db": round(voice_over_music_db, 2) if voice_over_music_db is not None else None,
+        "voice_over_music_db": round(float(voice_over_music_db), 2) if voice_over_music_db is not None else None,
         "sha256": hashlib.sha256(output.read_bytes()).hexdigest(), "ffprobe": info,
         "published_original": "https://www.tiktok.com/@goccongnghetienich/video/7709342773861780744",
         "status": "visual_only" if options.visuals_only else "review_only",
