@@ -5,6 +5,7 @@ import hashlib
 import json
 import subprocess
 import tempfile
+import textwrap
 import wave
 from pathlib import Path
 
@@ -110,7 +111,20 @@ def music_track(duration):
     return samples
 
 def timestamp(seconds):
-    return f"00:{seconds//60:02d}:{seconds%60:02d},000"
+    milliseconds = round(seconds * 1000)
+    minutes, remainder = divmod(milliseconds, 60000)
+    whole, fraction = divmod(remainder, 1000)
+    return f"{minutes//60:02d}:{minutes%60:02d}:{whole:02d},{fraction:03d}"
+
+def caption_cues(line, start, end):
+    lines = textwrap.wrap(line, width=38, break_long_words=False, break_on_hyphens=False)
+    blocks = ["\n".join(lines[i:i+2]) for i in range(0, len(lines), 2)]
+    weights = [len(block) for block in blocks]
+    elapsed = start
+    for i, block in enumerate(blocks):
+        following = end if i == len(blocks)-1 else elapsed + (end-start) * weights[i] / sum(weights)
+        yield elapsed, following, block
+        elapsed = following
 
 def main():
     args = argparse.ArgumentParser()
@@ -142,12 +156,15 @@ def main():
             ffmpeg("-loop", 1, "-framerate", FPS, "-i", picture_path, "-frames:v", seconds*FPS,
                    "-vf", f"scale=1440:2560,zoompan=z='1+0.012*on/{seconds*FPS}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s={WIDTH}x{HEIGHT}:fps={FPS}",
                    "-threads", 2, "-pix_fmt", "yuv420p", "-c:v", "libx264", "-preset", "ultrafast", "-crf", 22, clip)
-            captions.append(f"{i+1}\n{timestamp(elapsed)} --> {timestamp(elapsed+seconds)}\n{line}\n")
+            cue_start, cue_end = elapsed, elapsed+seconds
             if model is not None:
                 voice = read_voice(model, line, seconds)
                 offset = round((elapsed+.18)*RATE)
                 track[offset:offset+len(voice)] = voice
                 active_voice[offset:offset+len(voice)] = True
+                cue_start, cue_end = offset/RATE, (offset+len(voice))/RATE
+            for start, end, block in caption_cues(line, cue_start, cue_end):
+                captions.append(f"{len(captions)+1}\n{timestamp(start)} --> {timestamp(end)}\n{block}\n")
             elapsed += seconds
 
         (scratch/"clips.txt").write_text("\n".join(clips)+"\n", encoding="utf-8")
