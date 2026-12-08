@@ -1,0 +1,14 @@
+{
+  "status": "review_only",
+  "published": false,
+  "source_sha256": "42620a439e3618a0e0b4138270ac979eaf57d0ed6a7c4196d93a05f1779e4525",
+  "output_sha256": "a50a8b1182197bdbfc15c6c402d7a61301eb121972ce59c1dac497f4d9d26172",
+  "duration": "58.000000",
+  "subtitle_cues": 13,
+  "audio": "copied unchanged from existing Anh Khoi source",
+  "full_decode": "PASS",
+  "source": "Existing native Windows review clip; no new filming claim",
+  "remaining": "Final editorial review; source footage rights evidence remains required before publication",
+  "audio_packet_md5": "MD5=a22b742c9b164272cf55861367cb90cb",
+  "audio_unchanged_verified": true
+}
