@@ -1,0 +1,15 @@
+{
+  "approval": "owner-approved-december-8-exact-two-revisions",
+  "files": {
+    "startup": {
+      "parts": 32,
+      "bytes": 1687777,
+      "sha256": "a50a8b1182197bdbfc15c6c402d7a61301eb121972ce59c1dac497f4d9d26172"
+    },
+    "snip": {
+      "parts": 33,
+      "bytes": 1775770,
+      "sha256": "459bdfa2bb36025394316ff70808db47384ae23d2603aba2b42ee6d96f3b9946"
+    }
+  }
+}
