@@ -1,0 +1,36 @@
+name: CN001 captioned review artifact
+on:
+  push:
+    paths:
+      - '.github/workflows/cn001-captioned-review.yml'
+      - 'tools/burn_cn001_review_captions.py'
+permissions:
+  actions: read
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: cn001-58s-review-only
+          run-id: '47661105537'
+          github-token: ${{ github.token }}
+          path: cn001-source
+      - name: Verify local encoding dependencies
+        run: |
+          command -v ffmpeg
+          command -v ffprobe
+          test -r /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf
+      - name: Burn captions and verify AAC packet identity
+        run: python tools/burn_cn001_review_captions.py cn001-source review-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cn001-captioned-review-only
+          path: review-output/
+          if-no-files-found: error
+          retention-days: 14
