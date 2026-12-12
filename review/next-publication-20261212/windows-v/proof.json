@@ -1,0 +1,45 @@
+{
+  "id": "WINDOWS_V",
+  "status": "review_only",
+  "approvedForPublication": false,
+  "approvedForBuffer": false,
+  "sourceCommit": "9f1c33c68efeff2fc4e496c794534ae6f1170986",
+  "sourceSha256": "95fbb83da4c56892fe81b36d202e7b7c8d390f0c8c56aeef6bfde4c9d069ff3f",
+  "verifiedSourceAudioMd5": "MD5=19effb4009c93d76630ec61e5f1535ab",
+  "audioPacketHashUnchanged": "SHA256=e6ff777d219600e2650c2c94d3019a34f26e3652c67eee5026c7d5f74997b21d",
+  "narrationSource": "https://github.com/haidtbasaomh-blip/tiktok-cong-nghe-media/actions/runs/44905430563",
+  "subtitleSha256": "a3b654e981494c8e720cd463477b1757aa67cdc9ba382cebc146e46da93443e1",
+  "sha256": "5b6ba93ae8a0ccee8c908d1faa32987b295f1a6ce3e0b4ff228336a86a23ee4b",
+  "framesDecoded": 1740,
+  "scenes": 8,
+  "captionsBurnedIn": true,
+  "visualSource": "original diagrams with sample text; no Windows screenshots",
+  "sourceReference": "https://support.microsoft.com/vi-vn/windows/apps/using-the-clipboard",
+  "remainingReview": [
+    "phone listening",
+    "TikTok overlay safe area",
+    "owner approval for final SHA"
+  ],
+  "ffprobe": {
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 720,
+        "height": 1280,
+        "avg_frame_rate": "30/1",
+        "nb_frames": "1740"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "2720"
+      }
+    ],
+    "format": {
+      "duration": "58.000000"
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "WIN11_05_STORAGE_TEMPORARY_FILES",
+  "status": "review_only",
+  "approvedForPublication": false,
+  "approvedForBuffer": false,
+  "sourceCommit": "9f1c33c68efeff2fc4e496c794534ae6f1170986",
+  "sourceSha256": "4f114d2e101aafb887025c1932521fe089d3b9de820c6f083d54a1b919969b62",
+  "subtitleSha256": "477cb2d17f04625db6201e59fef9bdb068b8fea793e50d752b7ca8bf3b57beec",
+  "sha256": "f983d5d1d2786ec49f351577be7d3ced98935bee71cc8db2419f7671baf958a6",
+  "audioPacketHashUnchanged": "SHA256=80219a231e31a11dcae7110069e50f5295f3569ddd09db7dbdd75b3bb922a4f5",
+  "framesDecoded": 1740,
+  "scenes": 5,
+  "captionsBurnedIn": true,
+  "visualSource": "original self-drawn diagrams; no Windows screenshots",
+  "sourceReference": "https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/storage-settings-in-windows",
+  "remainingReview": [
+    "phone listening",
+    "TikTok overlay safe area",
+    "owner approval for final SHA"
+  ],
+  "ffprobe": {
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 720,
+        "height": 1280,
+        "avg_frame_rate": "30/1",
+        "nb_frames": "1740"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "2720"
+      }
+    ],
+    "format": {
+      "duration": "58.000000"
+    }
+  }
+}
