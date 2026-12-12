@@ -80,8 +80,8 @@ def wrap(draw, message, text_font, width):
     return result
 
 
-def scene(index, caption, path):
-    title, items = SCENES[index]
+def scene(index, caption, path, scenes, caption_top):
+    title, items = scenes[index]
     bg, light, teal, ink = "#111b2a", "#ecf5f6", "#64d9c0", "#132333"
     im = Image.new("RGB", (720, 1280), bg)
     d = ImageDraw.Draw(im)
@@ -98,29 +98,30 @@ def scene(index, caption, path):
         if d.textlength(item, font=item_font) > 445:
             raise ValueError("Step text exceeds card width")
         d.text((144, y + 44), item, anchor="lm", font=item_font, fill=ink)
-    for i in range(len(SCENES)):
-        x = 60 + i * 110
-        d.rounded_rectangle((x, 676, x + 96, 684), radius=4, fill=teal if i <= index else "#36505e")
+    step = 550 // len(scenes)
+    for i in range(len(scenes)):
+        x = 60 + i * step
+        d.rounded_rectangle((x, 676, x + step - 14, 684), radius=4, fill=teal if i <= index else "#36505e")
     subtitle_font = font(26)
     lines = wrap(d, caption, subtitle_font, 496)
     if len(lines) > 5:
         raise ValueError("Caption exceeds the layout")
-    d.rounded_rectangle((60, 730, 610, 785 + 39 * len(lines)), radius=18, fill="#233746")
+    d.rounded_rectangle((60, caption_top, 610, caption_top + 55 + 39 * len(lines)), radius=18, fill="#233746")
     for i, line in enumerate(lines):
-        d.text((82, 754 + 39 * i), line, font=subtitle_font, fill=light)
+        d.text((82, caption_top + 24 + 39 * i), line, font=subtitle_font, fill=light)
     im.save(path)
 
 
-def render(source, cues, output):
+def render(source, cues, output, *, stem=STEM, boundaries=BOUNDARIES, scenes=SCENES, caption_top=730):
     output.mkdir(parents=True, exist_ok=True)
-    video = (output / f"{STEM}_58_GIAY_SO_DO_CHO_DUYET.mp4").resolve()
+    video = (output / f"{stem}_58_GIAY_SO_DO_CHO_DUYET.mp4").resolve()
     with tempfile.TemporaryDirectory() as tmp:
         chunks = []
         for i, cue in enumerate(cues):
             image = output / f"scene-{i + 1:02}.png"
-            scene(i, cue, image)
+            scene(i, cue, image, scenes, caption_top)
             clip = Path(tmp) / f"scene-{i + 1:02}.mp4"
-            frames = (BOUNDARIES[i + 1] - BOUNDARIES[i]) * 30
+            frames = round((boundaries[i + 1] - boundaries[i]) * 30)
             ffmpeg("-loop", 1, "-framerate", 30, "-i", image, "-frames:v", frames,
                    "-an", "-c:v", "libx264", "-preset", "fast", "-crf", 19,
                    "-threads", 2, "-pix_fmt", "yuv420p", clip)
