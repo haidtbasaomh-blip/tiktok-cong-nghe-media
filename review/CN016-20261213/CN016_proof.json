@@ -1,0 +1,36 @@
+{
+  "source_url": "https://support.google.com/android/answer/9079661?hl=vi",
+  "voice_rights_url": "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo#-usage-rights--licensing-faq",
+  "voice_preset": "Anh Khôi",
+  "music": "Original synthesized waveforms",
+  "visuals": "Original educational diagrams, no native screen captures",
+  "captions_burned": true,
+  "caption_count": 16,
+  "voice_over_music_db": 37.7,
+  "sha256": "9e2a120c9e14e7a983ac83056b4a203fa9481cd2c0eb5d215d465fcaca0c3f63",
+  "ffprobe": {
+    "programs": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 720,
+        "height": 1280,
+        "avg_frame_rate": "30/1"
+      },
+      {
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0"
+      }
+    ],
+    "format": {
+      "duration": "58.000000"
+    }
+  },
+  "published_original": null,
+  "status": "review_only",
+  "publish_ready": false,
+  "PUBLISH_ENABLED": false,
+  "DRY_RUN": true,
+  "human_qa": false,
+  "human_approved": false
+}
