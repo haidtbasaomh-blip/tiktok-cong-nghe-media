@@ -1,0 +1,75 @@
+1
+00:00:00,180 --> 00:00:03,022
+Thông báo quá nhiều? Hãy chỉnh
+đúng ứng dụng đang làm phiền,
+
+2
+00:00:03,022 --> 00:00:03,922
+thay vì tắt tất cả.
+
+3
+00:00:06,180 --> 00:00:09,440
+Trên Android, mở Cài đặt, rồi tìm
+Thông báo và Thông báo ứng
+
+4
+00:00:09,440 --> 00:00:11,288
+dụng. Tên mục có thể khác tùy
+máy.
+
+5
+00:00:14,180 --> 00:00:16,738
+Xem danh sách ứng dụng gửi
+thông báo gần đây. Chọn đúng
+
+6
+00:00:16,738 --> 00:00:19,529
+ứng dụng bạn muốn điều chỉnh,
+đừng chỉ đoán theo biểu tượng.
+
+7
+00:00:23,180 --> 00:00:26,345
+Nếu máy và ứng dụng có các loại
+thông báo riêng, xem từng loại
+
+8
+00:00:26,345 --> 00:00:29,153
+rồi tắt phần quảng bá không
+cần. Đọc tên trước khi đổi.
+
+9
+00:00:32,180 --> 00:00:35,396
+Với loại thông báo có lựa chọn
+Im lặng, bạn có thể giữ thông
+
+10
+00:00:35,396 --> 00:00:38,612
+báo mà giảm âm thanh. Cách
+hiển thị còn tùy phiên bản và cài
+
+11
+00:00:38,612 --> 00:00:38,826
+đặt.
+
+12
+00:00:42,180 --> 00:00:45,358
+Cân nhắc giữ cảnh báo bảo mật,
+liên lạc và thông báo giao dịch
+
+13
+00:00:45,358 --> 00:00:48,279
+bạn cần theo dõi. Không tắt
+toàn bộ một ứng dụng khi chưa
+
+14
+00:00:48,279 --> 00:00:48,945
+rõ ảnh hưởng.
+
+15
+00:00:52,180 --> 00:00:55,389
+Chờ thông báo mới để kiểm tra.
+Nếu thiếu thông tin quan trọng,
+
+16
+00:00:55,389 --> 00:00:56,942
+mở lại mục vừa đổi và bật lại.
