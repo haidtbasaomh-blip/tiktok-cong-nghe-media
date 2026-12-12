@@ -1,0 +1,36 @@
+{
+  "channel": "@goccongnghetienich",
+  "bufferChannelId": "6afc3e6dece6dfde5ff63448",
+  "status": "awaiting_owner_approval",
+  "PUBLISH_ENABLED": false,
+  "DRY_RUN": true,
+  "approvedForPublication": false,
+  "remainingReview": [
+    "Owner approval of the diagram format and exact MP4",
+    "Phone listening",
+    "TikTok overlay review",
+    "Final channel duplicate and quota check before publishing"
+  ],
+  "videos": [
+    {
+      "id": "WINDOWS_V",
+      "title": "Windows + V — chọn lại nội dung đã sao chép",
+      "sha256": "5b6ba93ae8a0ccee8c908d1faa32987b295f1a6ce3e0b4ff228336a86a23ee4b",
+      "runId": 48904795639,
+      "artifactId": 16586006010,
+      "caption": "Windows + V: chọn lại đoạn đã sao chép trong lịch sử bảng tạm. Video dùng sơ đồ minh họa và dữ liệu mẫu. #Windows11 #WindowsV #MeoMayTinh",
+      "mp4": "review/next-publication-20261212/windows-v/video.mp4",
+      "seconds": 58
+    },
+    {
+      "id": "WIN11_05_STORAGE_TEMPORARY_FILES",
+      "title": "Storage — kiểm tra tệp tạm trước khi dọn",
+      "sha256": "f983d5d1d2786ec49f351577be7d3ced98935bee71cc8db2419f7671baf958a6",
+      "runId": 48845596166,
+      "artifactId": 16557135144,
+      "caption": "Windows 11: kiểm tra Storage và Temporary files trước khi dọn. Xem kỹ Downloads và Thùng rác, giữ dữ liệu cần thiết. Video dùng sơ đồ minh họa. #Windows11 #Storage #MeoMayTinh",
+      "mp4": "review/next-publication-20261212/storage/video.mp4",
+      "seconds": 58
+    }
+  ]
+}

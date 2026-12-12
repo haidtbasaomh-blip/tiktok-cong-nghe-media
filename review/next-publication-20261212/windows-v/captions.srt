@@ -1,0 +1,32 @@
+1
+00:00:00,000 --> 00:00:07,000
+Vừa sao chép một dòng mới, tưởng dòng cũ biến mất rồi? Trên Windows, bạn có thể mở lại danh sách để lấy đúng đoạn cần dán.
+
+2
+00:00:07,000 --> 00:00:14,000
+Đặt con trỏ ở nơi bạn muốn dán. Giữ phím có biểu tượng Windows, rồi bấm chữ vê. Đây là lối tắt mở lịch sử bảng tạm.
+
+3
+00:00:14,000 --> 00:00:21,000
+Nếu mới dùng lần đầu, bạn sẽ thấy nút Bật. Chọn nút này trước khi sao chép các dòng cần giữ. Thao tác này chỉ cần làm một lần.
+
+4
+00:00:21,000 --> 00:00:28,000
+Mở một tài liệu để thử. Bôi đen dòng Báo cáo hôm nay, rồi giữ phím Control và bấm chữ xê để sao chép.
+
+5
+00:00:28,000 --> 00:00:35,000
+Tiếp theo, bôi đen dòng Kiểm tra thiết bị, rồi sao chép thêm lần nữa. Windows lưu cả hai dòng trong lịch sử bảng tạm.
+
+6
+00:00:35,000 --> 00:00:42,500
+Đặt con trỏ ở dòng trống, rồi nhấn Windows và chữ vê. Đoạn mới nằm phía trên. Bấm vào dòng cũ cần dán.
+
+7
+00:00:42,500 --> 00:00:49,500
+Nhìn chỗ con trỏ vừa đứng: dòng bạn chọn đã xuất hiện. Bạn đã dán được đoạn cũ mà không phải quay lại tìm.
+
+8
+00:00:49,500 --> 00:00:58,000
+Trên máy dùng chung, tránh sao chép mật khẩu vào bảng tạm. Lưu mẹo này để lần sau cần dán nhiều đoạn, bạn nhớ ngay Windows cộng vê.
+
