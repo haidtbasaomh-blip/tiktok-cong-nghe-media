@@ -116,6 +116,9 @@ def timestamp(seconds):
     whole, fraction = divmod(remainder, 1000)
     return f"{minutes//60:02d}:{minutes%60:02d}:{whole:02d},{fraction:03d}"
 
+def ass_time(seconds):
+    return timestamp(seconds).replace(",", ".")[:-1]
+
 def caption_cues(line, start, end):
     lines = textwrap.wrap(line, width=38, break_long_words=False, break_on_hyphens=False)
     blocks = ["\n".join(lines[i:i+2]) for i in range(0, len(lines), 2)]
@@ -143,6 +146,7 @@ def main():
     soundtrack = music_track(duration)
     active_voice = np.zeros(track.shape, dtype=bool)
     captions = []
+    intervals = []
     elapsed = 0
     with tempfile.TemporaryDirectory() as td:
         scratch = Path(td)
@@ -164,6 +168,7 @@ def main():
                 active_voice[offset:offset+len(voice)] = True
                 cue_start, cue_end = offset/RATE, (offset+len(voice))/RATE
             for start, end, block in caption_cues(line, cue_start, cue_end):
+                intervals.append((start, end, block))
                 captions.append(f"{len(captions)+1}\n{timestamp(start)} --> {timestamp(end)}\n{block}\n")
             elapsed += seconds
 
@@ -178,7 +183,34 @@ def main():
                 audio.writeframes((np.clip(track+soundtrack, -.95, .95)*32767).astype("<i2").tobytes())
         output = out / ("CN001_VISUAL_SMOKE_TEST.mp4" if options.visuals_only else "CN001_58_GIAY_CHO_DUYET.mp4")
         audio = ("-i", mix, "-map", "0:v", "-map", "1:a", "-c:a", "aac", "-b:a", "128k") if model is not None else ()
-        ffmpeg("-f", "concat", "-safe", 0, "-i", scratch/"clips.txt", *audio, "-c:v", "copy", "-movflags", "+faststart", output)
+        subtitle_file = scratch/"captions.ass"
+        subtitle_file.write_text("""[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Narration,DejaVu Sans,27,&H00F4F8FF,&H00F4F8FF,&H001F304D,&H001F304D,-1,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+""" + "\n".join(
+            "Dialogue: 0," + ass_time(start) + "," + ass_time(end) +
+            ",Narration,,0,0,0,," + r"{\pos(328,899)}" + block.replace("\n", r"\N")
+            for start, end, block in intervals
+        ) + "\n", encoding="utf-8")
+        # Keep the short step prompt visible during quiet demonstration gaps.
+        # During speech, replace it to avoid overlapping the narration captions.
+        active = "+".join(f"between(t,{start:.3f},{end:.3f})" for start, end, _ in intervals)
+        overlay = (
+            "drawbox=x=57:y=851:w=539:h=113:color=0x1F304D:t=fill:"
+            f"enable='{active}',ass={subtitle_file}"
+        )
+        ffmpeg("-f", "concat", "-safe", 0, "-i", scratch/"clips.txt", *audio, "-vf", overlay,
+               "-c:v", "libx264", "-preset", "veryfast", "-crf", 21, "-threads", 4,
+               "-pix_fmt", "yuv420p", "-movflags", "+faststart", output)
     (out/"CN001.srt").write_text("\n".join(captions), encoding="utf-8")
     info = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,width,height,avg_frame_rate:format=duration", "-of", "json", str(output)]))
     assert abs(float(info["format"]["duration"])-duration) < .2
@@ -189,6 +221,8 @@ def main():
         "source_url": SOURCE, "voice_rights_url": VOICE_RIGHTS, "voice_preset": "Anh Khôi" if model is not None else None,
         "music": "Original synthesized waveforms" if model is not None else None,
         "visuals": "Original educational diagrams, no native screen captures",
+        "captions_burned": True,
+        "caption_count": len(captions),
         "voice_over_music_db": round(float(voice_over_music_db), 2) if voice_over_music_db is not None else None,
         "sha256": hashlib.sha256(output.read_bytes()).hexdigest(), "ffprobe": info,
         "published_original": "https://www.tiktok.com/@goccongnghetienich/video/7709342773861780744",
