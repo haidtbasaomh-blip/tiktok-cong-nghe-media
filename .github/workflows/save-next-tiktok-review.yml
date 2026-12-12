@@ -1,0 +1,148 @@
+name: Save the verified next TikTok review MP4s
+on:
+  push:
+    branches: ['review/clipboard-original-diagrams-20261212']
+    paths:
+      - '.github/workflows/save-next-tiktok-review.yml'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: next-tiktok-review-mp4s
+  cancel-in-progress: false
+jobs:
+  save-review:
+    if: github.repository == 'haidtbasaomh-blip/tiktok-cong-nghe-media'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows11-clipboard-diagrams-review-only
+          run-id: 48904795639
+          github-token: ${{ github.token }}
+          path: reviewed-input/windows-v
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows11-storage-diagrams-review-only
+          run-id: 48845596166
+          github-token: ${{ github.token }}
+          path: reviewed-input/storage
+      - name: Verify and stage the exact rendered MP4s with captions
+        shell: python
+        run: |
+          import hashlib
+          import json
+          import shutil
+          import subprocess
+          from pathlib import Path
+
+          repo = "haidtbasaomh-blip/tiktok-cong-nghe-media"
+          target = Path("review/next-publication-20261212")
+          candidates = [
+              {
+                  "id": "WINDOWS_V",
+                  "title": "Windows + V — chọn lại nội dung đã sao chép",
+                  "stem": "WINDOWS_V",
+                  "folder": "windows-v",
+                  "sha256": "5b6ba93ae8a0ccee8c908d1faa32987b295f1a6ce3e0b4ff228336a86a23ee4b",
+                  "runId": 48904795639,
+                  "artifactId": 16586006010,
+                  "caption": "Windows + V: chọn lại đoạn đã sao chép trong lịch sử bảng tạm. Video dùng sơ đồ minh họa và dữ liệu mẫu. #Windows11 #WindowsV #MeoMayTinh",
+              },
+              {
+                  "id": "WIN11_05_STORAGE_TEMPORARY_FILES",
+                  "title": "Storage — kiểm tra tệp tạm trước khi dọn",
+                  "stem": "WIN11_05_STORAGE_TEMPORARY_FILES",
+                  "folder": "storage",
+                  "sha256": "f983d5d1d2786ec49f351577be7d3ced98935bee71cc8db2419f7671baf958a6",
+                  "runId": 48845596166,
+                  "artifactId": 16557135144,
+                  "caption": "Windows 11: kiểm tra Storage và Temporary files trước khi dọn. Xem kỹ Downloads và Thùng rác, giữ dữ liệu cần thiết. Video dùng sơ đồ minh họa. #Windows11 #Storage #MeoMayTinh",
+              },
+          ]
+          target.mkdir(parents=True, exist_ok=True)
+          submission = {
+              "channel": "@goccongnghetienich",
+              "bufferChannelId": "6afc3e6dece6dfde5ff63448",
+              "status": "awaiting_owner_approval",
+              "PUBLISH_ENABLED": False,
+              "DRY_RUN": True,
+              "approvedForPublication": False,
+              "remainingReview": [
+                  "Owner approval of the diagram format and exact MP4",
+                  "Phone listening",
+                  "TikTok overlay review",
+                  "Final channel duplicate and quota check before publishing",
+              ],
+              "videos": [],
+          }
+          lines = [
+              "# Hai video TikTok chờ duyệt", "",
+              "Hai bản 58 giây dùng sơ đồ tự vẽ, giọng Anh Khôi và phụ đề Việt.",
+              "Tệp xuất được giữ theo mã SHA-256 của các lượt dựng đã kiểm.",
+              "Trạng thái chờ chủ kênh duyệt bản hình và tiếng. Bản này chưa có lịch đăng.", "",
+          ]
+          for candidate in candidates:
+              source = Path("reviewed-input") / candidate["folder"]
+              mp4 = source / (candidate["stem"] + "_58_GIAY_SO_DO_CHO_DUYET.mp4")
+              proof = json.loads((source / "proof.json").read_text(encoding="utf-8"))
+              digest = hashlib.sha256(mp4.read_bytes()).hexdigest()
+              if digest != candidate["sha256"] or proof.get("sha256") != digest:
+                  raise ValueError("Rendered MP4 changed: " + candidate["id"])
+              if proof.get("approvedForPublication") is not False or proof.get("approvedForBuffer") is not False:
+                  raise ValueError("Unexpected approval state in render proof")
+              audio = subprocess.check_output([
+                  "ffmpeg", "-nostdin", "-v", "error", "-xerror", "-i", str(mp4),
+                  "-map", "0:a:0", "-c:a", "copy", "-f", "hash", "-hash", "sha256", "-"
+              ], text=True).strip()
+              if audio != proof["audioPacketHashUnchanged"]:
+                  raise ValueError("Audio mix differs from the checked source")
+              probe = json.loads(subprocess.check_output([
+                  "ffprobe", "-v", "error", "-show_entries",
+                  "stream=codec_type,codec_name,width,height,nb_frames:format=duration",
+                  "-of", "json", str(mp4)
+              ], text=True))
+              video = next(stream for stream in probe["streams"] if stream["codec_type"] == "video")
+              if (video["width"], video["height"], video["nb_frames"]) != (720, 1280, "1740"):
+                  raise ValueError("Unexpected review MP4 format")
+              if abs(float(probe["format"]["duration"]) - 58) > 0.05:
+                  raise ValueError("Unexpected review duration")
+              folder = target / candidate["folder"]
+              folder.mkdir(exist_ok=True)
+              output = folder / "video.mp4"
+              shutil.copyfile(mp4, output)
+              shutil.copyfile(source / "proof.json", folder / "proof.json")
+              shutil.copyfile(source / (candidate["stem"] + ".srt"), folder / "captions.srt")
+              row = {key: value for key, value in candidate.items() if key not in ("stem", "folder")}
+              row["mp4"] = str(output)
+              row["seconds"] = 58
+              submission["videos"].append(row)
+              lines.extend([
+                  "## " + candidate["title"], "",
+                  "[Xem MP4](" + candidate["folder"] + "/video.mp4) · " +
+                  "[Phụ đề](" + candidate["folder"] + "/captions.srt) · " +
+                  "[Hồ sơ QA](" + candidate["folder"] + "/proof.json)", "",
+                  candidate["caption"], "",
+                  "SHA-256 `" + digest + "`", "",
+              ])
+              print("REVIEW_MP4_VERIFIED", json.dumps({
+                  "id": candidate["id"], "sha256": digest, "seconds": 58,
+                  "audioUnchanged": True, "approvedForPublication": False,
+              }))
+          (target / "submission.json").write_text(
+              json.dumps(submission, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          (target / "README.md").write_text("\n".join(lines), encoding="utf-8")
+      - name: Save the MP4s to this review branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = "refs/heads/review/clipboard-original-diagrams-20261212"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- review/next-publication-20261212
+          if ! git diff --cached --quiet; then
+            git commit -m "review(tiktok): store exact MP4s and captions for owner review"
+            git push origin HEAD:"$GITHUB_REF"
+          fi
