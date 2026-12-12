@@ -114,7 +114,8 @@ def ass_time(seconds):
     return timestamp(seconds).replace(",", ".")[:-1]
 
 def caption_cues(line, start, end):
-    lines = textwrap.wrap(line, width=38, break_long_words=False, break_on_hyphens=False)
+    draw = ImageDraw.Draw(Image.new("RGB", (WIDTH, HEIGHT)))
+    lines = wrap(draw, line, font(27, True), 500)
     blocks = ["\n".join(lines[i:i+2]) for i in range(0, len(lines), 2)]
     weights = [len(block) for block in blocks]
     elapsed = start
