@@ -1,0 +1,68 @@
+1
+00:00:00,180 --> 00:00:02,848
+Ứng dụng xin quá nhiều quyền?
+Hãy xem từng quyền và mục
+
+2
+00:00:02,848 --> 00:00:04,546
+đích sử dụng, trước khi quyết
+định.
+
+3
+00:00:06,180 --> 00:00:09,310
+Trên Android, mở Cài đặt, chọn
+Ứng dụng, rồi chọn ứng dụng
+
+4
+00:00:09,310 --> 00:00:11,576
+cần kiểm tra. Tên mục có thể
+khác tùy máy.
+
+5
+00:00:14,180 --> 00:00:17,524
+Mở mục Quyền. Rà quyền máy
+ảnh, micrô và vị trí. Phân biệt
+
+6
+00:00:17,524 --> 00:00:19,887
+phần đã cho phép với phần
+không cho phép.
+
+7
+00:00:23,180 --> 00:00:26,358
+Với quyền có lựa chọn phù hợp,
+cân nhắc chỉ cho phép khi dùng
+
+8
+00:00:26,358 --> 00:00:29,431
+ứng dụng hoặc luôn hỏi. Không
+phải máy nào cũng giống nhau.
+
+9
+00:00:32,180 --> 00:00:35,134
+Đừng tắt mọi quyền chỉ để thử.
+Không cho phép máy ảnh có thể
+
+10
+00:00:35,134 --> 00:00:37,890
+khiến tính năng chụp ảnh trong
+ứng dụng không hoạt động.
+
+11
+00:00:42,180 --> 00:00:44,990
+Muốn xem nhiều ứng dụng cùng
+dùng một quyền, tìm Trình quản
+
+12
+00:00:44,990 --> 00:00:47,752
+lý quyền trong phần Quyền
+riêng tư, rồi chọn loại cần xem.
+
+13
+00:00:52,180 --> 00:00:55,205
+Thử lại tính năng bạn cần. Nếu
+bị chặn, xem thông báo giải
+
+14
+00:00:55,205 --> 00:00:56,926
+thích rồi cân nhắc đổi lại quyền.
