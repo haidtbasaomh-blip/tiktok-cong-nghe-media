@@ -1,0 +1,94 @@
+{
+  "video_id": "MX101",
+  "title": "Excel: SUM đúng mà tổng vẫn thiếu?",
+  "caption": "Excel: SUM có thể bỏ qua số đang lưu dạng chữ. Kiểm tra kiểu dữ liệu và vùng cộng. Ví dụ minh họa, giọng AI Anh Khôi. #Excel",
+  "source_url": "https://support.microsoft.com/en-us/excel/functions/sum-function",
+  "voice_preset": "Anh Khôi",
+  "voice_sdk": "vieneu==3.7.1",
+  "voice_rights_url": "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo#-usage-rights--licensing-faq",
+  "visuals": "Original animated sample data read from owned XLSX/DOCX/PPTX. No synthetic Office controls. Not native Office capture.",
+  "native_office_capture": false,
+  "sample_files_verified": true,
+  "red_annotations": true,
+  "captions_burned": true,
+  "caption_count": 14,
+  "voice_over_music_db": 33.98,
+  "video_sha256": "fe68da40156e275f2209c6c698c84c735fb96708f77b728e030f6d49e663e1f8",
+  "duration_seconds": 58,
+  "ffprobe": {
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 720,
+        "height": 1280,
+        "avg_frame_rate": "30/1"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0"
+      }
+    ],
+    "format": {
+      "duration": "58.000000",
+      "size": "1624369"
+    }
+  },
+  "pacing": [
+    {
+      "scene": 0,
+      "voice_seconds": 4.700729166666667,
+      "tempo": 1.0,
+      "line": "Công thức cộng nhìn đúng, nhưng tổng lại thiếu? Có thể một ô số đang được lưu dưới dạng chữ."
+    },
+    {
+      "scene": 1,
+      "voice_seconds": 5.328625,
+      "tempo": 1.0,
+      "line": "Với bảng ví dụ này, chọn ô B năm để tính tổng. Ba khoản cần cộng nằm từ B hai đến B bốn."
+    },
+    {
+      "scene": 2,
+      "voice_seconds": 4.7365625,
+      "tempo": 1.0,
+      "line": "Nhập dấu bằng, hàm SUM và vùng B hai đến B bốn trong ngoặc. Sau đó bấm Enter để tính."
+    },
+    {
+      "scene": 3,
+      "voice_seconds": 5.68,
+      "tempo": 1.0,
+      "line": "Một trăm hai mươi, cộng một trăm tám mươi, cộng một trăm bằng bốn trăm. Hãy đối chiếu kết quả với dữ liệu gốc."
+    },
+    {
+      "scene": 4,
+      "voice_seconds": 5.663375,
+      "tempo": 1.0,
+      "line": "Nếu số một trăm tám mươi đang lưu dạng chữ, hàm SUM có thể bỏ qua ô này và chỉ cho tổng hai trăm hai mươi."
+    },
+    {
+      "scene": 5,
+      "voice_seconds": 5.6338125,
+      "tempo": 1.0,
+      "line": "Kiểm tra giá trị gốc, rồi chuyển ô về số bằng lựa chọn chuyển đổi phù hợp. Đừng gõ đè tổng chỉ để cho khớp."
+    },
+    {
+      "scene": 6,
+      "voice_seconds": 5.617,
+      "tempo": 1.0,
+      "line": "Cuối cùng, kiểm lại vùng cộng và kiểu dữ liệu. Cùng một công thức, dữ liệu đúng kiểu mới cho kết quả bạn mong đợi."
+    }
+  ],
+  "original_script": true,
+  "third_party_music_reused": false,
+  "owner_delegation": "Có bôi đỏ và k cần đưa tôi xem bạn duyệt hết nhé",
+  "human_watched": false,
+  "agent_final_qa": false,
+  "agent_approved": false,
+  "approved_for_publication": false,
+  "approved_for_buffer": false,
+  "status": "RENDERED_REQUIRES_AGENT_FINAL_QA",
+  "PUBLISH_ENABLED": false,
+  "DRY_RUN": true
+}

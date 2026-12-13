@@ -1,0 +1,94 @@
+{
+  "video_id": "MX103",
+  "title": "PowerPoint: ba khối đều hàng trong vài bước",
+  "caption": "PowerPoint: chọn ba khối, Align Top rồi Distribute Horizontally để đều hàng và đều khoảng cách. Minh họa file mẫu, giọng AI. #PowerPoint",
+  "source_url": "https://support.microsoft.com/en-us/office/graphics-visuals/align-or-arrange-objects",
+  "voice_preset": "Anh Khôi",
+  "voice_sdk": "vieneu==3.7.1",
+  "voice_rights_url": "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo#-usage-rights--licensing-faq",
+  "visuals": "Original animated sample data read from owned XLSX/DOCX/PPTX. No synthetic Office controls. Not native Office capture.",
+  "native_office_capture": false,
+  "sample_files_verified": true,
+  "red_annotations": true,
+  "captions_burned": true,
+  "caption_count": 15,
+  "voice_over_music_db": 33.75,
+  "video_sha256": "0b215b14eb3fb2c6d8ad8599f91f99c5544373daf4e802c436710dfd8312fd9b",
+  "duration_seconds": 58,
+  "ffprobe": {
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 720,
+        "height": 1280,
+        "avg_frame_rate": "30/1"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0"
+      }
+    ],
+    "format": {
+      "duration": "58.000000",
+      "size": "1569410"
+    }
+  },
+  "pacing": [
+    {
+      "scene": 0,
+      "voice_seconds": 5.172541666666667,
+      "tempo": 1.0,
+      "line": "Ba khối trên slide trông vẫn lệch dù đã kéo bằng tay? Hãy tách việc căn hàng và chia đều khoảng cách."
+    },
+    {
+      "scene": 1,
+      "voice_seconds": 5.408625,
+      "tempo": 1.0,
+      "line": "Chọn khối đầu tiên, giữ Control rồi chọn thêm hai khối còn lại. Cần chọn đúng các đối tượng muốn sắp xếp."
+    },
+    {
+      "scene": 2,
+      "voice_seconds": 5.376354166666666,
+      "tempo": 1.0,
+      "line": "Với các hình khối, mở Shape Format, tìm Align rồi chọn Align Top. Lệnh này căn thẳng các mép trên."
+    },
+    {
+      "scene": 3,
+      "voice_seconds": 6.192895833333333,
+      "tempo": 1.0,
+      "line": "Tiếp theo, vẫn giữ các khối được chọn, vào Align và chọn Distribute Horizontally để chia đều khoảng cách ngang."
+    },
+    {
+      "scene": 4,
+      "voice_seconds": 5.602833333333334,
+      "tempo": 1.0,
+      "line": "Trong ví dụ này, ba khối cùng nằm trên một hàng và khoảng cách đã bằng nhau. Không cần dò từng khoảng bằng mắt."
+    },
+    {
+      "scene": 5,
+      "voice_seconds": 5.2361458333333335,
+      "tempo": 1.0,
+      "line": "Nếu các khối chạy ra vị trí khác dự kiến, kiểm tra đang căn theo đối tượng được chọn hay theo toàn bộ slide."
+    },
+    {
+      "scene": 6,
+      "voice_seconds": 5.737395833333333,
+      "tempo": 1.0,
+      "line": "Nhớ ngắn gọn, chọn đủ đối tượng, căn hàng, rồi chia khoảng cách. Đọc lại nội dung trước khi trình chiếu hoặc xuất bản."
+    }
+  ],
+  "original_script": true,
+  "third_party_music_reused": false,
+  "owner_delegation": "Có bôi đỏ và k cần đưa tôi xem bạn duyệt hết nhé",
+  "human_watched": false,
+  "agent_final_qa": false,
+  "agent_approved": false,
+  "approved_for_publication": false,
+  "approved_for_buffer": false,
+  "status": "RENDERED_REQUIRES_AGENT_FINAL_QA",
+  "PUBLISH_ENABLED": false,
+  "DRY_RUN": true
+}
