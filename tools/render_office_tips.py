@@ -142,13 +142,14 @@ def frame(video,i,local,elapsed,caption,proof):
     return im
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--out',type=Path,required=True);ap.add_argument('--layouts-only',action='store_true');o=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('--out',type=Path,required=True);ap.add_argument('--layouts-only',action='store_true');ap.add_argument('--only',choices=['MX101','MX102','MX103']);o=ap.parse_args()
     o.out.mkdir(parents=True,exist_ok=True);proof=examples(o.out)
     spec=json.loads(Path('series/office_anh_khoi_20261213.json').read_text(encoding='utf8'))
     if not o.layouts_only:
         from vieneu import Vieneu
         model=Vieneu(precision='int8')
     for v in spec['videos']:
+        if o.only and v['id']!=o.only:continue
         if o.layouts_only:
             for i in range(7):frame(v,i,4,i*8,'',proof).save(o.out/f'{v["id"]}-{i}.jpg')
             continue
