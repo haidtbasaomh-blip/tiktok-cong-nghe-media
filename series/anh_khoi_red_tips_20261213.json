@@ -1,0 +1,57 @@
+{
+  "schema":1,
+  "voice":"Anh Khôi",
+  "voice_sdk":"vieneu==3.7.1",
+  "owner_delegation":"Có bôi đỏ và k cần đưa tôi xem bạn duyệt hết nhé",
+  "scope":"Assistant reviews this new batch; rendered files require separate final hash-bound agent QA. This is not a claim of human watching.",
+  "videos":[
+    {
+      "id":"TIP101",
+      "title":"Lỡ đóng tab? Mở lại trong ba phím",
+      "kind":"restore",
+      "source":"https://support.microsoft.com/en-us/edge/keyboard-shortcuts-in-microsoft-edge",
+      "caption":"Lỡ đóng tab? Dùng Ctrl+Shift+T trên Chrome/Edge. Quay thao tác thật, giọng AI Anh Khôi. #MeoMayTinh #GocCongNgheTienIch",
+      "scenes":[
+        [6,"LỠ ĐÓNG TAB?","Đừng vội tìm lại từ đầu.","Lỡ đóng mất trang đang đọc? Có một tổ hợp ba phím giúp mở lại tab vừa đóng."],
+        [8,"1 · ĐÚNG CỬA SỔ","Bấm vào trình duyệt đang dùng.","Trước hết, chọn đúng cửa sổ trình duyệt. Mẹo này dùng được trên Chrome và Edge trong Windows."],
+        [8,"2 · CTRL + SHIFT + T","Tab vừa đóng xuất hiện lại.","Giữ phím Control và Shift, rồi bấm T. Tab vừa đóng sẽ được mở lại."],
+        [9,"ĐÓNG NHIỀU TAB?","Mở lại lần lượt theo thứ tự.","Nếu vừa đóng nhiều tab, bạn có thể bấm lại tổ hợp này để mở lần lượt các tab đã đóng."],
+        [10,"3 · BẤM LẠI KHI CẦN","Mỗi lần khôi phục thêm một tab.","Ở ví dụ này, hai trang đã bị đóng. Bấm một lần để lấy lại trang gần nhất, rồi bấm thêm lần nữa."],
+        [9,"ĐỪNG NHẦM CTRL + T","Ctrl+T chỉ mở một tab mới.","Chú ý, Control T chỉ mở tab mới. Muốn khôi phục tab cũ, cần thêm phím Shift ở giữa."],
+        [8,"NHÌN LẠI KẾT QUẢ","Kiểm tra đúng trang cần tìm.","Kiểm tra tiêu đề và nội dung trang sau khi mở lại. Đây là mẹo khôi phục tab, không phải khôi phục mọi dữ liệu đã nhập."]
+      ]
+    },
+    {
+      "id":"TIP102",
+      "title":"Chia đôi màn hình, đối chiếu tài liệu nhanh",
+      "kind":"snap",
+      "source":"https://support.microsoft.com/en-us/windows/experience/snap-your-windows",
+      "caption":"Chia đôi cửa sổ bằng Win+mũi tên trái/phải để đối chiếu tài liệu. Quay Windows thật, giọng AI. #Windows11 #MeoMayTinh",
+      "scenes":[
+        [6,"ĐỐI CHIẾU HAI TRANG?","Đặt cạnh nhau, đỡ chuyển qua lại.","Đang đối chiếu hai tài liệu mà phải đổi qua lại liên tục? Hãy đặt hai cửa sổ cạnh nhau."],
+        [8,"1 · CHỌN CỬA SỔ ĐẦU","Chọn đúng trang cần để bên trái.","Đầu tiên, bấm chọn cửa sổ muốn đặt bên trái. Phím tắt sẽ tác động lên cửa sổ đang được chọn."],
+        [8,"2 · WINDOWS + TRÁI","Cửa sổ đầu sang nửa trái.","Giữ phím Windows rồi bấm mũi tên trái. Cửa sổ đang dùng sẽ được đưa về phía trái màn hình."],
+        [9,"CHỌN CỬA SỔ THỨ HAI","Chuyển sang tài liệu còn lại.","Tiếp theo, chọn cửa sổ thứ hai. Bạn có thể dùng gợi ý của Windows hoặc chọn cửa sổ đó trực tiếp."],
+        [10,"3 · WINDOWS + PHẢI","Hai cửa sổ nằm cạnh nhau.","Giữ Windows và bấm mũi tên phải. Bây giờ có thể đọc một bên và nhập thông tin ở bên còn lại."],
+        [9,"LỖI HAY GẶP","Chưa chọn đúng cửa sổ.","Nếu cửa sổ không sang đúng phía mong muốn, hãy kiểm tra bạn đã chọn đúng cửa sổ trước khi bấm phím."],
+        [8,"KIỂM TRA KẾT QUẢ","Cả hai tài liệu đều nhìn thấy.","Nhìn lại hai cửa sổ, chọn kích thước dễ đọc. Cách bố trí thực tế có thể khác theo ứng dụng và màn hình."]
+      ]
+    },
+    {
+      "id":"TIP103",
+      "title":"Tìm đúng chữ trong trang dài bằng Ctrl+F",
+      "kind":"find",
+      "source":"https://support.microsoft.com/en-us/edge/keyboard-shortcuts-in-microsoft-edge",
+      "caption":"Ctrl+F tìm chữ trong trang đang mở; Enter tìm tiếp, Esc đóng ô tìm. Quay thật, giọng AI Anh Khôi. #MeoTrinhDuyet",
+      "scenes":[
+        [6,"TRANG DÀI, TÌM MÃI?","Tìm trong trang đang mở.","Trang web dài quá, tìm mãi không thấy đoạn cần đọc? Thử tìm nhanh ngay trong trang."],
+        [8,"1 · CTRL + F","Mở ô tìm kiếm trong trang.","Bấm Control F để mở ô tìm. Đây là tìm trong trang đang mở, không phải tìm kiếm toàn bộ Internet."],
+        [8,"2 · GÕ CỤM TỪ","Nhìn số kết quả trùng khớp.","Gõ cụm từ cần tìm. Ví dụ này dùng hai từ sao lưu. Trình duyệt đánh dấu những chỗ khớp trong trang."],
+        [9,"3 · ENTER ĐỂ TÌM TIẾP","Đến kết quả kế tiếp.","Bấm Enter để chuyển tới kết quả kế tiếp. Nhờ vậy bạn không phải kéo trang rồi dò từng dòng."],
+        [10,"SHIFT + ENTER ĐỂ LÙI","Quay lại kết quả trước đó.","Nếu lỡ đi qua đoạn cần đọc, giữ Shift và bấm Enter để quay lại kết quả trước đó."],
+        [9,"KHÔNG CÓ KẾT QUẢ?","Kiểm tra lại chữ vừa gõ.","Không có kết quả thì kiểm tra chính tả, hoặc thử cụm từ ngắn hơn. Đừng kết luận trang không có thông tin chỉ vì gõ sai."],
+        [8,"ESC ĐỂ ĐÓNG Ô TÌM","Tiếp tục đọc đúng đoạn cần tìm.","Tìm được đoạn cần đọc rồi, bấm Escape để đóng ô tìm. Mẹo đơn giản này giúp đọc tài liệu nhanh hơn."]
+      ]
+    }
+  ]
+}
