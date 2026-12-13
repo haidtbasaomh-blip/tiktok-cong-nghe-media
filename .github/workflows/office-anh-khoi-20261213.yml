@@ -1,0 +1,59 @@
+name: Render three Office example videos with Anh Khoi and red highlights
+on:
+  push:
+    branches: ['production/anh-khoi-red-tips-20261213']
+    paths:
+      - '.github/workflows/office-anh-khoi-20261213.yml'
+      - 'tools/render_office_tips.py'
+      - 'series/office_anh_khoi_20261213.json'
+permissions:
+  contents: read
+concurrency:
+  group: office-anh-khoi-render-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    permissions:
+      contents: write
+    env:
+      PUBLISH_ENABLED: 'false'
+      DRY_RUN: 'true'
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install free local voice and sample-file dependencies
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! test -r /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf; then
+            sudo apt-get -o Acquire::Retries=3 update
+            sudo apt-get -o Acquire::Retries=3 install --yes --no-install-recommends ffmpeg fonts-dejavu-core
+          fi
+          python -m pip install 'vieneu==3.7.1' numpy Pillow openpyxl python-docx python-pptx
+      - name: Build real examples, narrate, animate, and decode all streams
+        run: python -u tools/render_office_tips.py --out office-output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: office-anh-khoi-final
+          path: office-output/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Preserve rendered assets on exact isolated branch
+        run: |
+          test "$GITHUB_REF" = 'refs/heads/production/anh-khoi-red-tips-20261213'
+          test "$(git ls-remote origin "$GITHUB_REF" | cut -f1)" = "$GITHUB_SHA"
+          test -s office-output/MX101_ANHKHOI_DO.mp4
+          test -s office-output/MX102_ANHKHOI_DO.mp4
+          test -s office-output/MX103_ANHKHOI_DO.mp4
+          mkdir -p review/OFFICE-ANHKHOI-20261213
+          cp -R office-output/. review/OFFICE-ANHKHOI-20261213/
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add review/OFFICE-ANHKHOI-20261213/
+          git commit -m 'Preserve three rendered Office MP4s for delegated agent final QA'
+          git push origin HEAD:"$GITHUB_REF"
