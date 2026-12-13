@@ -72,8 +72,8 @@ def frame(video,i,local,elapsed,caption,proof):
     d.rounded_rectangle((43,337,640,827),radius=19,fill='white',outline='#BDD0E6',width=2)
     if video['kind']=='excel':
         x0,y0,cw,rh=74,396,244,65
-        d.text((78,354),'VÍ DỤ BẢNG .XLSX',font=font(21,True),fill=color)
-        for col,txt in enumerate(('A','B')):d.text((x0+col*cw+115,y0-30),txt,font=font(20,True),fill='#5E758F')
+        d.text((78,347),'VÍ DỤ BẢNG .XLSX',font=font(18,True),fill=color)
+        for col,txt in enumerate(('A','B')):d.text((x0+col*cw+115,y0-25),txt,font=font(18,True),fill='#5E758F')
         for row in range(5):
             for col in range(2):d.rectangle((x0+col*cw,y0+row*rh,x0+(col+1)*cw,y0+(row+1)*rh),outline='#B6CADD',width=2,fill='#E4F4EC' if row==0 else 'white')
             d.text((51,y0+row*rh+20),str(row+1),font=font(18),fill='#5E758F')
