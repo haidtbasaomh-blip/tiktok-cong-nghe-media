@@ -69,11 +69,11 @@
   ],
   "native_office_app_capture": false,
   "files": {
-    "Excel_SUM_so.xlsx": "3f54445cf1870b15b376a650bdda2db9390f7ccd1bc98075014cd7a238607fc3",
-    "Word_sau.docx": "1592c6300122d502e108d516a45f9c955c92eb36a4b32e76e0e8550a32279041",
-    "Word_truoc.docx": "b47c0cd737c2c59e82c88e2ac8c871f0e51fd955fc0462e2f4a7800b34474ea3",
-    "PowerPoint_truoc.pptx": "e0d439d8aac4b7a81d1bed1171421eb3459d2b845cd473359e763b46460810fc",
-    "PowerPoint_sau.pptx": "bf2a6e208f812593d6e776c8fcf6677c1731dced0272f7a3ed3a452505ae1781",
-    "Excel_SUM_so_dang_chu.xlsx": "a3e741df58bb64529dba1f5afd711e2d1dff7136ed99d5cf815104ecae007730"
+    "PowerPoint_sau.pptx": "d2ae66fe7fb6870fdcf58a7932284997b762662ca4198364decc5e45031b1094",
+    "Word_sau.docx": "49feb7291c20a3108077838986d99624637d122e9c2e1cfa3a3be29278ee0a12",
+    "Excel_SUM_so_dang_chu.xlsx": "1d8d65b28a90c7888dea635bb4b7bc4f4f78e0193ba826f34e4b0bd500b890df",
+    "Word_truoc.docx": "0839b42dcbd4e4028523ec5e32dcf14d0593ca3f54649f04075e696e8c2fb83c",
+    "PowerPoint_truoc.pptx": "e729466b950d7e732f5a1202fe805eb1a2f5ee02f44a9add010f4b077fc9d9ef",
+    "Excel_SUM_so.xlsx": "8d3644b1eebfdf0497f67eb322508004d3ed71977828f00b7d7c9ea3f88f91e7"
   }
 }

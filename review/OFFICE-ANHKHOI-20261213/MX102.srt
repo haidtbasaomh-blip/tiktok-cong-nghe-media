@@ -1,69 +1,69 @@
 1
-00:00:00,180 --> 00:00:02,795
+00:00:00,180 --> 00:00:02,749
 Muốn đổi tháng trong báo cáo
 Word? Đừng vội thay tất cả
 
 2
-00:00:02,795 --> 00:00:04,649
+00:00:02,749 --> 00:00:04,571
 những con số giống nhau trong
 tài liệu.
 
 3
-00:00:06,180 --> 00:00:09,666
+00:00:06,180 --> 00:00:09,523
 Trên Word cho Windows, bấm
 Control H để mở tìm và thay thế.
 
 4
-00:00:09,666 --> 00:00:12,148
+00:00:09,523 --> 00:00:11,903
 Vị trí các nút có thể khác theo
 phiên bản.
 
 5
-00:00:14,180 --> 00:00:17,039
+00:00:14,180 --> 00:00:17,113
 Nhập cụm tháng mười một vào
 phần tìm kiếm. Tìm cả cụm rõ
 
 6
-00:00:17,039 --> 00:00:19,184
+00:00:17,113 --> 00:00:19,314
 nghĩa giúp giảm nguy cơ đụng
 vào mã hồ sơ.
 
 7
-00:00:22,180 --> 00:00:24,940
+00:00:22,180 --> 00:00:25,047
 Trong phần thay bằng, nhập
 tháng mười hai. Chọn tìm tiếp và
 
 8
-00:00:24,940 --> 00:00:27,091
+00:00:25,047 --> 00:00:27,283
 kiểm tra một chỗ trước khi thực
 hiện thay thế.
 
 9
-00:00:31,180 --> 00:00:34,530
+00:00:31,180 --> 00:00:34,599
 Hãy thử thay từng chỗ, rồi đọc
 lại câu. Khi đã chắc phạm vi phù
 
 10
-00:00:34,530 --> 00:00:37,083
+00:00:34,599 --> 00:00:37,204
 hợp, mới cân nhắc thay tất cả
 những chỗ còn lại.
 
 11
-00:00:41,180 --> 00:00:44,232
-Nếu chỉ tìm số mười một, một
-mã như hát ét một một không
+00:00:41,180 --> 00:00:45,063
+Nếu chỉ tìm một con số, mã hồ
+sơ trong ví dụ cũng có thể bị sửa
 
 12
-00:00:44,232 --> 00:00:46,794
-một cũng có thể bị sửa nhầm.
-Chọn cụm từ đủ rõ.
+00:00:45,063 --> 00:00:47,591
+nhầm. Vì vậy, hãy tìm cả cụm từ
+rõ nghĩa.
 
 13
-00:00:50,180 --> 00:00:53,991
+00:00:50,180 --> 00:00:53,895
 Sau khi thay, đọc lại các vị trí đã
 sửa và lưu một bản riêng. Làm
 
 14
-00:00:53,991 --> 00:00:57,099
+00:00:53,895 --> 00:00:56,923
 nhanh vẫn cần kiểm tra, nhất là
 với mã và ngày tháng.
