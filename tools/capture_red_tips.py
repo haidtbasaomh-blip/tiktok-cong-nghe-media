@@ -17,6 +17,10 @@ import websocket
 
 ROOT=Path('native-capture'); ROOT.mkdir(exist_ok=True)
 user32=ctypes.windll.user32
+user32.IsWindowVisible.argtypes=[wintypes.HWND]
+user32.GetWindowTextW.argtypes=[wintypes.HWND,wintypes.LPWSTR,ctypes.c_int]
+user32.GetClassNameW.argtypes=[wintypes.HWND,wintypes.LPWSTR,ctypes.c_int]
+user32.GetForegroundWindow.restype=wintypes.HWND
 try: ctypes.windll.shcore.SetProcessDpiAwareness(2)
 except Exception: pass
 ui.FAILSAFE=True
@@ -34,9 +38,15 @@ def windows():
 
 def edge_window(fragment='Microsoft Edge'):
     for _ in range(50):
-        found=[h for h,t in windows() if fragment.casefold() in t.casefold()]
+        found=[]
+        for h,t in windows():
+            cl=ctypes.create_unicode_buffer(256);user32.GetClassNameW(wintypes.HWND(h),cl,256)
+            if fragment.casefold() in t.casefold() or (fragment=='Microsoft Edge' and cl.value=='Chrome_WidgetWin_1'):
+                found.append(h)
         if found:return found[0]
         time.sleep(.3)
+    ImageGrab.grab().convert('RGB').save(ROOT/'diagnostics-no-browser.jpg')
+    print('NATIVE_WINDOW_DIAGNOSTIC',windows(),flush=True)
     raise RuntimeError('Native browser window unavailable: '+fragment)
 
 def focus(h):
@@ -143,7 +153,7 @@ def record(vid,scene,seconds,actions,target):
 for video in spec['videos']:
     kind=video['kind'];vid=video['id'];sc=[]
     if kind=='restore':
-        a=open_page('a.html');b=open_page('b.html');c=open_page('c.html');perform(('ctrl','w'));assert_page('c.html',False)
+        a=next(x['targetId'] for x in targets() if x['url']==BASE+'a.html');b=open_page('b.html');c=open_page('c.html');perform(('ctrl','w'));assert_page('c.html',False)
         plans=[([], [0,0,1000,70]),([], [0,0,1000,70]),
           ([(2,lambda:perform(('ctrl','shift','t'))),(4,lambda:assert_page('c.html'))],[0,0,1000,70]),
           ([(1,lambda:perform(('ctrl','w'))),(3,lambda:activate(b)),(4,lambda:perform(('ctrl','w')))], [0,0,1000,70]),
