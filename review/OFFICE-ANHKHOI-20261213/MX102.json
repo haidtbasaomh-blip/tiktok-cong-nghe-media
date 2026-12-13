@@ -12,8 +12,8 @@
   "red_annotations": true,
   "captions_burned": true,
   "caption_count": 14,
-  "voice_over_music_db": 34.38,
-  "video_sha256": "c226d7ce282698d4f42defe2a1ad15cf581e05effcc51830845026d0320698c0",
+  "voice_over_music_db": 33.41,
+  "video_sha256": "454e4b41f8914bdc00e007b0751246d2fa3f73560337aceda9115ee023ca60c1",
   "duration_seconds": 58,
   "ffprobe": {
     "programs": [],
@@ -33,49 +33,49 @@
     ],
     "format": {
       "duration": "58.000000",
-      "size": "1677668"
+      "size": "1676982"
     }
   },
   "pacing": [
     {
       "scene": 0,
-      "voice_seconds": 4.601083333333333,
+      "voice_seconds": 4.469229166666667,
       "tempo": 1.0,
       "line": "Muốn đổi tháng trong báo cáo Word? Đừng vội thay tất cả những con số giống nhau trong tài liệu."
     },
     {
       "scene": 1,
-      "voice_seconds": 5.8114791666666665,
+      "voice_seconds": 5.9683125,
       "tempo": 1.0,
       "line": "Trên Word cho Windows, bấm Control H để mở tìm và thay thế. Vị trí các nút có thể khác theo phiên bản."
     },
     {
       "scene": 2,
-      "voice_seconds": 5.230166666666666,
+      "voice_seconds": 5.003833333333334,
       "tempo": 1.0,
       "line": "Nhập cụm tháng mười một vào phần tìm kiếm. Tìm cả cụm rõ nghĩa giúp giảm nguy cơ đụng vào mã hồ sơ."
     },
     {
       "scene": 3,
-      "voice_seconds": 5.0635625,
+      "voice_seconds": 4.9111666666666665,
       "tempo": 1.0,
       "line": "Trong phần thay bằng, nhập tháng mười hai. Chọn tìm tiếp và kiểm tra một chỗ trước khi thực hiện thay thế."
     },
     {
       "scene": 4,
-      "voice_seconds": 5.977291666666667,
+      "voice_seconds": 5.903125,
       "tempo": 1.0,
       "line": "Hãy thử thay từng chỗ, rồi đọc lại câu. Khi đã chắc phạm vi phù hợp, mới cân nhắc thay tất cả những chỗ còn lại."
     },
     {
       "scene": 5,
-      "voice_seconds": 5.704354166666667,
+      "voice_seconds": 5.613770833333334,
       "tempo": 1.0,
       "line": "Nếu chỉ tìm số mười một, một mã như hát ét một một không một cũng có thể bị sửa nhầm. Chọn cụm từ đủ rõ."
     },
     {
       "scene": 6,
-      "voice_seconds": 6.4318125,
+      "voice_seconds": 6.9189375,
       "tempo": 1.0,
       "line": "Sau khi thay, đọc lại các vị trí đã sửa và lưu một bản riêng. Làm nhanh vẫn cần kiểm tra, nhất là với mã và ngày tháng."
     }

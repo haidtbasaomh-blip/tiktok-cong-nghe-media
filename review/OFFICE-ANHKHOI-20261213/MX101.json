@@ -12,8 +12,8 @@
   "red_annotations": true,
   "captions_burned": true,
   "caption_count": 14,
-  "voice_over_music_db": 33.98,
-  "video_sha256": "fe68da40156e275f2209c6c698c84c735fb96708f77b728e030f6d49e663e1f8",
+  "voice_over_music_db": 34.5,
+  "video_sha256": "bdaffdb22586ef76c064274a63cc2fdf03bd3cfdf874cfdc2eeace198be50642",
   "duration_seconds": 58,
   "ffprobe": {
     "programs": [],
@@ -33,49 +33,49 @@
     ],
     "format": {
       "duration": "58.000000",
-      "size": "1624369"
+      "size": "1612293"
     }
   },
   "pacing": [
     {
       "scene": 0,
-      "voice_seconds": 4.700729166666667,
+      "voice_seconds": 4.57475,
       "tempo": 1.0,
       "line": "Công thức cộng nhìn đúng, nhưng tổng lại thiếu? Có thể một ô số đang được lưu dưới dạng chữ."
     },
     {
       "scene": 1,
-      "voice_seconds": 5.328625,
+      "voice_seconds": 5.204291666666666,
       "tempo": 1.0,
       "line": "Với bảng ví dụ này, chọn ô B năm để tính tổng. Ba khoản cần cộng nằm từ B hai đến B bốn."
     },
     {
       "scene": 2,
-      "voice_seconds": 4.7365625,
+      "voice_seconds": 4.636979166666666,
       "tempo": 1.0,
       "line": "Nhập dấu bằng, hàm SUM và vùng B hai đến B bốn trong ngoặc. Sau đó bấm Enter để tính."
     },
     {
       "scene": 3,
-      "voice_seconds": 5.68,
+      "voice_seconds": 5.4850208333333335,
       "tempo": 1.0,
       "line": "Một trăm hai mươi, cộng một trăm tám mươi, cộng một trăm bằng bốn trăm. Hãy đối chiếu kết quả với dữ liệu gốc."
     },
     {
       "scene": 4,
-      "voice_seconds": 5.663375,
+      "voice_seconds": 5.640020833333334,
       "tempo": 1.0,
       "line": "Nếu số một trăm tám mươi đang lưu dạng chữ, hàm SUM có thể bỏ qua ô này và chỉ cho tổng hai trăm hai mươi."
     },
     {
       "scene": 5,
-      "voice_seconds": 5.6338125,
+      "voice_seconds": 5.331166666666666,
       "tempo": 1.0,
       "line": "Kiểm tra giá trị gốc, rồi chuyển ô về số bằng lựa chọn chuyển đổi phù hợp. Đừng gõ đè tổng chỉ để cho khớp."
     },
     {
       "scene": 6,
-      "voice_seconds": 5.617,
+      "voice_seconds": 5.867625,
       "tempo": 1.0,
       "line": "Cuối cùng, kiểm lại vùng cộng và kiểu dữ liệu. Cùng một công thức, dữ liệu đúng kiểu mới cho kết quả bạn mong đợi."
     }

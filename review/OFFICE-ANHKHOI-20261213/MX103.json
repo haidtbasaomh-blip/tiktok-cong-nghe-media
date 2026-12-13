@@ -12,8 +12,8 @@
   "red_annotations": true,
   "captions_burned": true,
   "caption_count": 15,
-  "voice_over_music_db": 33.75,
-  "video_sha256": "0b215b14eb3fb2c6d8ad8599f91f99c5544373daf4e802c436710dfd8312fd9b",
+  "voice_over_music_db": 33.71,
+  "video_sha256": "4ad5cf22093faa3bd37a71524ca1da50867ad9d589c221465b6b4228b8a5c717",
   "duration_seconds": 58,
   "ffprobe": {
     "programs": [],
@@ -33,49 +33,49 @@
     ],
     "format": {
       "duration": "58.000000",
-      "size": "1569410"
+      "size": "1558756"
     }
   },
   "pacing": [
     {
       "scene": 0,
-      "voice_seconds": 5.172541666666667,
+      "voice_seconds": 4.845041666666667,
       "tempo": 1.0,
       "line": "Ba khối trên slide trông vẫn lệch dù đã kéo bằng tay? Hãy tách việc căn hàng và chia đều khoảng cách."
     },
     {
       "scene": 1,
-      "voice_seconds": 5.408625,
+      "voice_seconds": 5.306395833333333,
       "tempo": 1.0,
       "line": "Chọn khối đầu tiên, giữ Control rồi chọn thêm hai khối còn lại. Cần chọn đúng các đối tượng muốn sắp xếp."
     },
     {
       "scene": 2,
-      "voice_seconds": 5.376354166666666,
+      "voice_seconds": 5.544291666666667,
       "tempo": 1.0,
       "line": "Với các hình khối, mở Shape Format, tìm Align rồi chọn Align Top. Lệnh này căn thẳng các mép trên."
     },
     {
       "scene": 3,
-      "voice_seconds": 6.192895833333333,
+      "voice_seconds": 6.2864375,
       "tempo": 1.0,
       "line": "Tiếp theo, vẫn giữ các khối được chọn, vào Align và chọn Distribute Horizontally để chia đều khoảng cách ngang."
     },
     {
       "scene": 4,
-      "voice_seconds": 5.602833333333334,
+      "voice_seconds": 5.44525,
       "tempo": 1.0,
       "line": "Trong ví dụ này, ba khối cùng nằm trên một hàng và khoảng cách đã bằng nhau. Không cần dò từng khoảng bằng mắt."
     },
     {
       "scene": 5,
-      "voice_seconds": 5.2361458333333335,
+      "voice_seconds": 5.254458333333333,
       "tempo": 1.0,
       "line": "Nếu các khối chạy ra vị trí khác dự kiến, kiểm tra đang căn theo đối tượng được chọn hay theo toàn bộ slide."
     },
     {
       "scene": 6,
-      "voice_seconds": 5.737395833333333,
+      "voice_seconds": 5.9749791666666665,
       "tempo": 1.0,
       "line": "Nhớ ngắn gọn, chọn đủ đối tượng, căn hàng, rồi chia khoảng cách. Đọc lại nội dung trước khi trình chiếu hoặc xuất bản."
     }
