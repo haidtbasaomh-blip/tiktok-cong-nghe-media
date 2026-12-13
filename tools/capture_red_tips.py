@@ -1,0 +1,182 @@
+"""Record real keyboard actions on a disposable Windows desktop; no publisher."""
+import ctypes
+from ctypes import wintypes
+import hashlib
+import http.server
+import json
+import os
+from pathlib import Path
+import subprocess
+import threading
+import time
+import urllib.request
+
+import pyautogui as ui
+from PIL import ImageGrab
+import websocket
+
+ROOT=Path('native-capture'); ROOT.mkdir(exist_ok=True)
+user32=ctypes.windll.user32
+try: ctypes.windll.shcore.SetProcessDpiAwareness(2)
+except Exception: pass
+ui.FAILSAFE=True
+
+def windows():
+    found=[]
+    callback=ctypes.WINFUNCTYPE(wintypes.BOOL,wintypes.HWND,wintypes.LPARAM)
+    @callback
+    def collect(hwnd,_):
+        s=ctypes.create_unicode_buffer(512); user32.GetWindowTextW(hwnd,s,512)
+        if user32.IsWindowVisible(hwnd): found.append((hwnd,s.value))
+        return True
+    user32.EnumWindows(collect,0)
+    return found
+
+def edge_window(fragment='Microsoft Edge'):
+    for _ in range(50):
+        found=[h for h,t in windows() if fragment.casefold() in t.casefold()]
+        if found:return found[0]
+        time.sleep(.3)
+    raise RuntimeError('Native browser window unavailable: '+fragment)
+
+def focus(h):
+    ui.press('alt'); user32.ShowWindow(wintypes.HWND(h),9)
+    user32.SetForegroundWindow(wintypes.HWND(h)); time.sleep(.5)
+    if user32.GetForegroundWindow()!=h: raise RuntimeError('Native focus not verified')
+
+def rect(h):
+    b=wintypes.RECT(); user32.GetWindowRect(wintypes.HWND(h),ctypes.byref(b))
+    return [b.left,b.top,b.right,b.bottom]
+
+def cdp(method,params=None):
+    meta=json.load(urllib.request.urlopen('http://127.0.0.1:9222/json/version',timeout=10))
+    ws=websocket.create_connection(meta['webSocketDebuggerUrl'],timeout=10,suppress_origin=True)
+    try:
+        ws.send(json.dumps({'id':1,'method':method,'params':params or {}}))
+        while True:
+            response=json.loads(ws.recv())
+            if response.get('id')==1:
+                if 'error' in response:raise RuntimeError(response['error'])
+                return response.get('result',{})
+    finally:ws.close()
+
+def targets():
+    return [x for x in cdp('Target.getTargets')['targetInfos'] if x['type']=='page']
+
+def activate(target):
+    cdp('Target.activateTarget',{'targetId':target}); time.sleep(.4)
+    h=edge_window(); focus(h); return h
+
+def open_page(name,new_window=False):
+    r=cdp('Target.createTarget',{'url':BASE+name,'newWindow':new_window})
+    time.sleep(1); activate(r['targetId']); return r['targetId']
+
+def assert_page(name,present=True):
+    actual=any(x['url']==BASE+name for x in targets())
+    if actual!=present:raise RuntimeError('Native keyboard result wrong for '+name)
+
+def perform(keys):
+    ui.hotkey(*keys); time.sleep(.35)
+
+def desktop_setup():
+    if ui.size().width<800:raise RuntimeError('Desktop too small')
+    initial=ImageGrab.grab().convert('RGB')
+    initial.save(ROOT/'desktop-before.jpg')
+    # Existing verified ARM Windows runner initial privacy page, only on this throwaway runner.
+    if initial.size==(1024,768) and all(initial.getpixel(p)[2]>120 and initial.getpixel(p)[0]<40
+            for p in ((560,375),(560,598),(829,657))):
+        ui.click(570,375);ui.click(570,598);ui.click(865,653);time.sleep(2)
+        more=ImageGrab.grab().convert('RGB')
+        if all(more.getpixel(p)[2]>110 for p in ((560,326),(560,499),(829,657))):
+            for p in ((560,326),(560,499)):
+                if more.getpixel(p)[0]<40:ui.click(*p)
+            ui.click(867,657);time.sleep(12)
+    ui.press('escape')
+    subprocess.run(['taskkill','/F','/IM','wsl.exe'],capture_output=True)
+    ui.hotkey('win','d');time.sleep(1)
+
+desktop_setup()
+pages=ROOT/'pages';pages.mkdir(exist_ok=True)
+STYLE='body{font:38px Segoe UI,sans-serif;padding:38px;background:#edf5ff;color:#122b46}h1{font-size:46px;color:#153f71}section{margin:50px 0;padding:25px;border-left:8px solid #1a66aa;background:white}small{font-size:23px}'
+for name,title,text in [('a','TAI LIEU A','HUONG DAN CONG VIEC'),('b','GHI CHU B','CAC VIEC CAN LAM'),('c','TRANG CAN TIM','DA MO LAI DUNG TRANG')]:
+    (pages/(name+'.html')).write_text(f'<html><head><title>{title}</title><style>{STYLE}</style></head><body><small>VI DU MINH HOA - KHONG CO DU LIEU CA NHAN</small><h1>{title}</h1><section>{text}</section><section>Doc va doi chieu noi dung.</section></body></html>',encoding='utf8')
+sections=''.join(f'<section><h2>{t}</h2><p>{p}</p></section>' for t,p in [
+ ('1. KIEM TRA','Xem lai tai lieu truoc khi sua.'),('2. SAO LUU','Tao ban sao truoc khi doi du lieu.'),
+ ('3. DOI CHIEU','Kiem tra ten tep va noi luu.'),('4. SAO LUU','Thu mo ban sao de kiem tra.'),
+ ('5. HOAN TAT','Ghi lai ket qua cong viec.'),('6. SAO LUU','Giu ban sao o noi phu hop.')])
+(pages/'find.html').write_text(f'<html><head><title>CHECKLIST BAO TRI</title><style>{STYLE}</style></head><body><h1>CHECKLIST BAO TRI</h1><small>DU LIEU VI DU TU TAO</small>{sections}</body></html>',encoding='utf8')
+handler=lambda *args,**kw:http.server.SimpleHTTPRequestHandler(*args,directory=str(pages),**kw)
+server=http.server.ThreadingHTTPServer(('127.0.0.1',0),handler)
+threading.Thread(target=server.serve_forever,daemon=True).start()
+BASE=f'http://127.0.0.1:{server.server_port}/'
+exe=next((Path(p)/'Microsoft/Edge/Application/msedge.exe' for p in [os.environ.get('ProgramFiles(x86)',''),os.environ.get('ProgramFiles','')] if (Path(p)/'Microsoft/Edge/Application/msedge.exe').exists()),None)
+if exe is None:raise RuntimeError('Microsoft Edge missing')
+profile=(ROOT/'edge-profile').resolve()
+subprocess.Popen([str(exe),'--no-first-run','--no-default-browser-check','--remote-debugging-port=9222',
+ '--remote-allow-origins=*','--user-data-dir='+str(profile),'--window-position=0,0','--window-size=1024,720',
+ '--disable-features=msEdgeSidebarV2,msEdgeShowFeatureRecommendations',BASE+'a.html'])
+for _ in range(60):
+    try:cdp('Browser.getVersion');break
+    except Exception:time.sleep(.5)
+else:raise RuntimeError('Native browser failed to start')
+h=edge_window();focus(h);user32.ShowWindow(wintypes.HWND(h),3);time.sleep(1)
+
+spec=json.loads(Path('series/anh_khoi_red_tips_20261213.json').read_text(encoding='utf8'))
+metadata={'platform':subprocess.check_output(['cmd','/c','ver'],text=True).strip(),'desktop':list(ui.size()),'browser':cdp('Browser.getVersion'),'fps':6,'videos':{}}
+
+def record(vid,scene,seconds,actions,target):
+    folder=ROOT/vid;folder.mkdir(exist_ok=True)
+    rows=[];start=time.monotonic();done=set();n=0
+    while time.monotonic()-start<seconds:
+        elapsed=time.monotonic()-start
+        for i,(when,fn) in enumerate(actions):
+            if i not in done and elapsed>=when:fn();done.add(i)
+        image=ImageGrab.grab().convert('RGB')
+        x,y=ui.position();name=f'{scene:02d}-{n:04d}.jpg'
+        image.save(folder/name,quality=85)
+        rows.append({'time':round(time.monotonic()-start,3),'file':name,'cursor':[x,y]})
+        n+=1;time.sleep(max(0,1/6-(time.monotonic()-start-elapsed)))
+    if len(done)!=len(actions):raise RuntimeError('Native action missed')
+    return {'seconds':seconds,'frames':rows,'target':target,'actions_executed':len(done)}
+
+# Browser and OS keyboard actions, backed by CDP target identity / Win32 geometry.
+for video in spec['videos']:
+    kind=video['kind'];vid=video['id'];sc=[]
+    if kind=='restore':
+        a=open_page('a.html');b=open_page('b.html');c=open_page('c.html');perform(('ctrl','w'));assert_page('c.html',False)
+        plans=[([], [0,0,1000,70]),([], [0,0,1000,70]),
+          ([(2,lambda:perform(('ctrl','shift','t'))),(4,lambda:assert_page('c.html'))],[0,0,1000,70]),
+          ([(1,lambda:perform(('ctrl','w'))),(3,lambda:activate(b)),(4,lambda:perform(('ctrl','w')))], [0,0,1000,70]),
+          ([(2,lambda:perform(('ctrl','shift','t'))),(4,lambda:assert_page('b.html'))],[0,0,1000,70]),
+          ([(2,lambda:perform(('ctrl','shift','t'))),(4,lambda:assert_page('c.html'))],[0,0,1000,70]),
+          ([],[45,160,960,410])]
+    elif kind=='snap':
+        a=open_page('a.html',True);h_a=edge_window();b=open_page('b.html',True);h_b=edge_window()
+        if h_a==h_b:raise RuntimeError('Two native windows required for Snap')
+        def snap_left():focus(h_a);perform(('win','left'));ui.press('escape')
+        def snap_right():focus(h_b);perform(('win','right'));ui.press('escape')
+        def verify_split():
+            ra,rb=rect(h_a),rect(h_b);w=ui.size().width
+            if not(ra[0]<w*.1 and w*.35<ra[2]<w*.75 and rb[0]>w*.3 and rb[2]>w*.85):raise RuntimeError('Native Snap geometry not verified')
+            metadata['snap_bounds']={'left':ra,'right':rb}
+        plans=[([],[0,60,1020,690]), ([(2,lambda:focus(h_a))],[0,60,510,690]),
+          ([(2,snap_left)],[0,60,510,690]), ([(2,lambda:focus(h_b))],[510,60,1020,690]),
+          ([(2,snap_right),(5,verify_split)],[510,60,1020,690]),
+          ([(2,lambda:focus(h_a))],[0,60,510,690]),([],[0,60,1020,690])]
+    else:
+        # Restore a full-size single native browser for the Find-on-page demonstration.
+        t=open_page('find.html',True);h=edge_window();focus(h);user32.ShowWindow(wintypes.HWND(h),3);time.sleep(.5)
+        def search(text):perform(('ctrl','f'));perform(('ctrl','a'));ui.write(text,interval=.10)
+        plans=[([],[0,100,1020,690]), ([(2,lambda:perform(('ctrl','f')))],[550,55,1020,155]),
+          ([(2,lambda:search('SAO LUU'))],[550,55,1020,155]),
+          ([(2,lambda:ui.press('enter'))],[550,55,1020,155]),
+          ([(2,lambda:perform(('shift','enter')))],[550,55,1020,155]),
+          ([(2,lambda:search('SAO LUUU')),(5,lambda:search('SAO LUU'))],[550,55,1020,155]),
+          ([(2,lambda:ui.press('escape'))],[0,100,1020,690])]
+    for i,((seconds,*_), (actions,target)) in enumerate(zip(video['scenes'],plans)):
+        sc.append(record(vid,i,seconds,actions,target))
+    metadata['videos'][vid]={'kind':kind,'scenes':sc,'native_action_capture':True}
+    print('NATIVE_CAPTURE_COMPLETE',vid,flush=True)
+(ROOT/'capture.json').write_text(json.dumps(metadata,ensure_ascii=False,indent=2),encoding='utf8')
+# No profile/cookies/history are exported. Only original example pages and recorded frames.
+print('REAL_WINDOWS_CAPTURE_COMPLETE',flush=True)
