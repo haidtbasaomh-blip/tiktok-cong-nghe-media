@@ -1,0 +1,69 @@
+name: Produce CN017 portrait review preview
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - 'review/cn017-android-permissions-20261213'
+    paths:
+      - '.github/workflows/cn017-review.yml'
+      - 'tools/render_cn017_review.py'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cn017-review-preview-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  review-preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PUBLISH_ENABLED: 'false'
+      DRY_RUN: 'true'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install renderer and voice dependencies
+        run: |
+          packages=()
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            packages+=(ffmpeg)
+          fi
+          if ! test -r /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf; then
+            packages+=(fonts-dejavu-core)
+          fi
+          if (( ${#packages[@]} )); then
+            sudo apt-get -o Acquire::Retries=3 update
+            sudo apt-get -o Acquire::Retries=3 install -y --no-install-recommends "${packages[@]}"
+          fi
+          command -v ffmpeg
+          command -v ffprobe
+          test -r /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf
+          python -m pip install 'vieneu==3.7.1' numpy Pillow
+      - name: Render and decode the review preview
+        run: python tools/render_cn017_review.py --out review-output
+      - name: Retain the preview and rights evidence for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: cn017-58s-review-only
+          path: review-output/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Save review files on this isolated branch
+        if: github.ref == 'refs/heads/review/cn017-android-permissions-20261213'
+        run: |
+          test "$(git ls-remote origin "$GITHUB_REF" | cut -f1)" = "$GITHUB_SHA"
+          mkdir -p review/CN017-20261213
+          cp review-output/CN017_58_GIAY_CHO_DUYET.mp4 review-output/CN017.srt review-output/CN017_proof.json review/CN017-20261213/
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add review/CN017-20261213/
+          git commit -m 'Store CN017 unapproved narrated review with hash evidence'
+          git push origin HEAD:"$GITHUB_REF"
