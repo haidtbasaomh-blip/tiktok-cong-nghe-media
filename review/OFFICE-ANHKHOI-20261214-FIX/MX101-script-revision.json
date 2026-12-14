@@ -1,0 +1,51 @@
+{
+  "id": "MX101",
+  "kind": "excel",
+  "title": "Excel: SUM đúng mà tổng vẫn thiếu?",
+  "source": "https://support.microsoft.com/en-us/excel/functions/sum-function",
+  "caption": "Excel: SUM có thể bỏ qua số đang lưu dạng chữ. Kiểm tra kiểu dữ liệu và vùng cộng. Ví dụ minh họa, giọng AI Anh Khôi. #Excel",
+  "scenes": [
+    [
+      6,
+      "SUM ĐÚNG, TỔNG VẪN THIẾU?",
+      "Kiểm tra cả vùng cộng và kiểu dữ liệu.",
+      "Công thức cộng nhìn đúng, nhưng tổng lại thiếu? Có thể một ô số đang được lưu dưới dạng chữ."
+    ],
+    [
+      8,
+      "1 · CHỌN Ô KẾT QUẢ",
+      "Ví dụ dùng ô B5.",
+      "Với bảng ví dụ này, chọn ô B năm để tính tổng. Ba khoản cần cộng nằm từ B hai đến B bốn."
+    ],
+    [
+      8,
+      "2 · NHẬP =SUM(B2:B4)",
+      "Có dấu bằng ở đầu công thức.",
+      "Nhập công thức cộng đúng như trên màn hình. Bắt đầu bằng dấu bằng, rồi nhập hàm cộng và vùng B hai đến B bốn. Bấm Enter."
+    ],
+    [
+      9,
+      "3 · ĐỐI CHIẾU KẾT QUẢ",
+      "120 + 180 + 100 = 400.",
+      "Một trăm hai mươi, cộng một trăm tám mươi, cộng một trăm bằng bốn trăm. Hãy đối chiếu kết quả với dữ liệu gốc."
+    ],
+    [
+      10,
+      "SỐ LƯU DẠNG CHỮ",
+      "SUM có thể bỏ qua ô đó.",
+      "Nếu ô một trăm tám mươi đang lưu dạng chữ, công thức cộng có thể bỏ qua ô đó. Tổng chỉ còn hai trăm hai mươi."
+    ],
+    [
+      9,
+      "KIỂM TRA RỒI CHUYỂN ĐỔI",
+      "Đừng sửa tổng bằng cách đoán số.",
+      "Kiểm tra ô B ba. Nếu Excel hiện cảnh báo số lưu dạng chữ, chọn chuyển thành số. Kiểm lại tổng bằng bốn trăm."
+    ],
+    [
+      8,
+      "NHỚ HAI ĐIỀU",
+      "Đúng vùng cộng · đúng kiểu dữ liệu.",
+      "Cuối cùng, kiểm lại vùng cộng và kiểu dữ liệu. Cùng một công thức, dữ liệu đúng kiểu mới cho kết quả bạn mong đợi."
+    ]
+  ]
+}
