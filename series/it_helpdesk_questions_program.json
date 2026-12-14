@@ -65,6 +65,38 @@
       "problem": "Máy in đa chức năng Canon không in/scan được trên máy Windows 11 mới",
       "date": "2026-09-11",
       "state": "QUESTION_FOUND_FIX_NOT_VERIFIED"
+    },
+    {
+      "source": "Microsoft Q&A",
+      "question_id": "5971544",
+      "url": "https://learn.microsoft.com/en-us/answers/questions/5971544/how-do-i-get-my-audio-or-microphone-to-record-soun",
+      "problem": "Windows 11 nhận micro nhưng không thu tiếng",
+      "date": "2026-08-10",
+      "state": "LISTING_OBSERVED_DETAIL_UNAVAILABLE_NEEDS_OFFICIAL_VERIFICATION"
+    },
+    {
+      "source": "Microsoft Q&A",
+      "question_id": "5971546",
+      "url": "https://learn.microsoft.com/en-us/answers/questions/5971546/pixel-dead",
+      "problem": "Kiểm tra điểm sáng bất thường trên màn hình laptop",
+      "date": "2026-08-10",
+      "state": "LISTING_OBSERVED_DETAIL_UNAVAILABLE_NEEDS_OFFICIAL_VERIFICATION"
+    },
+    {
+      "source": "Microsoft Q&A",
+      "question_id": "5971416",
+      "url": "https://learn.microsoft.com/en-us/answers/questions/5971416/outlook-is-not-sending-or-receiving-email",
+      "problem": "Outlook mới không gửi hoặc nhận thư",
+      "date": "2026-08-10",
+      "state": "LISTING_OBSERVED_DETAIL_UNAVAILABLE_NEEDS_OFFICIAL_VERIFICATION"
+    },
+    {
+      "source": "Microsoft Q&A",
+      "question_id": "5970379",
+      "url": "https://learn.microsoft.com/en-us/answers/questions/5970379/custom-theme-color-palette-when-looking-at-theme-c",
+      "problem": "Bảng màu tùy chỉnh Word khác nhau khi dùng Safe Mode",
+      "date": "2026-08-10",
+      "state": "LISTING_OBSERVED_DETAIL_UNAVAILABLE_NEEDS_OFFICIAL_VERIFICATION"
     }
   ],
   "groups": [
@@ -95,7 +127,7 @@
   ],
   "targets": {
     "finished_original_videos_per_day": 20,
-    "publishing": "maximize verified eligible posts within account/platform/Buffer limits and existing safety gates; no quota bypass; no guaranteed 20 live per day"
+    "publishing": "Release EACH independently completed and eligible video immediately, within actual platform and account limits; no minimum batch size, no guaranteed 20 live per day"
   },
   "research": {
     "method": "Collect distinct real public questions with date/source link; check existing channel ledger and topic coverage; prioritize practical recurring Vietnamese needs, verify fixes with current manufacturer or official documentation; no copying forum answers, no personal data; unanswered issues become diagnostic tutorials, never invented fixes.",
@@ -131,5 +163,16 @@
     "quality": "test actual exported MP4 audio, captions, duration, visibility, rights, exact source and method, no duplicated upload by canonical topic + script + media fingerprint + sent/pending ledger; backup/rollback for destructive changes; no employer identifiers/credentials/OTP, no security bypass",
     "approval": "Owner authorizes proactive review and publishing of eligible original tutorials; use evidence-backed documented QA only, never fake human approval or override provider-specific consent/approval; retain existing manual gates until a valid revised workflow is verified.",
     "publication": "One authorized publisher Buffer, validate exact account and current queue, actual post receipt and permalink; no auto publish from source commit, no spending; respect per-account caps, do not claim all-world uniqueness."
+  },
+  "long_term_coverage": {
+    "updated_at": "2026-12-14",
+    "owner_goal": "Research the full relevant public IT question corpus over time; create a distinct practical Vietnamese tutorial for each materially distinct, verifiable problem and release each completed eligible video immediately.",
+    "source_count_note": "Microsoft Q&A listing snapshots vary by filter/date; https://learn.microsoft.com/en-us/answers/questions/?nocomments=true&page=4814 displayed 1,637,190 questions in a filtered listing crawled 2026-12-14. This is not a count of unique consumer IT problems, verified answers, or videos; do not claim corpus ingested.",
+    "intake": "Incremental permitted public research, prioritizing questions with actual recurring user need; no bulk extraction contrary to site terms, no account or quota evasion. Save source URL/question ID, symptom, version/model, normalized intent and verification status; omit user names, secrets and private details.",
+    "dedupe": "Merge equivalent symptoms and fixes across questions into a canonical tutorial; use materially different tutorials only for distinct versions, hardware, causes or use cases. Maintain source-to-topic mapping and published URL; skip already published topics.",
+    "release": "Render and review each individual video; once eligible publish at earliest permitted opportunity through the sole existing Buffer publisher; never require a batch of 10 or 20. Count a video as posted only after sent and channel permalink verified.",
+    "priority": "Complete and publish available qualifying video before expanding backlog. No fictional approvals, no copied answers or media, no unverified solutions.",
+    "first_intake_status": "QUESTION_LISTING_OBSERVED_DETAIL_REOPEN_BLOCKED_FIX_NOT_VERIFIED",
+    "first_intake_source": "https://learn.microsoft.com/en-us/answers/questions/"
   }
 }
