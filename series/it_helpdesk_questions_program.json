@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-14",
+  "status": "RESEARCH_AND_PRODUCTION_SPEC_NOT_RENDERED_NOT_QUEUED",
+  "sources": [
+    {
+      "name": "Microsoft Q&A",
+      "url": "https://learn.microsoft.com/en-us/answers/questions/",
+      "role": "public question discovery only"
+    },
+    {
+      "name": "VOZ",
+      "url": "https://voz.vn/",
+      "role": "public question discovery only"
+    },
+    {
+      "name": "Tinh tế",
+      "url": "https://tinhte.vn/",
+      "role": "public question discovery only"
+    },
+    {
+      "name": "ElevenForum",
+      "url": "https://www.elevenforum.com/",
+      "role": "public question discovery only"
+    },
+    {
+      "name": "TenForums",
+      "url": "https://www.tenforums.com/",
+      "role": "public question discovery only"
+    },
+    {
+      "name": "Super User",
+      "url": "https://superuser.com/questions",
+      "role": "public question discovery only"
+    },
+    {
+      "name": "Server Fault",
+      "url": "https://serverfault.com/questions",
+      "role": "public question discovery only"
+    },
+    {
+      "name": "Reddit techsupport",
+      "url": "https://www.reddit.com/r/techsupport/",
+      "role": "public question discovery only"
+    }
+  ],
+  "examples": [
+    {
+      "source": "VOZ",
+      "url": "https://voz.vn/t/co-cach-nao-fix-triet-de-loi-share-may-in-tren-win-10-11-khong-cac-bac.1204744/",
+      "problem": "Lỗi chia sẻ máy in 0x709 và không tìm thấy máy tính trên LAN",
+      "date": "2026-02-02",
+      "state": "QUESTION_FOUND_FIX_NOT_VERIFIED"
+    },
+    {
+      "source": "Microsoft Q&A",
+      "url": "https://learn.microsoft.com/en-in/answers/questions/6088741/windows-11-pro-printer-error-unable-to-create-a-pr",
+      "problem": "Máy in HP vẫn scan được nhưng không in được, báo 0x00000bbb trên Windows 11",
+      "date": "2026-12-01",
+      "state": "QUESTION_FOUND_FIX_NOT_VERIFIED"
+    },
+    {
+      "source": "Microsoft Q&A",
+      "url": "https://learn.microsoft.com/en-gb/answers/questions/6000267/printer-not-printing-or-scanning-with-new-windows",
+      "problem": "Máy in đa chức năng Canon không in/scan được trên máy Windows 11 mới",
+      "date": "2026-09-11",
+      "state": "QUESTION_FOUND_FIX_NOT_VERIFIED"
+    }
+  ],
+  "groups": [
+    {
+      "name": "Zalo",
+      "scope": "Tìm dữ liệu chiếm ổ C; lưu ảnh/video; dọn cache an toàn; di chuyển nơi lưu nếu phiên bản hỗ trợ"
+    },
+    {
+      "name": "Windows",
+      "scope": "Chia ổ C/D; mở rộng phân vùng; cài ISO/USB Boot; sửa lỗi update, boot, driver, âm thanh, màn hình, mạng"
+    },
+    {
+      "name": "Thiết bị",
+      "scope": "Máy in USB/LAN/Wi-Fi; scan SMB; máy chiếu; máy chấm công; webcam; USB; Bluetooth; màn hình kép"
+    },
+    {
+      "name": "Mạng",
+      "scope": "Kết nối hai máy tính; chia sẻ thư mục; map ổ mạng; SMB 1219; mất mạng bằng CMD/PowerShell"
+    },
+    {
+      "name": "Văn phòng",
+      "scope": "Toàn bộ menu Office; hàm Excel; số tiền thành chữ; PowerPoint nhanh đẹp; XML/iTaxViewer; ký thuế/Kho bạc"
+    },
+    {
+      "name": "Bảo mật",
+      "scope": "2FA Facebook; Authenticator; phân quyền Meta; khôi phục hợp pháp tài khoản; backup"
+    }
+  ],
+  "targets": {
+    "finished_original_videos_per_day": 20,
+    "publishing": "maximize verified eligible posts within account/platform/Buffer limits and existing safety gates; no quota bypass; no guaranteed 20 live per day"
+  },
+  "research": {
+    "method": "Collect distinct real public questions with date/source link; check existing channel ledger and topic coverage; prioritize practical recurring Vietnamese needs, verify fixes with current manufacturer or official documentation; no copying forum answers, no personal data; unanswered issues become diagnostic tutorials, never invented fixes.",
+    "sources_for_verification": [
+      "Microsoft Support and Learn",
+      "OEM device manuals",
+      "official Zalo and Meta Help",
+      "official tax/Treasury documentation",
+      "Apple and Android support"
+    ]
+  },
+  "production": {
+    "original": true,
+    "format": "9:16",
+    "duration_seconds": {
+      "simple": [
+        45,
+        90
+      ],
+      "multi_step": [
+        90,
+        180
+      ],
+      "complex": [
+        180,
+        300
+      ]
+    },
+    "duration_note": "new practical tutorial family only; verify platform/publisher duration, existing short-series QA unchanged; revise implementation before publishing longer files",
+    "narration": "clear natural Vietnamese, licensed or self-recorded voice",
+    "visual": "actual verified controls in own demo capture or explicitly labeled simulation; red box/arrow, BẤM VÀO ĐÂY, zoom, step number, synced captions, show test outcome; no text-only video",
+    "metadata": "specific Vietnamese title, original description, relevant keywords and hashtags, source links, version/model, safe instructions",
+    "quality": "test actual exported MP4 audio, captions, duration, visibility, rights, exact source and method, no duplicated upload by canonical topic + script + media fingerprint + sent/pending ledger; backup/rollback for destructive changes; no employer identifiers/credentials/OTP, no security bypass",
+    "approval": "Owner authorizes proactive review and publishing of eligible original tutorials; use evidence-backed documented QA only, never fake human approval or override provider-specific consent/approval; retain existing manual gates until a valid revised workflow is verified.",
+    "publication": "One authorized publisher Buffer, validate exact account and current queue, actual post receipt and permalink; no auto publish from source commit, no spending; respect per-account caps, do not claim all-world uniqueness."
+  }
+}
