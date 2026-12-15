@@ -156,7 +156,7 @@
         300
       ]
     },
-    "duration_note": "new practical tutorial family only; verify platform/publisher duration, existing short-series QA unchanged; revise implementation before publishing longer files",
+    "duration_note": "Category-specific targets in short_form_editorial. Current verified Office pipeline accepts 58s; add tested short-form validation before release. Do not pad short comedy to 58 seconds.",
     "narration": "clear natural Vietnamese, licensed or self-recorded voice",
     "visual": "actual verified controls in own demo capture or explicitly labeled simulation; red box/arrow, BẤM VÀO ĐÂY, zoom, step number, synced captions, show test outcome; no text-only video",
     "metadata": "specific Vietnamese title, original description, relevant keywords and hashtags, source links, version/model, safe instructions",
@@ -248,5 +248,90 @@
     ],
     "execution": "Research official sources for version-specific steps, make original demonstration, validate actual video and publish each eligible export immediately using the existing serialized Buffer pipeline. Add actual testable sample-proof handlers for new tutorial families; the current original-release code only recognizes word_replace and ppt_align. Never assert an unsupported media type passed QA. Maintain existing duplicate and quota protections. Do not recycle previously published Windows+V, Storage, Startup Apps, Snipping Tool, Word Ctrl+H or PowerPoint alignment.",
     "counting": "Topic suggestions are not completed scripts, videos, or publications. 1.6 million source questions are a long-term research corpus, not a verified count of unique usable tutorials."
+  },
+  "channel_editorial_mix": {
+    "updated": "2026-12-15",
+    "channel": "@goccongnghetienich",
+    "positioning": "Công nghệ kết hợp mọi khía cạnh hữu ích, thú vị của cuộc sống con người.",
+    "policy": "Mix original technology, lifestyle, entertainment, culture, arts, travel, science and society. Technology remains the core identity; no new channel or rename. Target mix is adjustable, not a batch gate.",
+    "target_mix_per_10": [
+      {
+        "group": "CNTT và công nghệ",
+        "count": 5
+      },
+      {
+        "group": "Vui nhộn, giải trí",
+        "count": 1
+      },
+      {
+        "group": "Đời sống, gia đình, ẩm thực",
+        "count": 1
+      },
+      {
+        "group": "Văn hóa, nghệ thuật",
+        "count": 1
+      },
+      {
+        "group": "Du lịch, khám phá",
+        "count": 1
+      },
+      {
+        "group": "Xã hội, giáo dục, khoa học, kỹ năng sống",
+        "count": 1
+      }
+    ],
+    "rights": "Original or properly licensed assets and audio; no copying viral clips. Disclose fictional stories and AI/simulations as appropriate. Verify factual and current claims. Do not use personal information or dangerous stunts."
+  },
+  "short_form_editorial": {
+    "updated": "2026-12-15",
+    "owner_goal": "Video vui và đời sống ngắn gọn, cuốn hút, không kéo dài nhiều phút.",
+    "duration_targets_seconds": {
+      "comedy": [
+        10,
+        25
+      ],
+      "everyday_story": [
+        15,
+        30
+      ],
+      "life_tip": [
+        20,
+        40
+      ],
+      "travel": [
+        15,
+        40
+      ],
+      "culture_arts": [
+        25,
+        45
+      ],
+      "science_society": [
+        30,
+        60
+      ],
+      "simple_IT": [
+        20,
+        40
+      ],
+      "multi_step_IT": [
+        45,
+        90
+      ]
+    },
+    "initial_comedy_target_seconds": 22,
+    "hook": "Start the relatable situation within 1–2 seconds, avoid logo intros, cut dead air, visual change or meaningful movement every 2–4 seconds, deliver payoff near the end, brief close. Do not add repetitive filler to meet a length requirement.",
+    "retention": "Compare original distinct clips of 10–15, 16–25 and 26–35 seconds using actual watch time, completion rate, shares per view and follows; do not claim universal optimum or guaranteed virality. No duplicate uploads for tests. Longer duration only when necessary for clarity.",
+    "sources": [
+      {
+        "url": "https://ads.tiktok.com/business/en/guides/video-advertising-guide",
+        "note": "Official ad guidance: early hook and 21–34s advertising recommendation, not universal organic rule."
+      },
+      {
+        "url": "https://www.revid.ai/blog/viral-video-lengths",
+        "note": "2026 observational study of already successful videos; short clips share well, length alone does not predict performance."
+      }
+    ],
+    "pipeline": "Keep existing production QA and publisher integrity. Add tested duration profiles and category-specific original-content evidence for new shorter media instead of falsely marking it as 58s or an Office tutorial. Publish each independently eligible export immediately, subject to platform/account limits."
   }
 }
