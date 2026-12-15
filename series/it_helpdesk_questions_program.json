@@ -161,7 +161,7 @@
     "visual": "actual verified controls in own demo capture or explicitly labeled simulation; red box/arrow, BẤM VÀO ĐÂY, zoom, step number, synced captions, show test outcome; no text-only video",
     "metadata": "specific Vietnamese title, original description, relevant keywords and hashtags, source links, version/model, safe instructions",
     "quality": "test actual exported MP4 audio, captions, duration, visibility, rights, exact source and method, no duplicated upload by canonical topic + script + media fingerprint + sent/pending ledger; backup/rollback for destructive changes; no employer identifiers/credentials/OTP, no security bypass",
-    "approval": "Owner authorizes proactive review and publishing of eligible original tutorials; use evidence-backed documented QA only, never fake human approval or override provider-specific consent/approval; retain existing manual gates until a valid revised workflow is verified.",
+    "approval": "Owner authorizes proactive automated evidence-based QA and immediate publication of original eligible tutorials. Existing verified Word/PowerPoint automation is the model; extend real checks for additional categories without pretending human review occurred. Retain provider-specific consent and rights gates.",
     "publication": "One authorized publisher Buffer, validate exact account and current queue, actual post receipt and permalink; no auto publish from source commit, no spending; respect per-account caps, do not claim all-world uniqueness."
   },
   "long_term_coverage": {
@@ -174,5 +174,79 @@
     "priority": "Complete and publish available qualifying video before expanding backlog. No fictional approvals, no copied answers or media, no unverified solutions.",
     "first_intake_status": "QUESTION_LISTING_OBSERVED_DETAIL_REOPEN_BLOCKED_FIX_NOT_VERIFIED",
     "first_intake_source": "https://learn.microsoft.com/en-us/answers/questions/"
+  },
+  "topic_rotation": {
+    "policy": "Mix distinct practical IT topics across the day, not just Office. Select the next eligible non-Office item now because MX102 Word and MX103 PowerPoint were the two latest published original tutorials. These are production priorities, not a mandatory batch or reason to delay release.",
+    "target_mix_per_10": [
+      {
+        "group": "Windows 10/11",
+        "count": 2
+      },
+      {
+        "group": "Office",
+        "count": 2
+      },
+      {
+        "group": "Printers and scanners",
+        "count": 1
+      },
+      {
+        "group": "Networking",
+        "count": 1
+      },
+      {
+        "group": "Zalo and everyday apps",
+        "count": 1
+      },
+      {
+        "group": "Phone, Android/iOS",
+        "count": 1
+      },
+      {
+        "group": "Security, accounts, backup",
+        "count": 1
+      },
+      {
+        "group": "Hardware, peripherals, diagnostics",
+        "count": 1
+      }
+    ],
+    "scale": "For 20 videos, aim to double each category. Adjust for verified demand and available eligible exports; avoid more than two consecutive uploads in the same category where alternatives are ready. Never hold a finished eligible video solely for the mix.",
+    "next_non_office_candidates": [
+      {
+        "topic": "Windows 11: kiểm tra quyền micro khi ứng dụng không thu tiếng",
+        "state": "research_and_verify"
+      },
+      {
+        "topic": "Máy in: kiểm tra hàng đợi khi máy báo Offline",
+        "state": "research_and_verify"
+      },
+      {
+        "topic": "Mạng: kiểm tra kết nối Wi-Fi và địa chỉ IP bằng ipconfig",
+        "state": "research_and_verify"
+      },
+      {
+        "topic": "Zalo PC: kiểm tra thư mục tải về và bảo vệ dữ liệu trước khi dọn",
+        "state": "research_and_verify"
+      },
+      {
+        "topic": "Android: kiểm tra quyền ứng dụng",
+        "state": "check_existing_CN017_preview_and_prior_publications"
+      },
+      {
+        "topic": "Màn hình kép: chọn Duplicate hoặc Extend bằng Windows + P",
+        "state": "research_and_verify"
+      },
+      {
+        "topic": "Tài khoản: bảo vệ mã xác thực hai bước và lưu mã khôi phục an toàn",
+        "state": "research_and_verify"
+      },
+      {
+        "topic": "USB: xử lý an toàn khi máy không nhận thiết bị",
+        "state": "research_and_verify"
+      }
+    ],
+    "execution": "Research official sources for version-specific steps, make original demonstration, validate actual video and publish each eligible export immediately using the existing serialized Buffer pipeline. Add actual testable sample-proof handlers for new tutorial families; the current original-release code only recognizes word_replace and ppt_align. Never assert an unsupported media type passed QA. Maintain existing duplicate and quota protections. Do not recycle previously published Windows+V, Storage, Startup Apps, Snipping Tool, Word Ctrl+H or PowerPoint alignment.",
+    "counting": "Topic suggestions are not completed scripts, videos, or publications. 1.6 million source questions are a long-term research corpus, not a verified count of unique usable tutorials."
   }
 }
