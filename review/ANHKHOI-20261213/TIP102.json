@@ -1,0 +1,93 @@
+{
+  "id": "TIP102",
+  "title": "Chia đôi màn hình, đối chiếu tài liệu nhanh",
+  "source": "https://support.microsoft.com/en-us/windows/experience/snap-your-windows",
+  "voice_preset": "Anh Khôi",
+  "voice_sdk": "vieneu==3.7.1",
+  "voice_rights": "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo#-usage-rights--licensing-faq",
+  "source_capture_sha256": "0b6d1b6428f2cdda73058f8a0e21a106b9b96e6a31070c1320b845574b1231ea",
+  "native_device_capture": true,
+  "original_example_data": true,
+  "red_highlight_and_arrow": true,
+  "final_target_visual_qa": false,
+  "agent_audio_visual_qa": false,
+  "owner_delegation": "Có bôi đỏ và k cần đưa tôi xem bạn duyệt hết nhé",
+  "human_watched": false,
+  "agent_approved": false,
+  "approved_for_publication": false,
+  "approved_for_buffer": false,
+  "status": "RENDERED_AWAITING_AGENT_QA",
+  "sha256": "681197516caf224d9fb318aad67f040350a422d282f5a60c5d8e6ae3b1c74c96",
+  "duration_seconds": 58,
+  "captions_burned": true,
+  "caption_count": 14,
+  "voice_over_music_db": 32.54,
+  "pacing": [
+    {
+      "scene": 0,
+      "narration_seconds": 4.43225,
+      "tempo": 1.0,
+      "text": "Đang đối chiếu hai tài liệu mà phải đổi qua lại liên tục? Hãy đặt hai cửa sổ cạnh nhau."
+    },
+    {
+      "scene": 1,
+      "narration_seconds": 4.9109375,
+      "tempo": 1.0,
+      "text": "Đầu tiên, bấm chọn cửa sổ muốn đặt bên trái. Phím tắt sẽ tác động lên cửa sổ đang được chọn."
+    },
+    {
+      "scene": 2,
+      "narration_seconds": 4.717583333333334,
+      "tempo": 1.0,
+      "text": "Giữ phím Windows rồi bấm mũi tên trái. Cửa sổ đang dùng sẽ được đưa về phía trái màn hình."
+    },
+    {
+      "scene": 3,
+      "narration_seconds": 5.148916666666667,
+      "tempo": 1.0,
+      "text": "Tiếp theo, chọn cửa sổ thứ hai. Bạn có thể dùng gợi ý của Windows hoặc chọn cửa sổ đó trực tiếp."
+    },
+    {
+      "scene": 4,
+      "narration_seconds": 5.161020833333334,
+      "tempo": 1.0,
+      "text": "Giữ Windows và bấm mũi tên phải. Bây giờ có thể đọc một bên và nhập thông tin ở bên còn lại."
+    },
+    {
+      "scene": 5,
+      "narration_seconds": 5.106958333333333,
+      "tempo": 1.0,
+      "text": "Nếu cửa sổ không sang đúng phía mong muốn, hãy kiểm tra bạn đã chọn đúng cửa sổ trước khi bấm phím."
+    },
+    {
+      "scene": 6,
+      "narration_seconds": 5.347625,
+      "tempo": 1.0,
+      "text": "Nhìn lại hai cửa sổ, chọn kích thước dễ đọc. Cách bố trí thực tế có thể khác theo ứng dụng và màn hình."
+    }
+  ],
+  "ffprobe": {
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 720,
+        "height": 1280,
+        "avg_frame_rate": "30/1"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0"
+      }
+    ],
+    "format": {
+      "duration": "58.000000",
+      "size": "1742431"
+    }
+  },
+  "caption": "Chia đôi cửa sổ bằng Win+mũi tên trái/phải để đối chiếu tài liệu. Quay Windows thật, giọng AI. #Windows11 #MeoMayTinh",
+  "PUBLISH_ENABLED": false,
+  "DRY_RUN": true
+}
