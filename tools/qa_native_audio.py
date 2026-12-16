@@ -1,5 +1,5 @@
 """Measure actual pinned MP4 speech with free CPU ASR; never approve or publish."""
-import argparse,hashlib,json,re,unicodedata,subprocess
+import argparse,hashlib,json,re,unicodedata,subprocess,os
 from pathlib import Path
 from difflib import SequenceMatcher
 EXPECTED={
@@ -50,8 +50,13 @@ def main():
     inputs=pinned_inputs(args.media)
     print("EXACT_NATIVE_MP4_INPUTS_PASS",len(inputs),flush=True)
     if args.check_only:return
+    os.environ["HF_HUB_DISABLE_TELEMETRY"]="1"
+    os.environ["ORT_DISABLE_TELEMETRY"]="1"
+    from huggingface_hub import snapshot_download
+    model_path=snapshot_download("Systran/faster-whisper-medium",cache_dir="/tmp/native-asr-model")
+    os.environ["HF_HUB_OFFLINE"]="1"
     from faster_whisper import WhisperModel
-    model=WhisperModel("small",device="cpu",compute_type="int8",cpu_threads=2,num_workers=1,download_root="/tmp/native-asr-model")
+    model=WhisperModel(model_path,device="cpu",compute_type="int8",cpu_threads=2,num_workers=1,local_files_only=True)
     args.out.mkdir(parents=True,exist_ok=True)
     summary=[]
     for vid,p,proof in inputs:
@@ -64,10 +69,11 @@ def main():
         expected=" ".join(x["text"] for x in proof["pacing"])
         score=SequenceMatcher(None,normalize(expected),normalize(recognized),autojunk=False).ratio()
         out={"id":vid,"sha256":proof["sha256"],"source_run":49793516343,"source_artifact":16997895965,
-             "method":"faster-whisper1.2.1 small CPU int8; vi; beam5; no initial prompt; no expected-script conditioning",
+             "method":"faster-whisper1.2.1 medium CPU int8; vi; beam5; no initial prompt; no expected-script conditioning",
              "recognized_text":recognized,"expected_narration":expected,"normalized_character_similarity":round(score,6),
+             "normalized_word_sequence_similarity":round(SequenceMatcher(None,normalize(expected).split(),normalize(recognized).split(),autojunk=False).ratio(),6),
              "word_error_rate":round(word_error_rate(expected,recognized),6),"segments":records,
-             "duration":info.duration,"decoder":"FFmpeg actual AAC to16000Hzmono PCM float32; no resynthesis","decoded_samples":len(samples),"model":"Systran/faster-whisper-small","status":"ASR_MEASURED_REQUIRES_REVIEW",
+             "duration":info.duration,"decoder":"FFmpeg actual AAC to16000Hzmono PCM float32; no resynthesis","decoded_samples":len(samples),"model":"Systran/faster-whisper-medium","model_revision":Path(model_path).name,"telemetry_disabled_before_import":True,"hf_offline_during_inference":True,"status":"ASR_MEASURED_REQUIRES_REVIEW",
              "human_audition":False,"approved_for_publication":False,"approved_for_buffer":False,
              "limitations":"ASR text/errors are evidence for review, not proof of pronunciation quality or human listening; no invented pass threshold."}
         (args.out/(vid+"-asr.json")).write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
