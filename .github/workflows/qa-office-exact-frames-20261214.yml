@@ -1,15 +1,19 @@
 name: Exact Office MP4 visual evidence (no publication)
 on:
   push:
-    branches: ['production/anh-khoi-red-tips-20261213']
-    paths: ['.github/workflows/qa-office-exact-frames-20261214.yml']
+    branches: ['production/anh-khoi-red-tips-20261213', 'fix/native-mp4-asr-20261216']
+    paths: ['.github/workflows/qa-office-exact-frames-20261214.yml', 'tools/qa_native_audio.py']
 permissions:
-  contents: write
+  contents: read
+  actions: read
 concurrency:
   group: office-exact-frame-evidence
   cancel-in-progress: false
 jobs:
   review:
+    if: github.ref == 'refs/heads/production/anh-khoi-red-tips-20261213'
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -51,3 +55,42 @@ jobs:
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'Save exact final Office video frames for evidence review only'
           git push origin HEAD:"$GITHUB_REF"
+
+  native_audio:
+    if: github.ref == 'refs/heads/fix/native-mp4-asr-20261216'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+    env:
+      PUBLISH_ENABLED: 'false'
+      DRY_RUN: 'true'
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: anh-khoi-native-tips-final
+          run-id: '49793516343'
+          github-token: ${{ github.token }}
+          path: exact-native-review
+      - name: Validate exact MP4 hashes before installing model or ASR
+        run: python tools/qa_native_audio.py --media exact-native-review --out audio-review --check-only
+      - name: Install free local CPU ASR only
+        run: |
+          python -m pip install 'faster-whisper==1.2.1' 'tokenizers==0.23.3'
+          python -m pip check
+      - name: Transcribe actual original voice without script conditioning
+        run: python tools/qa_native_audio.py --media exact-native-review --out audio-review
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-exact-mp4-audio-review
+          path: audio-review/
+          if-no-files-found: error
+          retention-days: 14
