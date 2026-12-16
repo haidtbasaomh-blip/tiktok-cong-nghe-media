@@ -16,7 +16,7 @@ import pyautogui as ui
 from PIL import ImageGrab
 import websocket
 from native_text_input import type_native_query
-from native_find_control import NativeFindControl, verify_find_edit, verify_edit_foreground
+from native_find_control import NativeFindControl, verify_find_edit, verify_edit_foreground, owned_find_popup
 import atexit
 from native_window_focus import focus_verified, unique_window, on_verified_window, is_runner_wsl_popup, checked_frame, verified_find_query
 
@@ -28,6 +28,9 @@ user32.IsWindowVisible.argtypes=[wintypes.HWND]
 user32.GetWindowTextW.argtypes=[wintypes.HWND,wintypes.LPWSTR,ctypes.c_int]
 user32.GetClassNameW.argtypes=[wintypes.HWND,wintypes.LPWSTR,ctypes.c_int]
 user32.GetForegroundWindow.restype=wintypes.HWND
+user32.GetAncestor.argtypes=[wintypes.HWND,wintypes.UINT]
+user32.GetAncestor.restype=wintypes.HWND
+user32.GetWindowThreadProcessId.argtypes=[wintypes.HWND,ctypes.POINTER(wintypes.DWORD)]
 user32.IsWindow.argtypes=[wintypes.HWND]
 user32.IsIconic.argtypes=[wintypes.HWND]
 user32.SetForegroundWindow.argtypes=[wintypes.HWND]
@@ -210,13 +213,23 @@ ConvertTo-Json -InputObject @($values) -Compress
     (ROOT/'find-diagnostic.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2),encoding='utf8')
     print('NATIVE_FIND_DIAGNOSTIC',json.dumps(summary,ensure_ascii=False),flush=True)
 
+def find_popup_owned(actual,expected):
+    def pid(hwnd):
+        value=wintypes.DWORD();user32.GetWindowThreadProcessId(wintypes.HWND(hwnd),ctypes.byref(value));return value.value
+    def cls(hwnd):
+        value=ctypes.create_unicode_buffer(256);user32.GetClassNameW(wintypes.HWND(hwnd),value,256);return value.value
+    owner=lambda hwnd:user32.GetAncestor(wintypes.HWND(hwnd),3)
+    valid=owned_find_popup(actual,expected,owner,pid,cls)
+    print('NATIVE_FIND_POPUP_OWNERSHIP',json.dumps({'actual':actual,'expected':expected,'root_owner':owner(actual),'actual_pid':pid(actual),'expected_pid':pid(expected),'actual_class':cls(actual),'expected_class':cls(expected),'verified':valid}),flush=True)
+    return valid
+
 def search_unwrapped(text):
     def type_text(value):
         ensure_foreground()
         if FIND_CONTROL.query(ACTIVE_HWND,'focus')['focused'] is not True:raise RuntimeError('NATIVE_FIND_FOCUS_LOST_BEFORE_TYPE')
         def focused_input():
             if FIND_CONTROL.query(ACTIVE_HWND,'focus')['focused'] is not True:raise RuntimeError('NATIVE_FIND_FOCUS_LOST_BEFORE_TYPE')
-            focus_evidence=verify_edit_foreground(ACTIVE_HWND,user32.GetForegroundWindow,lambda:FIND_CONTROL.query(ACTIVE_HWND,'read')['focused'],time.sleep)
+            focus_evidence=verify_edit_foreground(ACTIVE_HWND,user32.GetForegroundWindow,lambda:FIND_CONTROL.query(ACTIVE_HWND,'read')['focused'],time.sleep,owned_foreground=find_popup_owned)
             print('NATIVE_EDIT_FOCUS_STABLE',json.dumps(focus_evidence),flush=True)
             return type_native_query(value)
         evidence=on_verified_window(ACTIVE_HWND,user32,focus,focused_input)
