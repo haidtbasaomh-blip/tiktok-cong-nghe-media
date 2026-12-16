@@ -2,7 +2,7 @@ name: Produce three native Windows tips with Anh Khoi and red highlights
 on:
   workflow_dispatch:
   push:
-    branches: ['fix/native-find-diagnostic-20261216', 'production/anh-khoi-red-tips-20261213', 'fix/native-focus-smoke-20261216']
+    branches: ['fix/native-find-diagnostic-20261216', 'production/anh-khoi-red-tips-20261213', 'fix/native-focus-smoke-20261216', 'fix/native-reuse-capture-20261216']
     paths:
       - '.github/workflows/anh-khoi-red-tips-20261213.yml'
       - 'tools/capture_red_tips.py'
@@ -17,11 +17,13 @@ on:
       - 'series/anh_khoi_red_tips_20261213.json'
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: anh-khoi-native-tips-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   capture:
+    if: github.ref != 'refs/heads/fix/native-reuse-capture-20261216'
     runs-on: windows-11-arm
     timeout-minutes: 15
     steps:
@@ -56,12 +58,13 @@ jobs:
           if-no-files-found: error
           retention-days: ${{ github.ref == 'refs/heads/fix/native-find-diagnostic-20261216' && 1 || 14 }}
   render:
-    if: github.ref == 'refs/heads/production/anh-khoi-red-tips-20261213'
+    if: always() && ((github.ref == 'refs/heads/production/anh-khoi-red-tips-20261213' && needs.capture.result == 'success') || github.ref == 'refs/heads/fix/native-reuse-capture-20261216')
     needs: capture
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
       contents: write
+      actions: read
     env:
       PUBLISH_ENABLED: 'false'
       DRY_RUN: 'true'
@@ -71,6 +74,8 @@ jobs:
         with:
           name: anh-khoi-native-tips-capture
           path: native-capture
+          run-id: ${{ github.ref == 'refs/heads/fix/native-reuse-capture-20261216' && '49753638538' || github.run_id }}
+          github-token: ${{ github.token }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -94,6 +99,9 @@ jobs:
           assert tokenizer.encode('unknown', add_special_tokens=False).ids == [0]
           print('TOKENIZER_ENCODE_API_PASS', version('tokenizers'))
           PY
+      - name: Recheck exact pinned raw metadata and every original JPEG on reuse branch
+        if: github.ref == 'refs/heads/fix/native-reuse-capture-20261216'
+        run: python tools/verify_pinned_capture.py native-capture
       - name: Render native footage, licensed preset voice and burned subtitles; decode all streams
         run: python tools/render_red_tips.py --native native-capture --out batch-output
       - uses: actions/upload-artifact@v4
@@ -104,6 +112,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - name: Preserve actual MP4s and proof on this isolated branch
+        if: github.ref == 'refs/heads/production/anh-khoi-red-tips-20261213'
         run: |
           test "$GITHUB_REF" = 'refs/heads/production/anh-khoi-red-tips-20261213'
           test "$(git ls-remote origin "$GITHUB_REF" | cut -f1)" = "$GITHUB_SHA"
