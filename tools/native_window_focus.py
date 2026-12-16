@@ -10,7 +10,9 @@ def focus_verified(hwnd, api, press_alt, sleep, diagnostic, attempts=3):
         # Restoring every time also alters maximized/snap layouts. Only restore
         # a genuinely minimized window; otherwise retain its geometry.
         if api.IsIconic(hwnd):api.ShowWindow(hwnd,9)
-        press_alt()
+        if api.GetForegroundWindow()==hwnd and api.IsWindow(hwnd):
+            return {'hwnd':hwnd,'attempts':attempt,'foreground_verified':True}
+        if attempt:press_alt()
         api.SetForegroundWindow(hwnd)
         sleep(.25*(attempt+1))
         actual=api.GetForegroundWindow()
@@ -19,6 +21,16 @@ def focus_verified(hwnd, api, press_alt, sleep, diagnostic, attempts=3):
             return {'hwnd':hwnd,'attempts':attempt+1,'foreground_verified':True}
     diagnostic({'expected':hwnd,'observed':observed,'reason':'foreground_mismatch'})
     raise RuntimeError('Native focus not verified after bounded retries')
+
+def on_verified_window(hwnd, api, refocus, action):
+    if not hwnd or not api.IsWindow(hwnd):
+        raise RuntimeError('Native action target missing')
+    if api.GetForegroundWindow()!=hwnd:refocus(hwnd)
+    # Check again immediately before input/capture. Never type into a popup
+    # that stole foreground after the CDP window was initially selected.
+    if api.GetForegroundWindow()!=hwnd:
+        raise RuntimeError('Native action foreground not verified')
+    return action()
 
 def unique_window(rows, token):
     if not isinstance(token,str) or not token.strip():

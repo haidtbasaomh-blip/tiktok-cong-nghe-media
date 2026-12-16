@@ -14,7 +14,7 @@ import urllib.request
 import pyautogui as ui
 from PIL import ImageGrab
 import websocket
-from native_window_focus import focus_verified, unique_window
+from native_window_focus import focus_verified, unique_window, on_verified_window
 
 ROOT=Path('native-capture'); ROOT.mkdir(exist_ok=True)
 user32=ctypes.windll.user32
@@ -53,12 +53,16 @@ def edge_window(fragment):
         time.sleep(.3)
     raise RuntimeError('Native browser target unavailable: '+fragment)
 
+ACTIVE_HWND=None
+
 def focus(h):
+    global ACTIVE_HWND
     def diagnostic(data):
         (ROOT/'focus-diagnostic.json').write_text(json.dumps(data,indent=2),encoding='utf8')
         ImageGrab.grab().convert('RGB').save(ROOT/'focus-diagnostic.jpg')
     result=focus_verified(h,user32,lambda:ui.press('alt'),time.sleep,diagnostic)
-    print('NATIVE_FOCUS_VERIFIED',json.dumps(result),flush=True)
+    ACTIVE_HWND=h
+    if result['attempts']:print('NATIVE_FOCUS_VERIFIED',json.dumps(result),flush=True)
     return result
 
 def rect(h):
@@ -102,7 +106,8 @@ def assert_page(name,present=True):
     if actual!=present:raise RuntimeError('Native keyboard result wrong for '+name)
 
 def perform(keys):
-    ui.hotkey(*keys); time.sleep(.35)
+    on_verified_window(ACTIVE_HWND,user32,focus,lambda:ui.hotkey(*keys))
+    time.sleep(.35)
 
 def desktop_setup():
     if ui.size().width<800:raise RuntimeError('Desktop too small')
@@ -170,7 +175,7 @@ def record(vid,scene,seconds,actions,target):
         elapsed=time.monotonic()-start
         for i,(when,fn) in enumerate(actions):
             if i not in done and elapsed>=when:fn();done.add(i)
-        image=ImageGrab.grab().convert('RGB')
+        image=on_verified_window(ACTIVE_HWND,user32,focus,lambda:ImageGrab.grab().convert('RGB'))
         x,y=ui.position();name=f'{scene:02d}-{n:04d}.jpg'
         image.save(folder/name,quality=85)
         rows.append({'time':round(time.monotonic()-start,3),'file':name,'cursor':[x,y]})
@@ -192,8 +197,8 @@ for video in spec['videos']:
     elif kind=='snap':
         a=open_page('a.html',True);h_a=activate(a);b=open_page('b.html',True);h_b=activate(b)
         if h_a==h_b:raise RuntimeError('Two native windows required for Snap')
-        def snap_left():focus(h_a);perform(('win','left'));ui.press('escape')
-        def snap_right():focus(h_b);perform(('win','right'));ui.press('escape')
+        def snap_left():focus(h_a);perform(('win','left'));on_verified_window(ACTIVE_HWND,user32,focus,lambda:ui.press('escape'))
+        def snap_right():focus(h_b);perform(('win','right'));on_verified_window(ACTIVE_HWND,user32,focus,lambda:ui.press('escape'))
         def verify_split():
             ra,rb=rect(h_a),rect(h_b);w=ui.size().width
             if not(ra[0]<w*.1 and w*.35<ra[2]<w*.75 and rb[0]>w*.3 and rb[2]>w*.85):raise RuntimeError('Native Snap geometry not verified')
@@ -205,13 +210,13 @@ for video in spec['videos']:
     else:
         # Restore a full-size single native browser for the Find-on-page demonstration.
         t=open_page('find.html',True);h=activate(t);focus(h);user32.ShowWindow(wintypes.HWND(h),3);time.sleep(.5)
-        def search(text):perform(('ctrl','f'));perform(('ctrl','a'));ui.write(text,interval=.10)
+        def search(text):perform(('ctrl','f'));perform(('ctrl','a'));on_verified_window(ACTIVE_HWND,user32,focus,lambda:ui.write(text,interval=.10))
         plans=[([],[0,100,1020,690]), ([(2,lambda:perform(('ctrl','f')))],[550,55,1020,155]),
           ([(2,lambda:search('SAO LUU'))],[550,55,1020,155]),
-          ([(2,lambda:ui.press('enter'))],[550,55,1020,155]),
+          ([(2,lambda:perform(('enter',)))],[550,55,1020,155]),
           ([(2,lambda:perform(('shift','enter')))],[550,55,1020,155]),
           ([(2,lambda:search('SAO LUUU')),(5,lambda:search('SAO LUU'))],[550,55,1020,155]),
-          ([(2,lambda:ui.press('escape'))],[0,100,1020,690])]
+          ([(2,lambda:perform(('escape',)))],[0,100,1020,690])]
     for i,((seconds,*_), (actions,target)) in enumerate(zip(video['scenes'],plans)):
         sc.append(record(vid,i,seconds,actions,target))
     metadata['videos'][vid]={'kind':kind,'scenes':sc,'native_action_capture':True}

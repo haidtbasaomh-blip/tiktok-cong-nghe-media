@@ -1,8 +1,9 @@
 import unittest
 import ast
+import itertools
 from pathlib import Path
 from unittest.mock import Mock
-from native_window_focus import focus_verified,unique_window
+from native_window_focus import focus_verified,unique_window,on_verified_window
 
 class FocusTests(unittest.TestCase):
     def setUp(self):
@@ -20,9 +21,9 @@ class FocusTests(unittest.TestCase):
         self.diag.assert_not_called()
 
     def test_transient_foreground_retries(self):
-        self.api.GetForegroundWindow.side_effect=[99,123]
+        self.api.GetForegroundWindow.side_effect=[99,99,99,123]
         self.assertEqual(self.run_focus()['attempts'],2)
-        self.assertEqual(self.alt.call_count,2)
+        self.assertEqual(self.alt.call_count,1)
 
     def test_permanent_mismatch_still_fails(self):
         self.api.GetForegroundWindow.return_value=99
@@ -46,7 +47,7 @@ class FocusTests(unittest.TestCase):
         self.run_focus();self.api.ShowWindow.assert_called_once_with(123,9)
 
     def test_destroyed_window_cannot_be_verified(self):
-        self.api.IsWindow.side_effect=[True,False,False]
+        self.api.IsWindow.side_effect=itertools.chain([True],itertools.repeat(False))
         with self.assertRaises(RuntimeError):self.run_focus()
 
     def test_invalid_handle(self):
@@ -74,5 +75,29 @@ class FocusTests(unittest.TestCase):
         self.assertEqual(len(loops),1)
         calls=[n for n in ast.walk(loops[0]) if isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and n.func.id=='edge_window']
         self.assertEqual(calls,[], 'Per-video HWNDs must come from their CDP target, not global window selection')
+
+    def test_foreground_already_correct_does_not_send_alt(self):
+        self.assertEqual(self.run_focus()['attempts'],0)
+        self.alt.assert_not_called()
+        self.api.SetForegroundWindow.assert_not_called()
+
+    def test_popup_steals_focus_before_input(self):
+        self.api.GetForegroundWindow.side_effect=[999,123]
+        refocus=Mock();action=Mock()
+        on_verified_window(123,self.api,refocus,action)
+        refocus.assert_called_once_with(123);action.assert_called_once()
+
+    def test_popup_not_recovered_no_keyboard_action(self):
+        self.api.GetForegroundWindow.return_value=999
+        action=Mock()
+        with self.assertRaisesRegex(RuntimeError,'action foreground'):
+            on_verified_window(123,self.api,Mock(),action)
+        action.assert_not_called()
+
+    def test_action_missing_target_no_refocus_or_keyboard(self):
+        self.api.IsWindow.return_value=False
+        refocus=Mock();action=Mock()
+        with self.assertRaises(RuntimeError):on_verified_window(123,self.api,refocus,action)
+        refocus.assert_not_called();action.assert_not_called()
 
 if __name__=='__main__':unittest.main()
