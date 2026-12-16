@@ -16,6 +16,10 @@ $ErrorActionPreference='Stop'
 if([Threading.Thread]::CurrentThread.GetApartmentState() -ne 'MTA'){throw 'Native UIA requires MTA'}
 Add-Type -AssemblyName UIAutomationTypes
 Add-Type -AssemblyName UIAutomationClient
+[Console]::Error.WriteLine('UIA_PHASE initialize-root-start')
+$warmupRoot=[System.Windows.Automation.AutomationElement]::RootElement
+if($null -eq $warmupRoot){throw 'UIA root initialization failed'}
+[Console]::Error.WriteLine('UIA_PHASE initialize-root-complete')
 [Console]::WriteLine('{"ready":true,"apartment":"MTA"}');[Console]::Out.Flush()
 while($null -ne ($line=[Console]::ReadLine())){
   $q=$null
@@ -23,7 +27,9 @@ while($null -ne ($line=[Console]::ReadLine())){
     [Console]::Error.WriteLine('UIA_PHASE request-read')
     $q=ConvertFrom-Json $line
     if($q.action -notin @('focus','read') -or [long]$q.window -le 0){throw 'Invalid native query'}
+    [Console]::Error.WriteLine('UIA_PHASE from-handle-start')
     $root=[System.Windows.Automation.AutomationElement]::FromHandle([intptr][long]$q.window)
+    [Console]::Error.WriteLine('UIA_PHASE from-handle-complete')
     $cond=New-Object -TypeName System.Windows.Automation.PropertyCondition -ArgumentList @([System.Windows.Automation.AutomationElement]::ControlTypeProperty,[System.Windows.Automation.ControlType]::Edit)
     [Console]::Error.WriteLine('UIA_PHASE find-start')
     $matches=@($root.FindAll([System.Windows.Automation.TreeScope]::Descendants,$cond) | Where-Object {$_.Current.Name -eq 'Find on page' -and -not $_.Current.IsOffscreen -and $_.Current.IsEnabled})
