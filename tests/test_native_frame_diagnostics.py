@@ -48,4 +48,26 @@ class FrameDiagnostics(unittest.TestCase):
             locked_frame(threading.RLock(),Mock(),Mock(),lambda:False,frame_valid=lambda f:None,diagnostic=diag)
         self.assertEqual(diag.call_count,2)
 
+class LazyFindDependency(unittest.TestCase):
+    def test_find_transport_is_not_started_at_module_bootstrap(self):
+        import ast
+        from pathlib import Path
+        tree=ast.parse((Path(__file__).parents[1]/'tools/capture_red_tips.py').read_text())
+        top=[n for n in tree.body if not isinstance(n,(ast.FunctionDef,ast.For,ast.If,ast.Try))]
+        calls=[n for root in top for n in ast.walk(root) if isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and n.func.id=='NativeFindControl']
+        self.assertEqual(calls,[])
+
+    def test_find_initializes_before_actions_only_in_find_branch(self):
+        import ast
+        from pathlib import Path
+        tree=ast.parse((Path(__file__).parents[1]/'tools/capture_red_tips.py').read_text())
+        loop=next(n for n in tree.body if isinstance(n,ast.For) and isinstance(n.target,ast.Name) and n.target.id=='video')
+        branch=next(n for n in loop.body if isinstance(n,ast.If))
+        restore,snap,find=branch.body,branch.orelse[0].body,branch.orelse[0].orelse
+        def init_calls(nodes):
+            return [n for root in nodes for n in ast.walk(root) if isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and n.func.id=='initialize_find_control']
+        self.assertEqual(init_calls(restore),[]);self.assertEqual(init_calls(snap),[])
+        self.assertEqual(len(init_calls(find)),1)
+        self.assertEqual(find[0].value.func.id,'initialize_find_control')
+
 if __name__=='__main__':unittest.main()

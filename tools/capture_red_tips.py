@@ -306,10 +306,16 @@ if os.environ.get('NATIVE_FOCUS_SMOKE_ONLY')=='true':
     raise SystemExit(0)
 
 threading.Thread(target=watch_runner_popups,daemon=True).start()
-FIND_CONTROL=NativeFindControl()
-atexit.register(FIND_CONTROL.close)
+FIND_CONTROL=None
+def initialize_find_control():
+    global FIND_CONTROL
+    if FIND_CONTROL is None:
+        FIND_CONTROL=NativeFindControl()
+        atexit.register(FIND_CONTROL.close)
+    return FIND_CONTROL
 
 if os.environ.get('NATIVE_FIND_SMOKE_ONLY')=='true':
+    initialize_find_control()
     target=open_page('find.html',True);focus(activate(target))
     search('SAO LUU')
     (ROOT/'capture.json').write_text(json.dumps({'mode':'native_find_smoke','find_checks':FIND_CHECKS,'publish_enabled':False},indent=2),encoding='utf8')
@@ -367,6 +373,7 @@ for video in spec['videos']:
           ([(2,snap_right),(5,verify_split)],[510,60,1020,690]),
           ([(2,lambda:focus(h_a))],[0,60,510,690]),([],[0,60,1020,690])]
     else:
+        initialize_find_control()
         # Restore a full-size single native browser for the Find-on-page demonstration.
         t=open_page('find.html',True);h=activate(t);focus(h);user32.ShowWindow(wintypes.HWND(h),3);time.sleep(.5)
         # Search helper is shared with the short native diagnostic.
