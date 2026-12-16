@@ -1,0 +1,93 @@
+{
+  "id": "TIP101",
+  "title": "Lỡ đóng tab? Mở lại trong ba phím",
+  "source": "https://support.microsoft.com/en-us/edge/keyboard-shortcuts-in-microsoft-edge",
+  "voice_preset": "Anh Khôi",
+  "voice_sdk": "vieneu==3.7.1",
+  "voice_rights": "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo#-usage-rights--licensing-faq",
+  "source_capture_sha256": "61ea25da23d76456c89bcd7cf5f6f8d65d291ffbbd2224d08e5cccb9a324f558",
+  "native_device_capture": true,
+  "original_example_data": true,
+  "red_highlight_and_arrow": true,
+  "final_target_visual_qa": false,
+  "agent_audio_visual_qa": false,
+  "owner_delegation": "Có bôi đỏ và k cần đưa tôi xem bạn duyệt hết nhé",
+  "human_watched": false,
+  "agent_approved": false,
+  "approved_for_publication": false,
+  "approved_for_buffer": false,
+  "status": "RENDERED_AWAITING_AGENT_QA",
+  "sha256": "87496a4e4f45c018755dc3cd393200c02ee7d16e6d6e1a2b2d00457b1d1232a9",
+  "duration_seconds": 58,
+  "captions_burned": true,
+  "caption_count": 14,
+  "voice_over_music_db": 32.24,
+  "pacing": [
+    {
+      "scene": 0,
+      "narration_seconds": 3.9181458333333334,
+      "tempo": 1.0,
+      "text": "Lỡ đóng mất trang đang đọc? Có một tổ hợp ba phím giúp mở lại tab vừa đóng."
+    },
+    {
+      "scene": 1,
+      "narration_seconds": 4.635104166666666,
+      "tempo": 1.0,
+      "text": "Trước hết, chọn đúng cửa sổ trình duyệt. Mẹo này dùng được trên Chrome và Edge trong Windows."
+    },
+    {
+      "scene": 2,
+      "narration_seconds": 3.9445208333333333,
+      "tempo": 1.0,
+      "text": "Giữ phím Control và Shift, rồi bấm T. Tab vừa đóng sẽ được mở lại."
+    },
+    {
+      "scene": 3,
+      "narration_seconds": 4.6761875,
+      "tempo": 1.0,
+      "text": "Nếu vừa đóng nhiều tab, bạn có thể bấm lại tổ hợp này để mở lần lượt các tab đã đóng."
+    },
+    {
+      "scene": 4,
+      "narration_seconds": 5.0901875,
+      "tempo": 1.0,
+      "text": "Ở ví dụ này, hai trang đã bị đóng. Bấm một lần để lấy lại trang gần nhất, rồi bấm thêm lần nữa."
+    },
+    {
+      "scene": 5,
+      "narration_seconds": 4.868833333333333,
+      "tempo": 1.0,
+      "text": "Chú ý, Control T chỉ mở tab mới. Muốn khôi phục tab cũ, cần thêm phím Shift ở giữa."
+    },
+    {
+      "scene": 6,
+      "narration_seconds": 5.9129375,
+      "tempo": 1.0,
+      "text": "Kiểm tra tiêu đề và nội dung trang sau khi mở lại. Đây là mẹo khôi phục tab, không phải khôi phục mọi dữ liệu đã nhập."
+    }
+  ],
+  "ffprobe": {
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 720,
+        "height": 1280,
+        "avg_frame_rate": "30/1"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0"
+      }
+    ],
+    "format": {
+      "duration": "58.000000",
+      "size": "1782523"
+    }
+  },
+  "caption": "Lỡ đóng tab? Dùng Ctrl+Shift+T trên Chrome/Edge. Quay thao tác thật, giọng AI Anh Khôi. #MeoMayTinh #GocCongNgheTienIch",
+  "PUBLISH_ENABLED": false,
+  "DRY_RUN": true
+}
