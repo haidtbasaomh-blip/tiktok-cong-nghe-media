@@ -1,5 +1,5 @@
 """Measure actual pinned MP4 speech with free CPU ASR; never approve or publish."""
-import argparse,hashlib,json,re,unicodedata
+import argparse,hashlib,json,re,unicodedata,subprocess
 from pathlib import Path
 from difflib import SequenceMatcher
 EXPECTED={
@@ -36,6 +36,15 @@ def pinned_inputs(root):
         inputs.append((vid,p,proof))
     return inputs
 
+def decode_pinned_pcm(path):
+    import numpy as np
+    raw=subprocess.check_output(["ffmpeg","-v","error","-xerror","-i",str(path),"-vn","-f","f32le","-ac","1","-ar","16000","pipe:1"])
+    samples=np.frombuffer(raw,dtype="<f4").copy()
+    if not len(samples) or not np.isfinite(samples).all() or abs(len(samples)/16000-58)>.1 or float(np.max(np.abs(samples)))<.01:
+        raise RuntimeError("EXACT_AUDIO_PCM_INVALID")
+    print("ACTUAL_PCM_DECODE_PASS",path.name,len(samples),flush=True)
+    return samples
+
 def main():
     ap=argparse.ArgumentParser();ap.add_argument("--media",type=Path,required=True);ap.add_argument("--out",type=Path,required=True);ap.add_argument("--check-only",action="store_true");args=ap.parse_args()
     inputs=pinned_inputs(args.media)
@@ -46,7 +55,8 @@ def main():
     args.out.mkdir(parents=True,exist_ok=True)
     summary=[]
     for vid,p,proof in inputs:
-        segments,info=model.transcribe(str(p),language="vi",beam_size=5,temperature=0,vad_filter=False,condition_on_previous_text=False,word_timestamps=True)
+        samples=decode_pinned_pcm(p)
+        segments,info=model.transcribe(samples,language="vi",beam_size=5,temperature=0,vad_filter=False,condition_on_previous_text=False,word_timestamps=True)
         segments=list(segments)
         records=[{"start":s.start,"end":s.end,"text":s.text,"avg_logprob":s.avg_logprob,"no_speech_prob":s.no_speech_prob,
                   "words":[{"start":w.start,"end":w.end,"word":w.word,"probability":w.probability} for w in (s.words or [])]} for s in segments]
@@ -57,7 +67,7 @@ def main():
              "method":"faster-whisper1.2.1 small CPU int8; vi; beam5; no initial prompt; no expected-script conditioning",
              "recognized_text":recognized,"expected_narration":expected,"normalized_character_similarity":round(score,6),
              "word_error_rate":round(word_error_rate(expected,recognized),6),"segments":records,
-             "duration":info.duration,"model":"Systran/faster-whisper-small","status":"ASR_MEASURED_REQUIRES_REVIEW",
+             "duration":info.duration,"decoder":"FFmpeg actual AAC to16000Hzmono PCM float32; no resynthesis","decoded_samples":len(samples),"model":"Systran/faster-whisper-small","status":"ASR_MEASURED_REQUIRES_REVIEW",
              "human_audition":False,"approved_for_publication":False,"approved_for_buffer":False,
              "limitations":"ASR text/errors are evidence for review, not proof of pronunciation quality or human listening; no invented pass threshold."}
         (args.out/(vid+"-asr.json")).write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
