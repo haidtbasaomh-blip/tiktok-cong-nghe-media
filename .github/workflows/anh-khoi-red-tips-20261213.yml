@@ -99,6 +99,10 @@ jobs:
           assert tokenizer.encode('unknown', add_special_tokens=False).ids == [0]
           print('TOKENIZER_ENCODE_API_PASS', version('tokenizers'))
           PY
+      - name: Test exact captured Find annotation geometry
+        env:
+          PYTHONPATH: tools
+        run: python -m unittest discover -s tests -p 'test_native_render_targets.py' -v
       - name: Recheck exact pinned raw metadata and every original JPEG on reuse branch
         if: github.ref == 'refs/heads/fix/native-reuse-capture-20261216'
         run: python tools/verify_pinned_capture.py native-capture
