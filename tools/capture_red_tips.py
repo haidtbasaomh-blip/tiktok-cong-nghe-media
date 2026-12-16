@@ -14,6 +14,8 @@ import urllib.request
 import pyautogui as ui
 from PIL import ImageGrab
 import websocket
+from native_find_control import NativeFindControl, verify_find_edit
+import atexit
 from native_window_focus import focus_verified, unique_window, on_verified_window, is_runner_wsl_popup, checked_frame, verified_find_query
 
 if os.environ.get('GITHUB_ACTIONS')!='true':raise RuntimeError('DISPOSABLE_GITHUB_RUNNER_REQUIRED')
@@ -194,7 +196,7 @@ ConvertTo-Json -InputObject @($values) -Compress
 def search_unwrapped(text):
     def type_text(value):
         ensure_foreground();on_verified_window(ACTIVE_HWND,user32,focus,lambda:ui.write(value,interval=.05))
-    result=verified_find_query(text,perform,type_text,lambda:clipboard_query(True),clipboard_query,time.sleep)
+    result=verify_find_edit(text,perform,type_text,lambda:FIND_CONTROL.query(ACTIVE_HWND,'focus')['focused'],lambda:FIND_CONTROL.query(ACTIVE_HWND,'read')['value'],time.sleep)
     FIND_CHECKS.append(result)
     print('NATIVE_FIND_VALUE_VERIFIED',json.dumps(result),flush=True)
 
@@ -257,6 +259,9 @@ if os.environ.get('NATIVE_FOCUS_SMOKE_ONLY')=='true':
     (ROOT/'capture.json').write_text(json.dumps({'mode':'focus_smoke_only','results':results,'distinct_windows':[ha,hb],'native_capture_completed':False,'publish_enabled':False},indent=2),encoding='utf8')
     print('NATIVE_FOCUS_SMOKE_PASS',flush=True)
     raise SystemExit(0)
+
+FIND_CONTROL=NativeFindControl()
+atexit.register(FIND_CONTROL.close)
 
 if os.environ.get('NATIVE_FIND_SMOKE_ONLY')=='true':
     target=open_page('find.html',True);focus(activate(target))

@@ -7,6 +7,8 @@ on:
       - '.github/workflows/anh-khoi-red-tips-20261213.yml'
       - 'tools/capture_red_tips.py'
       - 'tools/native_window_focus.py'
+      - 'tools/native_find_control.py'
+      - 'tests/test_native_find_control.py'
       - 'tests/test_native_window_focus.py'
       - 'tools/render_red_tips.py'
       - 'series/anh_khoi_red_tips_20261213.json'
@@ -29,7 +31,7 @@ jobs:
       - name: Test bounded focus and exact window identity offline
         run: |
           $env:PYTHONPATH='tools'
-          python -m unittest discover -s tests -p test_native_window_focus.py -v
+          python -m unittest discover -s tests -p 'test_native*.py' -v
       - name: Record real browser and Windows keyboard actions with identity and geometry checks
         env:
           NATIVE_FOCUS_SMOKE_ONLY: 'false'
