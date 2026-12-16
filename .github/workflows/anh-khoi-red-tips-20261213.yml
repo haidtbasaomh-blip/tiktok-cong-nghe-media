@@ -2,7 +2,7 @@ name: Produce three native Windows tips with Anh Khoi and red highlights
 on:
   workflow_dispatch:
   push:
-    branches: ['production/anh-khoi-red-tips-20261213', 'fix/native-focus-smoke-20261216']
+    branches: ['fix/native-find-diagnostic-20261216', 'production/anh-khoi-red-tips-20261213', 'fix/native-focus-smoke-20261216']
     paths:
       - '.github/workflows/anh-khoi-red-tips-20261213.yml'
       - 'tools/capture_red_tips.py'
@@ -33,6 +33,7 @@ jobs:
       - name: Record real browser and Windows keyboard actions with identity and geometry checks
         env:
           NATIVE_FOCUS_SMOKE_ONLY: 'false'
+          NATIVE_FIND_SMOKE_ONLY: ${{ github.ref == 'refs/heads/fix/native-find-diagnostic-20261216' && 'true' || 'false' }}
         run: python tools/capture_red_tips.py
       - name: Retain native evidence, never browser profiles
         if: always()
@@ -43,6 +44,8 @@ jobs:
             native-capture/capture.json
             native-capture/focus-*.json
             native-capture/focus-*.jpg
+            native-capture/find-*.json
+            native-capture/find-*.jpg
             native-capture/TIP*/
             native-capture/pages/
           if-no-files-found: error

@@ -161,6 +161,47 @@ def perform(keys):
     on_verified_window(ACTIVE_HWND,user32,focus,lambda:ui.hotkey(*keys))
     time.sleep(.35)
 
+def find_diagnostics(text):
+    expected=text
+    try:value=clipboard_query()
+    except Exception as ex:value=type(ex).__name__
+    summary={'expected':expected,'clipboard_type':type(value).__name__,'clipboard_length':len(value) if isinstance(value,str) else None,'clipboard_exact':value==expected,'clipboard_repr':repr(value) if value is None or isinstance(value,str) and len(value)<=40 else 'non-query content omitted'}
+    script=r'''
+Add-Type -AssemblyName UIAutomationClient
+Add-Type -AssemblyName UIAutomationTypes
+$root=[System.Windows.Automation.AutomationElement]::FromHandle([intptr]HWND_VALUE)
+$cond=New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty,[System.Windows.Automation.ControlType]::Edit)
+$values=@()
+foreach($el in $root.FindAll([System.Windows.Automation.TreeScope]::Descendants,$cond)){
+  $vp=$null
+  if($el.TryGetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern,[ref]$vp)){
+    $r=$el.Current.BoundingRectangle
+    $values+=@{name=$el.Current.Name;id=$el.Current.AutomationId;value=$vp.Current.Value;x=$r.X;y=$r.Y;width=$r.Width;height=$r.Height}
+  }
+}
+ConvertTo-Json -InputObject @($values) -Compress
+'''
+    try:
+        result=subprocess.run(['powershell','-NoProfile','-NonInteractive','-Command',script.replace('HWND_VALUE',str(ACTIVE_HWND))],capture_output=True,text=True,timeout=15)
+        summary['uia_exit']=result.returncode
+        summary['uia_values']=json.loads(result.stdout.strip().lstrip('\ufeff')) if result.returncode==0 else []
+        if result.returncode:summary['uia_error']=result.stderr[-800:]
+    except Exception as ex:summary['uia_error']=str(ex)[:300]
+    ImageGrab.grab().convert('RGB').save(ROOT/'find-diagnostic.jpg')
+    (ROOT/'find-diagnostic.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2),encoding='utf8')
+    print('NATIVE_FIND_DIAGNOSTIC',json.dumps(summary,ensure_ascii=False),flush=True)
+
+def search_unwrapped(text):
+    def type_text(value):
+        ensure_foreground();on_verified_window(ACTIVE_HWND,user32,focus,lambda:ui.write(value,interval=.05))
+    result=verified_find_query(text,perform,type_text,lambda:clipboard_query(True),clipboard_query,time.sleep)
+    FIND_CHECKS.append(result)
+    print('NATIVE_FIND_VALUE_VERIFIED',json.dumps(result),flush=True)
+
+def search(text):
+    try:return search_unwrapped(text)
+    finally:find_diagnostics(text)
+
 def desktop_setup():
     if ui.size().width<800:raise RuntimeError('Desktop too small')
     initial=ImageGrab.grab().convert('RGB')
@@ -217,6 +258,13 @@ if os.environ.get('NATIVE_FOCUS_SMOKE_ONLY')=='true':
     print('NATIVE_FOCUS_SMOKE_PASS',flush=True)
     raise SystemExit(0)
 
+if os.environ.get('NATIVE_FIND_SMOKE_ONLY')=='true':
+    target=open_page('find.html',True);focus(activate(target))
+    search('SAO LUU')
+    (ROOT/'capture.json').write_text(json.dumps({'mode':'native_find_smoke','find_checks':FIND_CHECKS,'publish_enabled':False},indent=2),encoding='utf8')
+    print('NATIVE_FIND_SMOKE_PASS',flush=True)
+    raise SystemExit(0)
+
 spec=json.loads(Path('series/anh_khoi_red_tips_20261213.json').read_text(encoding='utf8'))
 metadata={'platform':subprocess.check_output(['cmd','/c','ver'],text=True).strip(),'desktop':list(ui.size()),'browser':cdp('Browser.getVersion'),'fps':6,'videos':{},'capture_complete':False}
 
@@ -262,12 +310,8 @@ for video in spec['videos']:
     else:
         # Restore a full-size single native browser for the Find-on-page demonstration.
         t=open_page('find.html',True);h=activate(t);focus(h);user32.ShowWindow(wintypes.HWND(h),3);time.sleep(.5)
-        def search(text):
-            def type_text(value):
-                ensure_foreground();on_verified_window(ACTIVE_HWND,user32,focus,lambda:ui.write(value,interval=.05))
-            result=verified_find_query(text,perform,type_text,lambda:clipboard_query(True),clipboard_query,time.sleep)
-            FIND_CHECKS.append(result)
-            print('NATIVE_FIND_VALUE_VERIFIED',json.dumps(result),flush=True)
+        # Search helper is shared with the short native diagnostic.
+
         plans=[([],[0,100,1020,690]), ([(2,lambda:perform(('ctrl','f')))],[550,55,1020,155]),
           ([(2,lambda:search('SAO LUU'))],[550,55,1020,155]),
           ([(2,lambda:perform(('enter',)))],[550,55,1020,155]),
@@ -286,4 +330,5 @@ metadata['capture_complete']=True
 (ROOT/'capture.json').write_text(json.dumps(metadata,ensure_ascii=False,indent=2),encoding='utf8')
 # No profile/cookies/history are exported. Only original example pages and recorded frames.
 print('REAL_WINDOWS_CAPTURE_COMPLETE',flush=True)
+
 
