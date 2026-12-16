@@ -1,4 +1,4 @@
-from native_window_focus import minimize_verified_popups
+from native_window_focus import minimize_verified_popups, locked_frame
 """Record real keyboard actions on a disposable Windows desktop; no publisher."""
 import ctypes
 from ctypes import wintypes
@@ -87,7 +87,7 @@ def rect(h):
 
 POPUPS_DISMISSED=0
 POPUP_HANDLES=set()
-POPUP_LOCK=threading.Lock()
+POPUP_LOCK=threading.RLock()
 POPUP_ERRORS=[]
 FIND_CHECKS=[]
 
@@ -324,7 +324,7 @@ def record(vid,scene,seconds,actions,target):
         elapsed=time.monotonic()-start
         for i,(when,fn) in enumerate(actions):
             if i not in done and elapsed>=when:fn();done.add(i)
-        image=checked_frame(ensure_foreground,lambda:ImageGrab.grab().convert('RGB'),lambda:bool(runner_popups()) or user32.GetForegroundWindow()!=ACTIVE_HWND)
+        image=locked_frame(POPUP_LOCK,ensure_foreground,lambda:ImageGrab.grab().convert('RGB'),lambda:bool(runner_popups()) or user32.GetForegroundWindow()!=ACTIVE_HWND)
         x,y=ui.position();name=f'{scene:02d}-{n:04d}.jpg'
         image.save(folder/name,quality=85)
         rows.append({'time':round(time.monotonic()-start,3),'file':name,'cursor':[x,y]})

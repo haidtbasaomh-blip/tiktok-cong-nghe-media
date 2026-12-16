@@ -70,3 +70,9 @@ def minimize_verified_popups(rows,api,system_root,seen,limit=5):
         if not api.IsIconic(hwnd):raise RuntimeError('Runner WSL popup minimize not verified')
         if hwnd not in seen:seen.add(hwnd);changed.append(hwnd)
     return changed
+
+
+def locked_frame(lock,ensure,grab,contaminated,attempts=2):
+    # A popup must not be minimized by the watcher between grab and its check.
+    with lock:
+        return checked_frame(ensure,grab,contaminated,attempts=attempts)
