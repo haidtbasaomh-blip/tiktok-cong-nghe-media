@@ -1,4 +1,4 @@
-from native_window_focus import minimize_verified_popups, locked_frame
+from native_window_focus import minimize_verified_popups, locked_frame, controlled_light_frame
 """Record real keyboard actions on a disposable Windows desktop; no publisher."""
 import ctypes
 from ctypes import wintypes
@@ -106,7 +106,9 @@ def minimize_known_runner_popups():
             cls=ctypes.create_unicode_buffer(256)
             user32.GetClassNameW(wintypes.HWND(h),cls,256)
             rows.append((h,title,cls.value))
+        settling=any(is_runner_wsl_popup(title,cls,os.environ.get('SystemRoot',r'C:\Windows')) and not user32.IsIconic(wintypes.HWND(h)) for h,title,cls in rows)
         changed=minimize_verified_popups(rows,user32,os.environ.get('SystemRoot',r'C:\Windows'),POPUP_HANDLES)
+        if settling:time.sleep(.35)
         POPUPS_DISMISSED=len(POPUP_HANDLES)
         for hwnd in changed:print('RUNNER_WSL_POPUP_MINIMIZED',hwnd,flush=True)
 
@@ -324,7 +326,7 @@ def record(vid,scene,seconds,actions,target):
         elapsed=time.monotonic()-start
         for i,(when,fn) in enumerate(actions):
             if i not in done and elapsed>=when:fn();done.add(i)
-        image=locked_frame(POPUP_LOCK,ensure_foreground,lambda:ImageGrab.grab().convert('RGB'),lambda:bool(runner_popups()) or user32.GetForegroundWindow()!=ACTIVE_HWND)
+        image=locked_frame(POPUP_LOCK,ensure_foreground,lambda:ImageGrab.grab().convert('RGB'),lambda:bool(runner_popups()) or user32.GetForegroundWindow()!=ACTIVE_HWND,frame_valid=controlled_light_frame)
         x,y=ui.position();name=f'{scene:02d}-{n:04d}.jpg'
         image.save(folder/name,quality=85)
         rows.append({'time':round(time.monotonic()-start,3),'file':name,'cursor':[x,y]})
