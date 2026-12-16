@@ -58,3 +58,15 @@ def verified_find_query(text, key, type_text, clear_clipboard, read_clipboard, w
         if read_clipboard()==text:
             return {'query':text,'native_edit_value_verified':True,'attempts':attempt+1}
     raise RuntimeError('Native Find query value not verified')
+
+
+
+def minimize_verified_popups(rows,api,system_root,seen,limit=5):
+    changed=[]
+    for hwnd,title,cls in rows:
+        if not is_runner_wsl_popup(title,cls,system_root) or api.IsIconic(hwnd):continue
+        if hwnd not in seen and len(seen)>=limit:raise RuntimeError('Runner WSL popup identity limit reached')
+        api.ShowWindow(hwnd,6)
+        if not api.IsIconic(hwnd):raise RuntimeError('Runner WSL popup minimize not verified')
+        if hwnd not in seen:seen.add(hwnd);changed.append(hwnd)
+    return changed

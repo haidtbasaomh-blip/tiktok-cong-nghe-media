@@ -1,3 +1,4 @@
+from native_window_focus import minimize_verified_popups
 """Record real keyboard actions on a disposable Windows desktop; no publisher."""
 import ctypes
 from ctypes import wintypes
@@ -82,27 +83,42 @@ def rect(h):
     return [b.left,b.top,b.right,b.bottom]
 
 POPUPS_DISMISSED=0
+POPUP_HANDLES=set()
+POPUP_LOCK=threading.Lock()
+POPUP_ERRORS=[]
 FIND_CHECKS=[]
 
 def runner_popups():
     found=[]
     for h,title in windows():
         cls=ctypes.create_unicode_buffer(256);user32.GetClassNameW(wintypes.HWND(h),cls,256)
-        if is_runner_wsl_popup(title,cls.value,os.environ.get('SystemRoot',r'C:\Windows')):found.append(h)
+        if is_runner_wsl_popup(title,cls.value,os.environ.get('SystemRoot',r'C:\Windows')) and not user32.IsIconic(wintypes.HWND(h)):found.append(h)
     return found
 
-def ensure_foreground():
+def minimize_known_runner_popups():
     global POPUPS_DISMISSED
-    for h in runner_popups():
-        if POPUPS_DISMISSED>=5:raise RuntimeError('Runner WSL popup dismissal limit reached')
-        if not user32.PostMessageW(wintypes.HWND(h),0x0010,0,0):raise RuntimeError('Runner WSL popup close rejected')
-        for _ in range(5):
-            if not user32.IsWindow(wintypes.HWND(h)):break
-            time.sleep(.1)
-        else:raise RuntimeError('Runner WSL popup did not close')
-        POPUPS_DISMISSED+=1
-        print('RUNNER_WSL_POPUP_DISMISSED',POPUPS_DISMISSED,flush=True)
+    with POPUP_LOCK:
+        rows=[]
+        for h,title in windows():
+            cls=ctypes.create_unicode_buffer(256)
+            user32.GetClassNameW(wintypes.HWND(h),cls,256)
+            rows.append((h,title,cls.value))
+        changed=minimize_verified_popups(rows,user32,os.environ.get('SystemRoot',r'C:\Windows'),POPUP_HANDLES)
+        POPUPS_DISMISSED=len(POPUP_HANDLES)
+        for hwnd in changed:print('RUNNER_WSL_POPUP_MINIMIZED',hwnd,flush=True)
+
+def ensure_foreground():
+    if POPUP_ERRORS:raise RuntimeError(POPUP_ERRORS[0])
+    minimize_known_runner_popups()
     on_verified_window(ACTIVE_HWND,user32,focus,lambda:None)
+
+def watch_runner_popups():
+    deadline=time.monotonic()+300
+    while time.monotonic()<deadline:
+        try:minimize_known_runner_popups()
+        except Exception as ex:
+            POPUP_ERRORS.append(str(ex));return
+        time.sleep(.1)
 
 def clipboard_query(clear=False):
     for _ in range(5):
@@ -198,7 +214,11 @@ def search_unwrapped(text):
     def type_text(value):
         ensure_foreground()
         if FIND_CONTROL.query(ACTIVE_HWND,'focus')['focused'] is not True:raise RuntimeError('NATIVE_FIND_FOCUS_LOST_BEFORE_TYPE')
-        evidence=on_verified_window(ACTIVE_HWND,user32,focus,lambda:type_native_query(value))
+        def focused_input():
+            if FIND_CONTROL.query(ACTIVE_HWND,'focus')['focused'] is not True:raise RuntimeError('NATIVE_FIND_FOCUS_LOST_BEFORE_TYPE')
+            if user32.GetForegroundWindow()!=ACTIVE_HWND:raise RuntimeError('NATIVE_FIND_FOREGROUND_LOST_BEFORE_TYPE')
+            return type_native_query(value)
+        evidence=on_verified_window(ACTIVE_HWND,user32,focus,focused_input)
         print('NATIVE_TEXT_EVENTS',json.dumps(evidence),flush=True)
     result=verify_find_edit(text,perform,type_text,lambda:FIND_CONTROL.query(ACTIVE_HWND,'focus')['focused'],lambda:FIND_CONTROL.query(ACTIVE_HWND,'read')['value'],time.sleep)
     FIND_CHECKS.append(result)
@@ -264,6 +284,7 @@ if os.environ.get('NATIVE_FOCUS_SMOKE_ONLY')=='true':
     print('NATIVE_FOCUS_SMOKE_PASS',flush=True)
     raise SystemExit(0)
 
+threading.Thread(target=watch_runner_popups,daemon=True).start()
 FIND_CONTROL=NativeFindControl()
 atexit.register(FIND_CONTROL.close)
 
