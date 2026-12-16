@@ -43,10 +43,10 @@ def is_runner_wsl_popup(title, cls, system_root):
     expected=system_root.rstrip('\\/').replace('/','\\').casefold()+'\\system32\\wsl.exe'
     return cls in ('ConsoleWindowClass','CASCADIA_HOSTING_WINDOW_CLASS') and title.casefold().strip() in (expected,'administrator: '+expected)
 
-def checked_frame(ensure, grab, contaminated, attempts=2):
+def checked_frame(ensure, grab, contaminated, attempts=2,frame_valid=None):
     for _ in range(attempts):
         ensure();frame=grab()
-        if not contaminated():return frame
+        if not contaminated() and (frame_valid is None or frame_valid(frame) is True):return frame
     raise RuntimeError('Native frame contaminated by popup or focus change')
 
 def verified_find_query(text, key, type_text, clear_clipboard, read_clipboard, wait, attempts=2):
@@ -58,3 +58,28 @@ def verified_find_query(text, key, type_text, clear_clipboard, read_clipboard, w
         if read_clipboard()==text:
             return {'query':text,'native_edit_value_verified':True,'attempts':attempt+1}
     raise RuntimeError('Native Find query value not verified')
+
+
+
+def minimize_verified_popups(rows,api,system_root,seen,limit=5):
+    changed=[]
+    for hwnd,title,cls in rows:
+        if not is_runner_wsl_popup(title,cls,system_root) or api.IsIconic(hwnd):continue
+        if hwnd not in seen and len(seen)>=limit:raise RuntimeError('Runner WSL popup identity limit reached')
+        api.ShowWindow(hwnd,6)
+        if not api.IsIconic(hwnd):raise RuntimeError('Runner WSL popup minimize not verified')
+        if hwnd not in seen:seen.add(hwnd);changed.append(hwnd)
+    return changed
+
+
+def locked_frame(lock,ensure,grab,contaminated,attempts=2,frame_valid=None):
+    # A popup must not be minimized by the watcher between grab and its check.
+    with lock:
+        return checked_frame(ensure,grab,contaminated,attempts=attempts,frame_valid=frame_valid)
+
+
+def controlled_light_frame(frame):
+    """Fail closed on large dark overlays in these owned light-page recordings only."""
+    small=frame.convert('RGB').resize((128,96))
+    pixels=list(small.get_flattened_data() if hasattr(small,'get_flattened_data') else small.getdata())
+    return bool(pixels) and sum(max(p)<45 for p in pixels)/len(pixels)<=.10

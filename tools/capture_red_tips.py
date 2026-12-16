@@ -1,3 +1,4 @@
+from native_window_focus import minimize_verified_popups, locked_frame, controlled_light_frame
 """Record real keyboard actions on a disposable Windows desktop; no publisher."""
 import ctypes
 from ctypes import wintypes
@@ -14,6 +15,9 @@ import urllib.request
 import pyautogui as ui
 from PIL import ImageGrab
 import websocket
+from native_text_input import type_native_query
+from native_find_control import NativeFindControl, verify_find_edit, verify_edit_foreground, owned_find_popup, perform_find_key
+import atexit
 from native_window_focus import focus_verified, unique_window, on_verified_window, is_runner_wsl_popup, checked_frame, verified_find_query
 
 if os.environ.get('GITHUB_ACTIONS')!='true':raise RuntimeError('DISPOSABLE_GITHUB_RUNNER_REQUIRED')
@@ -24,6 +28,9 @@ user32.IsWindowVisible.argtypes=[wintypes.HWND]
 user32.GetWindowTextW.argtypes=[wintypes.HWND,wintypes.LPWSTR,ctypes.c_int]
 user32.GetClassNameW.argtypes=[wintypes.HWND,wintypes.LPWSTR,ctypes.c_int]
 user32.GetForegroundWindow.restype=wintypes.HWND
+user32.GetAncestor.argtypes=[wintypes.HWND,wintypes.UINT]
+user32.GetAncestor.restype=wintypes.HWND
+user32.GetWindowThreadProcessId.argtypes=[wintypes.HWND,ctypes.POINTER(wintypes.DWORD)]
 user32.IsWindow.argtypes=[wintypes.HWND]
 user32.IsIconic.argtypes=[wintypes.HWND]
 user32.SetForegroundWindow.argtypes=[wintypes.HWND]
@@ -79,27 +86,44 @@ def rect(h):
     return [b.left,b.top,b.right,b.bottom]
 
 POPUPS_DISMISSED=0
+POPUP_HANDLES=set()
+POPUP_LOCK=threading.RLock()
+POPUP_ERRORS=[]
 FIND_CHECKS=[]
 
 def runner_popups():
     found=[]
     for h,title in windows():
         cls=ctypes.create_unicode_buffer(256);user32.GetClassNameW(wintypes.HWND(h),cls,256)
-        if is_runner_wsl_popup(title,cls.value,os.environ.get('SystemRoot',r'C:\Windows')):found.append(h)
+        if is_runner_wsl_popup(title,cls.value,os.environ.get('SystemRoot',r'C:\Windows')) and not user32.IsIconic(wintypes.HWND(h)):found.append(h)
     return found
 
-def ensure_foreground():
+def minimize_known_runner_popups():
     global POPUPS_DISMISSED
-    for h in runner_popups():
-        if POPUPS_DISMISSED>=5:raise RuntimeError('Runner WSL popup dismissal limit reached')
-        if not user32.PostMessageW(wintypes.HWND(h),0x0010,0,0):raise RuntimeError('Runner WSL popup close rejected')
-        for _ in range(5):
-            if not user32.IsWindow(wintypes.HWND(h)):break
-            time.sleep(.1)
-        else:raise RuntimeError('Runner WSL popup did not close')
-        POPUPS_DISMISSED+=1
-        print('RUNNER_WSL_POPUP_DISMISSED',POPUPS_DISMISSED,flush=True)
+    with POPUP_LOCK:
+        rows=[]
+        for h,title in windows():
+            cls=ctypes.create_unicode_buffer(256)
+            user32.GetClassNameW(wintypes.HWND(h),cls,256)
+            rows.append((h,title,cls.value))
+        settling=any(is_runner_wsl_popup(title,cls,os.environ.get('SystemRoot',r'C:\Windows')) and not user32.IsIconic(wintypes.HWND(h)) for h,title,cls in rows)
+        changed=minimize_verified_popups(rows,user32,os.environ.get('SystemRoot',r'C:\Windows'),POPUP_HANDLES)
+        if settling:time.sleep(.35)
+        POPUPS_DISMISSED=len(POPUP_HANDLES)
+        for hwnd in changed:print('RUNNER_WSL_POPUP_MINIMIZED',hwnd,flush=True)
+
+def ensure_foreground():
+    if POPUP_ERRORS:raise RuntimeError(POPUP_ERRORS[0])
+    minimize_known_runner_popups()
     on_verified_window(ACTIVE_HWND,user32,focus,lambda:None)
+
+def watch_runner_popups():
+    deadline=time.monotonic()+300
+    while time.monotonic()<deadline:
+        try:minimize_known_runner_popups()
+        except Exception as ex:
+            POPUP_ERRORS.append(str(ex));return
+        time.sleep(.1)
 
 def clipboard_query(clear=False):
     for _ in range(5):
@@ -161,6 +185,70 @@ def perform(keys):
     on_verified_window(ACTIVE_HWND,user32,focus,lambda:ui.hotkey(*keys))
     time.sleep(.35)
 
+def find_diagnostics(text):
+    expected=text
+    try:value=clipboard_query()
+    except Exception as ex:value=type(ex).__name__
+    summary={'expected':expected,'clipboard_type':type(value).__name__,'clipboard_length':len(value) if isinstance(value,str) else None,'clipboard_exact':value==expected,'clipboard_repr':repr(value) if value is None or isinstance(value,str) and len(value)<=40 else 'non-query content omitted'}
+    script=r'''
+Add-Type -AssemblyName UIAutomationClient
+Add-Type -AssemblyName UIAutomationTypes
+$root=[System.Windows.Automation.AutomationElement]::FromHandle([intptr]HWND_VALUE)
+$cond=New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty,[System.Windows.Automation.ControlType]::Edit)
+$values=@()
+foreach($el in $root.FindAll([System.Windows.Automation.TreeScope]::Descendants,$cond)){
+  $vp=$null
+  if($el.TryGetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern,[ref]$vp)){
+    $r=$el.Current.BoundingRectangle
+    $values+=@{name=$el.Current.Name;id=$el.Current.AutomationId;value=$vp.Current.Value;x=$r.X;y=$r.Y;width=$r.Width;height=$r.Height}
+  }
+}
+ConvertTo-Json -InputObject @($values) -Compress
+'''
+    try:
+        result=subprocess.run(['powershell','-NoProfile','-NonInteractive','-Command',script.replace('HWND_VALUE',str(ACTIVE_HWND))],capture_output=True,text=True,timeout=15)
+        summary['uia_exit']=result.returncode
+        summary['uia_values']=json.loads(result.stdout.strip().lstrip('\ufeff')) if result.returncode==0 else []
+        if result.returncode:summary['uia_error']=result.stderr[-800:]
+    except Exception as ex:summary['uia_error']=str(ex)[:300]
+    ImageGrab.grab().convert('RGB').save(ROOT/'find-diagnostic.jpg')
+    (ROOT/'find-diagnostic.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2),encoding='utf8')
+    print('NATIVE_FIND_DIAGNOSTIC',json.dumps(summary,ensure_ascii=False),flush=True)
+
+def find_popup_owned(actual,expected):
+    def pid(hwnd):
+        value=wintypes.DWORD();user32.GetWindowThreadProcessId(wintypes.HWND(hwnd),ctypes.byref(value));return value.value
+    def cls(hwnd):
+        value=ctypes.create_unicode_buffer(256);user32.GetClassNameW(wintypes.HWND(hwnd),value,256);return value.value
+    owner=lambda hwnd:user32.GetAncestor(wintypes.HWND(hwnd),3)
+    valid=owned_find_popup(actual,expected,owner,pid,cls)
+    print('NATIVE_FIND_POPUP_OWNERSHIP',json.dumps({'actual':actual,'expected':expected,'root_owner':owner(actual),'actual_pid':pid(actual),'expected_pid':pid(expected),'actual_class':cls(actual),'expected_class':cls(expected),'verified':valid}),flush=True)
+    return valid
+
+def search_unwrapped(text):
+    def type_text(value):
+        ensure_foreground()
+        if FIND_CONTROL.query(ACTIVE_HWND,'focus')['focused'] is not True:raise RuntimeError('NATIVE_FIND_FOCUS_LOST_BEFORE_TYPE')
+        def focused_input():
+            if FIND_CONTROL.query(ACTIVE_HWND,'focus')['focused'] is not True:raise RuntimeError('NATIVE_FIND_FOCUS_LOST_BEFORE_TYPE')
+            focus_evidence=verify_edit_foreground(ACTIVE_HWND,user32.GetForegroundWindow,lambda:FIND_CONTROL.query(ACTIVE_HWND,'read')['focused'],time.sleep,owned_foreground=find_popup_owned)
+            print('NATIVE_EDIT_FOCUS_STABLE',json.dumps(focus_evidence),flush=True)
+            return type_native_query(value)
+        evidence=on_verified_window(ACTIVE_HWND,user32,focus,focused_input)
+        print('NATIVE_TEXT_EVENTS',json.dumps(evidence),flush=True)
+    result=verify_find_edit(text,perform,type_text,lambda:FIND_CONTROL.query(ACTIVE_HWND,'focus')['focused'],lambda:FIND_CONTROL.query(ACTIVE_HWND,'read')['value'],time.sleep)
+    FIND_CHECKS.append(result)
+    print('NATIVE_FIND_VALUE_VERIFIED',json.dumps(result),flush=True)
+
+def navigate_find(keys):
+    ensure_foreground()
+    evidence=perform_find_key(keys,lambda:FIND_CONTROL.query(ACTIVE_HWND,'focus')['focused'],lambda:verify_edit_foreground(ACTIVE_HWND,user32.GetForegroundWindow,lambda:FIND_CONTROL.query(ACTIVE_HWND,'read')['focused'],time.sleep,owned_foreground=find_popup_owned),lambda value:ui.hotkey(*value),time.sleep)
+    print('NATIVE_FIND_NAVIGATION_KEYS',json.dumps(evidence),flush=True)
+
+def search(text):
+    try:return search_unwrapped(text)
+    finally:find_diagnostics(text)
+
 def desktop_setup():
     if ui.size().width<800:raise RuntimeError('Desktop too small')
     initial=ImageGrab.grab().convert('RGB')
@@ -217,6 +305,17 @@ if os.environ.get('NATIVE_FOCUS_SMOKE_ONLY')=='true':
     print('NATIVE_FOCUS_SMOKE_PASS',flush=True)
     raise SystemExit(0)
 
+threading.Thread(target=watch_runner_popups,daemon=True).start()
+FIND_CONTROL=NativeFindControl()
+atexit.register(FIND_CONTROL.close)
+
+if os.environ.get('NATIVE_FIND_SMOKE_ONLY')=='true':
+    target=open_page('find.html',True);focus(activate(target))
+    search('SAO LUU')
+    (ROOT/'capture.json').write_text(json.dumps({'mode':'native_find_smoke','find_checks':FIND_CHECKS,'publish_enabled':False},indent=2),encoding='utf8')
+    print('NATIVE_FIND_SMOKE_PASS',flush=True)
+    raise SystemExit(0)
+
 spec=json.loads(Path('series/anh_khoi_red_tips_20261213.json').read_text(encoding='utf8'))
 metadata={'platform':subprocess.check_output(['cmd','/c','ver'],text=True).strip(),'desktop':list(ui.size()),'browser':cdp('Browser.getVersion'),'fps':6,'videos':{},'capture_complete':False}
 
@@ -227,7 +326,7 @@ def record(vid,scene,seconds,actions,target):
         elapsed=time.monotonic()-start
         for i,(when,fn) in enumerate(actions):
             if i not in done and elapsed>=when:fn();done.add(i)
-        image=checked_frame(ensure_foreground,lambda:ImageGrab.grab().convert('RGB'),lambda:bool(runner_popups()) or user32.GetForegroundWindow()!=ACTIVE_HWND)
+        image=locked_frame(POPUP_LOCK,ensure_foreground,lambda:ImageGrab.grab().convert('RGB'),lambda:bool(runner_popups()) or user32.GetForegroundWindow()!=ACTIVE_HWND,frame_valid=controlled_light_frame)
         x,y=ui.position();name=f'{scene:02d}-{n:04d}.jpg'
         image.save(folder/name,quality=85)
         rows.append({'time':round(time.monotonic()-start,3),'file':name,'cursor':[x,y]})
@@ -262,18 +361,14 @@ for video in spec['videos']:
     else:
         # Restore a full-size single native browser for the Find-on-page demonstration.
         t=open_page('find.html',True);h=activate(t);focus(h);user32.ShowWindow(wintypes.HWND(h),3);time.sleep(.5)
-        def search(text):
-            def type_text(value):
-                ensure_foreground();on_verified_window(ACTIVE_HWND,user32,focus,lambda:ui.write(value,interval=.05))
-            result=verified_find_query(text,perform,type_text,lambda:clipboard_query(True),clipboard_query,time.sleep)
-            FIND_CHECKS.append(result)
-            print('NATIVE_FIND_VALUE_VERIFIED',json.dumps(result),flush=True)
+        # Search helper is shared with the short native diagnostic.
+
         plans=[([],[0,100,1020,690]), ([(2,lambda:perform(('ctrl','f')))],[550,55,1020,155]),
           ([(2,lambda:search('SAO LUU'))],[550,55,1020,155]),
-          ([(2,lambda:perform(('enter',)))],[550,55,1020,155]),
-          ([(2,lambda:perform(('shift','enter')))],[550,55,1020,155]),
+          ([(2,lambda:navigate_find(('enter',)))],[550,55,1020,155]),
+          ([(2,lambda:navigate_find(('shift','enter')))],[550,55,1020,155]),
           ([(2,lambda:search('SAO LUUU')),(5,lambda:search('SAO LUU'))],[550,55,1020,155]),
-          ([(2,lambda:perform(('escape',)))],[0,100,1020,690])]
+          ([(2,lambda:navigate_find(('escape',)))],[0,100,1020,690])]
     for i,((seconds,*_), (actions,target)) in enumerate(zip(video['scenes'],plans)):
         sc.append(record(vid,i,seconds,actions,target))
     metadata['videos'][vid]={'kind':kind,'scenes':sc,'native_action_capture':True}
@@ -286,4 +381,5 @@ metadata['capture_complete']=True
 (ROOT/'capture.json').write_text(json.dumps(metadata,ensure_ascii=False,indent=2),encoding='utf8')
 # No profile/cookies/history are exported. Only original example pages and recorded frames.
 print('REAL_WINDOWS_CAPTURE_COMPLETE',flush=True)
+
 
