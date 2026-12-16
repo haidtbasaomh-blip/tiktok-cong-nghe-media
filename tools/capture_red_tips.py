@@ -14,6 +14,7 @@ import urllib.request
 import pyautogui as ui
 from PIL import ImageGrab
 import websocket
+from native_window_focus import focus_verified, unique_window
 
 ROOT=Path('native-capture'); ROOT.mkdir(exist_ok=True)
 user32=ctypes.windll.user32
@@ -21,6 +22,10 @@ user32.IsWindowVisible.argtypes=[wintypes.HWND]
 user32.GetWindowTextW.argtypes=[wintypes.HWND,wintypes.LPWSTR,ctypes.c_int]
 user32.GetClassNameW.argtypes=[wintypes.HWND,wintypes.LPWSTR,ctypes.c_int]
 user32.GetForegroundWindow.restype=wintypes.HWND
+user32.IsWindow.argtypes=[wintypes.HWND]
+user32.IsIconic.argtypes=[wintypes.HWND]
+user32.SetForegroundWindow.argtypes=[wintypes.HWND]
+user32.ShowWindow.argtypes=[wintypes.HWND,ctypes.c_int]
 try: ctypes.windll.shcore.SetProcessDpiAwareness(2)
 except Exception: pass
 ui.FAILSAFE=True
@@ -36,30 +41,38 @@ def windows():
     user32.EnumWindows(collect,0)
     return found
 
-def edge_window(fragment='Microsoft Edge'):
+def edge_window(fragment):
     for _ in range(50):
-        found=[]
+        rows=[]
         for h,t in windows():
-            cl=ctypes.create_unicode_buffer(256);user32.GetClassNameW(wintypes.HWND(h),cl,256)
-            if fragment.casefold() in t.casefold() or (fragment=='Microsoft Edge' and cl.value=='Chrome_WidgetWin_1'):
-                found.append(h)
-        if found:return found[0]
+            cl=ctypes.create_unicode_buffer(256)
+            user32.GetClassNameW(wintypes.HWND(h),cl,256)
+            rows.append((h,t,cl.value))
+        h=unique_window(rows,fragment)
+        if h is not None:return h
         time.sleep(.3)
-    ImageGrab.grab().convert('RGB').save(ROOT/'diagnostics-no-browser.jpg')
-    print('NATIVE_WINDOW_DIAGNOSTIC',windows(),flush=True)
-    raise RuntimeError('Native browser window unavailable: '+fragment)
+    raise RuntimeError('Native browser target unavailable: '+fragment)
 
 def focus(h):
-    ui.press('alt'); user32.ShowWindow(wintypes.HWND(h),9)
-    user32.SetForegroundWindow(wintypes.HWND(h)); time.sleep(.5)
-    if user32.GetForegroundWindow()!=h: raise RuntimeError('Native focus not verified')
+    def diagnostic(data):
+        (ROOT/'focus-diagnostic.json').write_text(json.dumps(data,indent=2),encoding='utf8')
+        ImageGrab.grab().convert('RGB').save(ROOT/'focus-diagnostic.jpg')
+    result=focus_verified(h,user32,lambda:ui.press('alt'),time.sleep,diagnostic)
+    print('NATIVE_FOCUS_VERIFIED',json.dumps(result),flush=True)
+    return result
 
 def rect(h):
     b=wintypes.RECT(); user32.GetWindowRect(wintypes.HWND(h),ctypes.byref(b))
     return [b.left,b.top,b.right,b.bottom]
 
-def cdp(method,params=None):
-    meta=json.load(urllib.request.urlopen('http://127.0.0.1:9222/json/version',timeout=10))
+def cdp(method,params=None,target_id=None):
+    if target_id is None:
+        meta=json.load(urllib.request.urlopen('http://127.0.0.1:9222/json/version',timeout=10))
+    else:
+        listed=json.load(urllib.request.urlopen('http://127.0.0.1:9222/json/list',timeout=10))
+        matches=[t for t in listed if t['id']==target_id and t['type']=='page' and t['url'].startswith(BASE)]
+        if len(matches)!=1:raise RuntimeError('Owned local CDP target not verified')
+        meta=matches[0]
     ws=websocket.create_connection(meta['webSocketDebuggerUrl'],timeout=10,suppress_origin=True)
     try:
         ws.send(json.dumps({'id':1,'method':method,'params':params or {}}))
@@ -74,8 +87,11 @@ def targets():
     return [x for x in cdp('Target.getTargets')['targetInfos'] if x['type']=='page']
 
 def activate(target):
+    token='VIGLACERA-TARGET-'+target
+    result=cdp('Runtime.evaluate',{'expression':'document.title='+json.dumps(token),'returnByValue':True},target_id=target)
+    if 'exceptionDetails' in result:raise RuntimeError('Native target title binding failed')
     cdp('Target.activateTarget',{'targetId':target}); time.sleep(.4)
-    h=edge_window(); focus(h); return h
+    h=edge_window(token); focus(h); return h
 
 def open_page(name,new_window=False):
     r=cdp('Target.createTarget',{'url':BASE+name,'newWindow':new_window})
@@ -129,7 +145,20 @@ for _ in range(60):
     try:cdp('Browser.getVersion');break
     except Exception:time.sleep(.5)
 else:raise RuntimeError('Native browser failed to start')
-h=edge_window();focus(h);user32.ShowWindow(wintypes.HWND(h),3);time.sleep(1)
+h=edge_window('TAI LIEU A');focus(h);user32.ShowWindow(wintypes.HWND(h),3);time.sleep(1)
+
+if os.environ.get('NATIVE_FOCUS_SMOKE_ONLY')=='true':
+    a=open_page('a.html',True);ha=activate(a)
+    b=open_page('b.html',True);hb=activate(b)
+    if ha==hb:raise RuntimeError('Smoke requires two distinct native windows')
+    results=[]
+    for handle,direction in ((ha,'left'),(hb,'right'),(ha,None),(hb,None)):
+        results.append(focus(handle))
+        if direction:perform(('win',direction));ui.press('escape')
+    ImageGrab.grab().convert('RGB').save(ROOT/'focus-smoke.jpg')
+    (ROOT/'capture.json').write_text(json.dumps({'mode':'focus_smoke_only','results':results,'distinct_windows':[ha,hb],'native_capture_completed':False,'publish_enabled':False},indent=2),encoding='utf8')
+    print('NATIVE_FOCUS_SMOKE_PASS',flush=True)
+    raise SystemExit(0)
 
 spec=json.loads(Path('series/anh_khoi_red_tips_20261213.json').read_text(encoding='utf8'))
 metadata={'platform':subprocess.check_output(['cmd','/c','ver'],text=True).strip(),'desktop':list(ui.size()),'browser':cdp('Browser.getVersion'),'fps':6,'videos':{}}
@@ -161,7 +190,7 @@ for video in spec['videos']:
           ([(2,lambda:perform(('ctrl','shift','t'))),(4,lambda:assert_page('c.html'))],[0,0,1000,70]),
           ([],[45,160,960,410])]
     elif kind=='snap':
-        a=open_page('a.html',True);h_a=edge_window();b=open_page('b.html',True);h_b=edge_window()
+        a=open_page('a.html',True);h_a=activate(a);b=open_page('b.html',True);h_b=activate(b)
         if h_a==h_b:raise RuntimeError('Two native windows required for Snap')
         def snap_left():focus(h_a);perform(('win','left'));ui.press('escape')
         def snap_right():focus(h_b);perform(('win','right'));ui.press('escape')
@@ -175,7 +204,7 @@ for video in spec['videos']:
           ([(2,lambda:focus(h_a))],[0,60,510,690]),([],[0,60,1020,690])]
     else:
         # Restore a full-size single native browser for the Find-on-page demonstration.
-        t=open_page('find.html',True);h=edge_window();focus(h);user32.ShowWindow(wintypes.HWND(h),3);time.sleep(.5)
+        t=open_page('find.html',True);h=edge_window('TAI LIEU A');focus(h);user32.ShowWindow(wintypes.HWND(h),3);time.sleep(.5)
         def search(text):perform(('ctrl','f'));perform(('ctrl','a'));ui.write(text,interval=.10)
         plans=[([],[0,100,1020,690]), ([(2,lambda:perform(('ctrl','f')))],[550,55,1020,155]),
           ([(2,lambda:search('SAO LUU'))],[550,55,1020,155]),
@@ -190,3 +219,4 @@ for video in spec['videos']:
 (ROOT/'capture.json').write_text(json.dumps(metadata,ensure_ascii=False,indent=2),encoding='utf8')
 # No profile/cookies/history are exported. Only original example pages and recorded frames.
 print('REAL_WINDOWS_CAPTURE_COMPLETE',flush=True)
+
