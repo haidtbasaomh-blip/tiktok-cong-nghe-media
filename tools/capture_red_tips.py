@@ -14,6 +14,7 @@ import urllib.request
 import pyautogui as ui
 from PIL import ImageGrab
 import websocket
+from native_text_input import type_native_query
 from native_find_control import NativeFindControl, verify_find_edit
 import atexit
 from native_window_focus import focus_verified, unique_window, on_verified_window, is_runner_wsl_popup, checked_frame, verified_find_query
@@ -195,7 +196,10 @@ ConvertTo-Json -InputObject @($values) -Compress
 
 def search_unwrapped(text):
     def type_text(value):
-        ensure_foreground();on_verified_window(ACTIVE_HWND,user32,focus,lambda:ui.write(value,interval=.05))
+        ensure_foreground()
+        if FIND_CONTROL.query(ACTIVE_HWND,'read')['focused'] is not True:raise RuntimeError('NATIVE_FIND_FOCUS_LOST_BEFORE_TYPE')
+        evidence=on_verified_window(ACTIVE_HWND,user32,focus,lambda:type_native_query(value))
+        print('NATIVE_TEXT_EVENTS',json.dumps(evidence),flush=True)
     result=verify_find_edit(text,perform,type_text,lambda:FIND_CONTROL.query(ACTIVE_HWND,'focus')['focused'],lambda:FIND_CONTROL.query(ACTIVE_HWND,'read')['value'],time.sleep)
     FIND_CHECKS.append(result)
     print('NATIVE_FIND_VALUE_VERIFIED',json.dumps(result),flush=True)
