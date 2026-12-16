@@ -161,7 +161,7 @@ if os.environ.get('NATIVE_FOCUS_SMOKE_ONLY')=='true':
     raise SystemExit(0)
 
 spec=json.loads(Path('series/anh_khoi_red_tips_20261213.json').read_text(encoding='utf8'))
-metadata={'platform':subprocess.check_output(['cmd','/c','ver'],text=True).strip(),'desktop':list(ui.size()),'browser':cdp('Browser.getVersion'),'fps':6,'videos':{}}
+metadata={'platform':subprocess.check_output(['cmd','/c','ver'],text=True).strip(),'desktop':list(ui.size()),'browser':cdp('Browser.getVersion'),'fps':6,'videos':{},'capture_complete':False}
 
 def record(vid,scene,seconds,actions,target):
     folder=ROOT/vid;folder.mkdir(exist_ok=True)
@@ -204,7 +204,7 @@ for video in spec['videos']:
           ([(2,lambda:focus(h_a))],[0,60,510,690]),([],[0,60,1020,690])]
     else:
         # Restore a full-size single native browser for the Find-on-page demonstration.
-        t=open_page('find.html',True);h=edge_window('TAI LIEU A');focus(h);user32.ShowWindow(wintypes.HWND(h),3);time.sleep(.5)
+        t=open_page('find.html',True);h=activate(t);focus(h);user32.ShowWindow(wintypes.HWND(h),3);time.sleep(.5)
         def search(text):perform(('ctrl','f'));perform(('ctrl','a'));ui.write(text,interval=.10)
         plans=[([],[0,100,1020,690]), ([(2,lambda:perform(('ctrl','f')))],[550,55,1020,155]),
           ([(2,lambda:search('SAO LUU'))],[550,55,1020,155]),
@@ -215,7 +215,9 @@ for video in spec['videos']:
     for i,((seconds,*_), (actions,target)) in enumerate(zip(video['scenes'],plans)):
         sc.append(record(vid,i,seconds,actions,target))
     metadata['videos'][vid]={'kind':kind,'scenes':sc,'native_action_capture':True}
+    (ROOT/'capture.json').write_text(json.dumps(metadata,ensure_ascii=False,indent=2),encoding='utf8')
     print('NATIVE_CAPTURE_COMPLETE',vid,flush=True)
+metadata['capture_complete']=True
 (ROOT/'capture.json').write_text(json.dumps(metadata,ensure_ascii=False,indent=2),encoding='utf8')
 # No profile/cookies/history are exported. Only original example pages and recorded frames.
 print('REAL_WINDOWS_CAPTURE_COMPLETE',flush=True)

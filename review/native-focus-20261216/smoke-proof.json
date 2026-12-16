@@ -1,0 +1,42 @@
+{
+  "run": 49692913226,
+  "job": 153070875045,
+  "artifact": 16949779880,
+  "capture": {
+    "mode": "focus_smoke_only",
+    "results": [
+      {
+        "hwnd": 66284,
+        "attempts": 1,
+        "foreground_verified": true
+      },
+      {
+        "hwnd": 393994,
+        "attempts": 1,
+        "foreground_verified": true
+      },
+      {
+        "hwnd": 66284,
+        "attempts": 1,
+        "foreground_verified": true
+      },
+      {
+        "hwnd": 393994,
+        "attempts": 1,
+        "foreground_verified": true
+      }
+    ],
+    "distinct_windows": [
+      66284,
+      393994
+    ],
+    "native_capture_completed": false,
+    "publish_enabled": false
+  },
+  "screenshot_sha256": "f165d47ad22db30ae7956bab90fc78b92d00d52887cacc9af44667983f4e036f",
+  "fullAttempt": {
+    "run": 49693356683,
+    "result": "TIP101/TIP102complete;TIP103failed due stale bootstrap title selector introduced in patch; fixed nextcommit"
+  },
+  "newTest": "Per-video sequences refuse any global edge_window selector;13testsPASS"
+}

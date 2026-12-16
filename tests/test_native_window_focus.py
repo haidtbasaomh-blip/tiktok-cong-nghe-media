@@ -1,4 +1,6 @@
 import unittest
+import ast
+from pathlib import Path
 from unittest.mock import Mock
 from native_window_focus import focus_verified,unique_window
 
@@ -65,5 +67,12 @@ class FocusTests(unittest.TestCase):
 
     def test_empty_token_refused(self):
         with self.assertRaises(ValueError):unique_window([], '')
+
+    def test_video_sequences_cannot_select_unbound_global_browser(self):
+        tree=ast.parse((Path(__file__).parents[1]/'tools/capture_red_tips.py').read_text())
+        loops=[n for n in ast.walk(tree) if isinstance(n,ast.For) and isinstance(n.target,ast.Name) and n.target.id=='video']
+        self.assertEqual(len(loops),1)
+        calls=[n for n in ast.walk(loops[0]) if isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and n.func.id=='edge_window']
+        self.assertEqual(calls,[], 'Per-video HWNDs must come from their CDP target, not global window selection')
 
 if __name__=='__main__':unittest.main()
