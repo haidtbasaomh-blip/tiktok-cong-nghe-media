@@ -37,7 +37,7 @@ jobs:
       - name: Record real browser and Windows keyboard actions with identity and geometry checks
         env:
           NATIVE_FOCUS_SMOKE_ONLY: 'false'
-          NATIVE_FIND_SMOKE_ONLY: ${{ github.ref == 'refs/heads/fix/native-find-diagnostic-20261216' && 'true' || 'false' }}
+          NATIVE_FIND_SMOKE_ONLY: 'false'
         run: python tools/capture_red_tips.py
       - name: Retain native evidence, never browser profiles
         if: always()
