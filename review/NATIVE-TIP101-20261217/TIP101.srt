@@ -1,0 +1,65 @@
+1
+00:00:00,180 --> 00:00:03,410
+Lỡ đóng mất trang đang đọc? Có
+một tổ hợp ba phím giúp mở lại
+
+2
+00:00:03,410 --> 00:00:04,098
+tab vừa đóng.
+
+3
+00:00:06,180 --> 00:00:09,102
+Trước hết, chọn đúng cửa sổ
+trình duyệt. Mẹo này dùng được
+
+4
+00:00:09,102 --> 00:00:10,815
+trên Chrome và Edge trong
+Windows.
+
+5
+00:00:14,180 --> 00:00:17,882
+Giữ phím Control và Shift, rồi
+bấm T. Tab vừa đóng sẽ được mở
+
+6
+00:00:17,882 --> 00:00:18,125
+lại.
+
+7
+00:00:22,180 --> 00:00:25,464
+Nếu vừa đóng nhiều tab, bạn có
+thể bấm lại tổ hợp này để mở
+
+8
+00:00:25,464 --> 00:00:26,856
+lần lượt các tab đã đóng.
+
+9
+00:00:31,180 --> 00:00:34,267
+Ở ví dụ này, hai trang đã bị
+đóng. Bấm một lần để lấy lại
+
+10
+00:00:34,267 --> 00:00:36,270
+trang gần nhất, rồi bấm thêm
+lần nữa.
+
+11
+00:00:41,180 --> 00:00:44,683
+Chú ý, Control T chỉ mở tab mới.
+Muốn khôi phục tab cũ, cần
+
+12
+00:00:44,683 --> 00:00:46,049
+thêm phím Shift ở giữa.
+
+13
+00:00:50,180 --> 00:00:53,263
+Kiểm tra tiêu đề và nội dung
+trang sau khi mở lại. Đây là mẹo
+
+14
+00:00:53,263 --> 00:00:56,093
+khôi phục tab, không phải khôi
+phục mọi dữ liệu đã nhập.
