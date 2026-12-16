@@ -80,7 +80,20 @@ jobs:
             sudo apt-get -o Acquire::Retries=3 update
             sudo apt-get -o Acquire::Retries=3 install --yes --no-install-recommends ffmpeg fonts-dejavu-core
           fi
-          python -m pip install 'vieneu==3.7.1' numpy Pillow
+          python -m pip install 'vieneu==3.7.1' 'tokenizers==0.23.3' numpy Pillow
+          python -m pip check
+      - name: Verify installed tokenizer API before voice inference
+        run: |
+          python - <<'PY'
+          from importlib.metadata import version
+          from tokenizers import Tokenizer
+          from tokenizers.models import WordLevel
+          assert version('tokenizers') == '0.23.3'
+          tokenizer = Tokenizer(WordLevel({'[UNK]': 0, 'sao': 1}, unk_token='[UNK]'))
+          assert tokenizer.encode('sao', add_special_tokens=False).ids == [1]
+          assert tokenizer.encode('unknown', add_special_tokens=False).ids == [0]
+          print('TOKENIZER_ENCODE_API_PASS', version('tokenizers'))
+          PY
       - name: Render native footage, licensed preset voice and burned subtitles; decode all streams
         run: python tools/render_red_tips.py --native native-capture --out batch-output
       - uses: actions/upload-artifact@v4
