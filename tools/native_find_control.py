@@ -68,7 +68,7 @@ def verify_find_edit(text,key,type_text,focus_edit,read_edit,wait,attempts=2):
     for attempt in range(attempts):
         key(('ctrl','f'))
         if focus_edit() is not True:raise RuntimeError('NATIVE_FIND_EDIT_FOCUS_NOT_VERIFIED')
-        key(('ctrl','a'));type_text(text);wait(.15)
+        type_text(text);wait(.15)
         if read_edit()==text:
             return {'query':text,'native_edit_value_verified':True,'attempts':attempt+1,'method':'UIAutomation ValuePattern read after native keyboard input'}
     raise RuntimeError('Native Find edit value not verified')

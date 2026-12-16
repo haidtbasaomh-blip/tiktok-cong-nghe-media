@@ -26,8 +26,16 @@ def unicode_events(text):
             events[2*i+offset].data.ki=KEYBDINPUT(0,ord(ch),flags,0,0)
     return events
 
+def replace_events(text):
+    typed=unicode_events(text)
+    events=(INPUT*(len(typed)+4))()
+    for i,(vk,flags) in enumerate(((0x11,0),(0x41,0),(0x41,2),(0x11,2))):
+        events[i].type=1;events[i].data.ki=KEYBDINPUT(vk,0,flags,0,0)
+    for i,event in enumerate(typed):events[i+4]=event
+    return events
+
 def send_checked(text,send):
-    events=unicode_events(text)
+    events=replace_events(text)
     accepted=send(len(events),events,ctypes.sizeof(INPUT))
     if accepted!=len(events):raise RuntimeError('NATIVE_SENDINPUT_INCOMPLETE')
     return {'events_sent':accepted,'input_size':ctypes.sizeof(INPUT),'method':'Windows SendInput KEYEVENTF_UNICODE'}

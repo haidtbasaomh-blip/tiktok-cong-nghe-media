@@ -197,7 +197,7 @@ ConvertTo-Json -InputObject @($values) -Compress
 def search_unwrapped(text):
     def type_text(value):
         ensure_foreground()
-        if FIND_CONTROL.query(ACTIVE_HWND,'read')['focused'] is not True:raise RuntimeError('NATIVE_FIND_FOCUS_LOST_BEFORE_TYPE')
+        if FIND_CONTROL.query(ACTIVE_HWND,'focus')['focused'] is not True:raise RuntimeError('NATIVE_FIND_FOCUS_LOST_BEFORE_TYPE')
         evidence=on_verified_window(ACTIVE_HWND,user32,focus,lambda:type_native_query(value))
         print('NATIVE_TEXT_EVENTS',json.dumps(evidence),flush=True)
     result=verify_find_edit(text,perform,type_text,lambda:FIND_CONTROL.query(ACTIVE_HWND,'focus')['focused'],lambda:FIND_CONTROL.query(ACTIVE_HWND,'read')['value'],time.sleep)
