@@ -319,6 +319,14 @@ if os.environ.get('NATIVE_FIND_SMOKE_ONLY')=='true':
 spec=json.loads(Path('series/anh_khoi_red_tips_20261213.json').read_text(encoding='utf8'))
 metadata={'platform':subprocess.check_output(['cmd','/c','ver'],text=True).strip(),'desktop':list(ui.size()),'browser':cdp('Browser.getVersion'),'fps':6,'videos':{},'capture_complete':False}
 
+FRAME_REJECTIONS=[]
+def frame_rejection(vid,scene,data):
+    event={'video':vid,'scene':scene,**data}
+    FRAME_REJECTIONS.append(event)
+    # Only bounded technical reasons; no screenshot, page text, profile or input.
+    (ROOT/'frame-diagnostic.json').write_text(json.dumps({'rejections':FRAME_REJECTIONS[-20:],'total':len(FRAME_REJECTIONS),'publish_enabled':False},indent=2),encoding='utf8')
+    print('NATIVE_FRAME_REJECTED',json.dumps(event),flush=True)
+
 def record(vid,scene,seconds,actions,target):
     folder=ROOT/vid;folder.mkdir(exist_ok=True)
     rows=[];start=time.monotonic();done=set();n=0
@@ -326,7 +334,7 @@ def record(vid,scene,seconds,actions,target):
         elapsed=time.monotonic()-start
         for i,(when,fn) in enumerate(actions):
             if i not in done and elapsed>=when:fn();done.add(i)
-        image=locked_frame(POPUP_LOCK,ensure_foreground,lambda:ImageGrab.grab().convert('RGB'),lambda:bool(runner_popups()) or user32.GetForegroundWindow()!=ACTIVE_HWND,frame_valid=controlled_light_frame)
+        image=locked_frame(POPUP_LOCK,ensure_foreground,lambda:ImageGrab.grab().convert('RGB'),lambda:bool(runner_popups()) or user32.GetForegroundWindow()!=ACTIVE_HWND,frame_valid=controlled_light_frame,diagnostic=lambda data:frame_rejection(vid,scene,data),settle=time.sleep)
         x,y=ui.position();name=f'{scene:02d}-{n:04d}.jpg'
         image.save(folder/name,quality=85)
         rows.append({'time':round(time.monotonic()-start,3),'file':name,'cursor':[x,y]})

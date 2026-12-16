@@ -2,7 +2,7 @@ name: Produce three native Windows tips with Anh Khoi and red highlights
 on:
   workflow_dispatch:
   push:
-    branches: ['fix/native-find-diagnostic-20261216', 'production/anh-khoi-red-tips-20261213', 'fix/native-focus-smoke-20261216']
+    branches: ['fix/native-frame-diagnostics-20261217', 'fix/native-find-diagnostic-20261216', 'production/anh-khoi-red-tips-20261213', 'fix/native-focus-smoke-20261216']
     paths:
       - '.github/workflows/anh-khoi-red-tips-20261213.yml'
       - 'tools/capture_red_tips.py'
@@ -49,6 +49,7 @@ jobs:
             native-capture/capture.json
             native-capture/focus-*.json
             native-capture/focus-*.jpg
+            native-capture/frame-diagnostic.json
             native-capture/find-*.json
             native-capture/find-*.jpg
             native-capture/TIP*/
