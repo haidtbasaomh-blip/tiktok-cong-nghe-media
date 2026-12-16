@@ -3,7 +3,7 @@ import ast
 import itertools
 from pathlib import Path
 from unittest.mock import Mock
-from native_window_focus import focus_verified,unique_window,on_verified_window
+from native_window_focus import focus_verified,unique_window,on_verified_window,is_runner_wsl_popup,checked_frame,verified_find_query
 
 class FocusTests(unittest.TestCase):
     def setUp(self):
@@ -99,5 +99,49 @@ class FocusTests(unittest.TestCase):
         refocus=Mock();action=Mock()
         with self.assertRaises(RuntimeError):on_verified_window(123,self.api,refocus,action)
         refocus.assert_not_called();action.assert_not_called()
+
+class PopupAndFindTests(unittest.TestCase):
+    def test_only_exact_runner_wsl_window_is_closeable(self):
+        self.assertTrue(is_runner_wsl_popup(r'C:\Windows\system32\wsl.exe','ConsoleWindowClass',r'C:\Windows'))
+        self.assertTrue(is_runner_wsl_popup(r'Administrator: C:\Windows\system32\wsl.exe','CASCADIA_HOSTING_WINDOW_CLASS',r'C:\Windows'))
+        for title,cls in [(r'C:\Windows\system32\wsl.exe','Chrome_WidgetWin_1'),('Personal document','ConsoleWindowClass'),('Windows Terminal','CASCADIA_HOSTING_WINDOW_CLASS'),(r'D:\Other\wsl.exe','ConsoleWindowClass')]:
+            self.assertFalse(is_runner_wsl_popup(title,cls,r'C:\Windows'))
+
+    def test_contaminated_frame_is_discarded(self):
+        ensure=Mock();grab=Mock(side_effect=['bad','good']);bad=Mock(side_effect=[True,False])
+        self.assertEqual(checked_frame(ensure,grab,bad),'good')
+        self.assertEqual(ensure.call_count,2)
+
+    def test_repeated_popup_cannot_pass_frame(self):
+        grab=Mock()
+        with self.assertRaisesRegex(RuntimeError,'contaminated'):checked_frame(Mock(),grab,lambda:True)
+        self.assertEqual(grab.call_count,2)
+
+    def test_find_value_verified_and_clipboard_reset(self):
+        key=Mock();write=Mock();clear=Mock()
+        r=verified_find_query('SAO LUU',key,write,clear,lambda:'SAO LUU',Mock())
+        self.assertTrue(r['native_edit_value_verified']);clear.assert_called_once()
+        write.assert_called_once_with('SAO LUU')
+        self.assertEqual(key.call_args_list[-1].args,(('ctrl','c'),))
+
+    def test_wrong_find_value_retries_bounded(self):
+        clear=Mock();read=Mock(side_effect=['wrong','SAO LUU'])
+        self.assertEqual(verified_find_query('SAO LUU',Mock(),Mock(),clear,read,Mock())['attempts'],2)
+        self.assertEqual(clear.call_count,2)
+
+    def test_empty_wrong_or_page_clipboard_not_a_find_match(self):
+        for value in (None,'','CHECKLIST BAO TRI SAO LUU','SAO LUUU'):
+            with self.subTest(value=value),self.assertRaisesRegex(RuntimeError,'Find query value'):
+                verified_find_query('SAO LUU',Mock(),Mock(),Mock(),lambda:value,Mock())
+
+    def test_find_rejects_control_text(self):
+        key=Mock()
+        with self.assertRaises(ValueError):verified_find_query('x\ny',key,Mock(),Mock(),Mock(),Mock())
+        key.assert_not_called()
+
+    def test_missing_foreground_stops_search_keys(self):
+        key=Mock(side_effect=RuntimeError('focus unavailable'));write=Mock()
+        with self.assertRaises(RuntimeError):verified_find_query('SAO LUU',key,write,Mock(),Mock(),Mock())
+        write.assert_not_called()
 
 if __name__=='__main__':unittest.main()

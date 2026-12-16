@@ -38,3 +38,23 @@ def unique_window(rows, token):
     matches=[h for h,title,cls in rows if token in title and cls=='Chrome_WidgetWin_1']
     if len(matches)>1:raise RuntimeError('Native target window ambiguous')
     return matches[0] if matches else None
+
+def is_runner_wsl_popup(title, cls, system_root):
+    expected=system_root.rstrip('\\/').replace('/','\\').casefold()+'\\system32\\wsl.exe'
+    return cls in ('ConsoleWindowClass','CASCADIA_HOSTING_WINDOW_CLASS') and title.casefold().strip() in (expected,'administrator: '+expected)
+
+def checked_frame(ensure, grab, contaminated, attempts=2):
+    for _ in range(attempts):
+        ensure();frame=grab()
+        if not contaminated():return frame
+    raise RuntimeError('Native frame contaminated by popup or focus change')
+
+def verified_find_query(text, key, type_text, clear_clipboard, read_clipboard, wait, attempts=2):
+    if not isinstance(text,str) or not text or len(text)>40 or not text.isprintable():
+        raise ValueError('INVALID_NATIVE_FIND_QUERY')
+    for attempt in range(attempts):
+        key(('ctrl','f'));key(('ctrl','a'));type_text(text);wait(.15)
+        key(('ctrl','a'));clear_clipboard();key(('ctrl','c'));wait(.1)
+        if read_clipboard()==text:
+            return {'query':text,'native_edit_value_verified':True,'attempts':attempt+1}
+    raise RuntimeError('Native Find query value not verified')

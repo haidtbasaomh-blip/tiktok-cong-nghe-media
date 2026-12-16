@@ -14,7 +14,9 @@ import urllib.request
 import pyautogui as ui
 from PIL import ImageGrab
 import websocket
-from native_window_focus import focus_verified, unique_window, on_verified_window
+from native_window_focus import focus_verified, unique_window, on_verified_window, is_runner_wsl_popup, checked_frame, verified_find_query
+
+if os.environ.get('GITHUB_ACTIONS')!='true':raise RuntimeError('DISPOSABLE_GITHUB_RUNNER_REQUIRED')
 
 ROOT=Path('native-capture'); ROOT.mkdir(exist_ok=True)
 user32=ctypes.windll.user32
@@ -26,6 +28,13 @@ user32.IsWindow.argtypes=[wintypes.HWND]
 user32.IsIconic.argtypes=[wintypes.HWND]
 user32.SetForegroundWindow.argtypes=[wintypes.HWND]
 user32.ShowWindow.argtypes=[wintypes.HWND,ctypes.c_int]
+user32.PostMessageW.argtypes=[wintypes.HWND,wintypes.UINT,wintypes.WPARAM,wintypes.LPARAM]
+user32.GetClipboardData.argtypes=[wintypes.UINT]
+user32.GetClipboardData.restype=wintypes.HANDLE
+kernel32=ctypes.windll.kernel32
+kernel32.GlobalLock.argtypes=[wintypes.HANDLE];kernel32.GlobalLock.restype=ctypes.c_void_p
+kernel32.GlobalUnlock.argtypes=[wintypes.HANDLE]
+kernel32.GlobalSize.argtypes=[wintypes.HANDLE];kernel32.GlobalSize.restype=ctypes.c_size_t
 try: ctypes.windll.shcore.SetProcessDpiAwareness(2)
 except Exception: pass
 ui.FAILSAFE=True
@@ -69,6 +78,48 @@ def rect(h):
     b=wintypes.RECT(); user32.GetWindowRect(wintypes.HWND(h),ctypes.byref(b))
     return [b.left,b.top,b.right,b.bottom]
 
+POPUPS_DISMISSED=0
+FIND_CHECKS=[]
+
+def runner_popups():
+    found=[]
+    for h,title in windows():
+        cls=ctypes.create_unicode_buffer(256);user32.GetClassNameW(wintypes.HWND(h),cls,256)
+        if is_runner_wsl_popup(title,cls.value,os.environ.get('SystemRoot',r'C:\Windows')):found.append(h)
+    return found
+
+def ensure_foreground():
+    global POPUPS_DISMISSED
+    for h in runner_popups():
+        if POPUPS_DISMISSED>=5:raise RuntimeError('Runner WSL popup dismissal limit reached')
+        if not user32.PostMessageW(wintypes.HWND(h),0x0010,0,0):raise RuntimeError('Runner WSL popup close rejected')
+        for _ in range(5):
+            if not user32.IsWindow(wintypes.HWND(h)):break
+            time.sleep(.1)
+        else:raise RuntimeError('Runner WSL popup did not close')
+        POPUPS_DISMISSED+=1
+        print('RUNNER_WSL_POPUP_DISMISSED',POPUPS_DISMISSED,flush=True)
+    on_verified_window(ACTIVE_HWND,user32,focus,lambda:None)
+
+def clipboard_query(clear=False):
+    for _ in range(5):
+        if user32.OpenClipboard(None):break
+        time.sleep(.05)
+    else:raise RuntimeError('Runner clipboard unavailable')
+    try:
+        if clear:
+            if not user32.EmptyClipboard():raise RuntimeError('Runner clipboard clear failed')
+            return None
+        handle=user32.GetClipboardData(13)
+        if not handle:return None
+        size=kernel32.GlobalSize(handle)
+        if not 0<size<=8192:return None
+        ptr=kernel32.GlobalLock(handle)
+        if not ptr:return None
+        try:return ctypes.wstring_at(ptr,size//2).split('\0',1)[0]
+        finally:kernel32.GlobalUnlock(handle)
+    finally:user32.CloseClipboard()
+
 def cdp(method,params=None,target_id=None):
     if target_id is None:
         meta=json.load(urllib.request.urlopen('http://127.0.0.1:9222/json/version',timeout=10))
@@ -106,6 +157,7 @@ def assert_page(name,present=True):
     if actual!=present:raise RuntimeError('Native keyboard result wrong for '+name)
 
 def perform(keys):
+    ensure_foreground()
     on_verified_window(ACTIVE_HWND,user32,focus,lambda:ui.hotkey(*keys))
     time.sleep(.35)
 
@@ -175,7 +227,7 @@ def record(vid,scene,seconds,actions,target):
         elapsed=time.monotonic()-start
         for i,(when,fn) in enumerate(actions):
             if i not in done and elapsed>=when:fn();done.add(i)
-        image=on_verified_window(ACTIVE_HWND,user32,focus,lambda:ImageGrab.grab().convert('RGB'))
+        image=checked_frame(ensure_foreground,lambda:ImageGrab.grab().convert('RGB'),lambda:bool(runner_popups()) or user32.GetForegroundWindow()!=ACTIVE_HWND)
         x,y=ui.position();name=f'{scene:02d}-{n:04d}.jpg'
         image.save(folder/name,quality=85)
         rows.append({'time':round(time.monotonic()-start,3),'file':name,'cursor':[x,y]})
@@ -210,7 +262,12 @@ for video in spec['videos']:
     else:
         # Restore a full-size single native browser for the Find-on-page demonstration.
         t=open_page('find.html',True);h=activate(t);focus(h);user32.ShowWindow(wintypes.HWND(h),3);time.sleep(.5)
-        def search(text):perform(('ctrl','f'));perform(('ctrl','a'));on_verified_window(ACTIVE_HWND,user32,focus,lambda:ui.write(text,interval=.10))
+        def search(text):
+            def type_text(value):
+                ensure_foreground();on_verified_window(ACTIVE_HWND,user32,focus,lambda:ui.write(value,interval=.05))
+            result=verified_find_query(text,perform,type_text,lambda:clipboard_query(True),clipboard_query,time.sleep)
+            FIND_CHECKS.append(result)
+            print('NATIVE_FIND_VALUE_VERIFIED',json.dumps(result),flush=True)
         plans=[([],[0,100,1020,690]), ([(2,lambda:perform(('ctrl','f')))],[550,55,1020,155]),
           ([(2,lambda:search('SAO LUU'))],[550,55,1020,155]),
           ([(2,lambda:perform(('enter',)))],[550,55,1020,155]),
@@ -222,6 +279,9 @@ for video in spec['videos']:
     metadata['videos'][vid]={'kind':kind,'scenes':sc,'native_action_capture':True}
     (ROOT/'capture.json').write_text(json.dumps(metadata,ensure_ascii=False,indent=2),encoding='utf8')
     print('NATIVE_CAPTURE_COMPLETE',vid,flush=True)
+metadata['runner_wsl_popups_dismissed']=POPUPS_DISMISSED
+if [x['query'] for x in FIND_CHECKS]!=['SAO LUU','SAO LUUU','SAO LUU']:raise RuntimeError('Native Find result checks incomplete')
+metadata['native_find_checks']=FIND_CHECKS
 metadata['capture_complete']=True
 (ROOT/'capture.json').write_text(json.dumps(metadata,ensure_ascii=False,indent=2),encoding='utf8')
 # No profile/cookies/history are exported. Only original example pages and recorded frames.
