@@ -6,11 +6,16 @@ import os
 import queue
 import subprocess
 import threading
+import tempfile
+from pathlib import Path
 
 SCRIPT=r'''
+$ErrorActionPreference='Stop'
+[Console]::InputEncoding=New-Object System.Text.UTF8Encoding($false)
+[Console]::OutputEncoding=New-Object System.Text.UTF8Encoding($false)
 Add-Type -AssemblyName UIAutomationTypes
 Add-Type -AssemblyName UIAutomationClient
-[Console]::WriteLine('{"ready":true}')
+[Console]::WriteLine('{"ready":true}');[Console]::Out.Flush()
 while($null -ne ($line=[Console]::ReadLine())){
   $q=$null
   try{
@@ -37,16 +42,40 @@ class NativeFindControl:
         if os.name!='nt' or os.environ.get('GITHUB_ACTIONS')!='true':
             raise RuntimeError('DISPOSABLE_WINDOWS_RUNNER_REQUIRED')
         self.messages=queue.Queue();self.seq=0
-        self.process=subprocess.Popen(['powershell','-NoProfile','-NoLogo','-NonInteractive','-Command',SCRIPT],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,bufsize=1,creationflags=subprocess.CREATE_NO_WINDOW)
-        def reader():
-            for line in self.process.stdout:self.messages.put(line)
-        threading.Thread(target=reader,daemon=True).start()
-        if self._receive(15)!={'ready':True}:raise RuntimeError('NATIVE_FIND_UIA_NOT_READY')
+        self.errors=[]
+        self.script_dir=tempfile.TemporaryDirectory(prefix='viglacera-uia-')
+        script=Path(self.script_dir.name)/'native-find-control.ps1'
+        script.write_text(SCRIPT,encoding='utf-8-sig')
+        try:
+            self.process=subprocess.Popen(['powershell','-NoProfile','-NoLogo','-NonInteractive','-File',str(script)],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,encoding='utf-8',bufsize=1,creationflags=subprocess.CREATE_NO_WINDOW)
+            def reader():
+                try:
+                    for line in self.process.stdout:self.messages.put(line)
+                finally:self.messages.put(None)
+            def errors():
+                for line in self.process.stderr:
+                    self.errors.append(line.strip()[:300]);self.errors[:]=self.errors[-4:]
+            threading.Thread(target=reader,daemon=True).start()
+            threading.Thread(target=errors,daemon=True).start()
+            if self._receive(15)!={'ready':True}:raise RuntimeError('NATIVE_FIND_UIA_NOT_READY')
+        except Exception:
+            self.close();raise
 
     def _receive(self,timeout=5):
-        try:return json.loads(self.messages.get(timeout=timeout))
+        try:line=self.messages.get(timeout=timeout)
         except queue.Empty:
-            self.close();raise RuntimeError('NATIVE_FIND_UIA_TIMEOUT')
+            code=self.process.poll()
+            detail='; '.join(self.errors)
+            self.close();raise RuntimeError('NATIVE_FIND_UIA_TIMEOUT exit='+str(code)+' stderr='+detail)
+        if line is None:
+            code=self.process.poll();self.close()
+            raise RuntimeError('NATIVE_FIND_UIA_EOF exit='+str(code)+' stderr='+'; '.join(self.errors))
+        try:result=json.loads(line)
+        except (ValueError,TypeError):
+            self.close();raise RuntimeError('NATIVE_FIND_UIA_INVALID_JSON')
+        if not isinstance(result,dict):
+            self.close();raise RuntimeError('NATIVE_FIND_UIA_INVALID_REPLY')
+        return result
 
     def query(self,window,action):
         if type(window) is not int or window<=0 or action not in ('focus','read'):
@@ -61,7 +90,13 @@ class NativeFindControl:
         return result
 
     def close(self):
-        if self.process.poll() is None:self.process.terminate()
+        process=getattr(self,'process',None)
+        if process is not None and process.poll() is None:
+            process.terminate()
+            try:process.wait(timeout=2)
+            except subprocess.TimeoutExpired:process.kill();process.wait(timeout=2)
+        directory=getattr(self,'script_dir',None)
+        if directory is not None:directory.cleanup()
 
 def verify_find_edit(text,key,type_text,focus_edit,read_edit,wait,attempts=2):
     if not isinstance(text,str) or not text or len(text)>40 or not text.isprintable():raise ValueError('INVALID_NATIVE_FIND_QUERY')
