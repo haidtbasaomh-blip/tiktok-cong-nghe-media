@@ -16,7 +16,7 @@ import pyautogui as ui
 from PIL import ImageGrab
 import websocket
 from native_text_input import type_native_query
-from native_find_control import NativeFindControl, verify_find_edit, verify_edit_foreground, owned_find_popup
+from native_find_control import NativeFindControl, verify_find_edit, verify_edit_foreground, owned_find_popup, perform_find_key
 import atexit
 from native_window_focus import focus_verified, unique_window, on_verified_window, is_runner_wsl_popup, checked_frame, verified_find_query
 
@@ -238,6 +238,11 @@ def search_unwrapped(text):
     FIND_CHECKS.append(result)
     print('NATIVE_FIND_VALUE_VERIFIED',json.dumps(result),flush=True)
 
+def navigate_find(keys):
+    ensure_foreground()
+    evidence=perform_find_key(keys,lambda:FIND_CONTROL.query(ACTIVE_HWND,'focus')['focused'],lambda:verify_edit_foreground(ACTIVE_HWND,user32.GetForegroundWindow,lambda:FIND_CONTROL.query(ACTIVE_HWND,'read')['focused'],time.sleep,owned_foreground=find_popup_owned),lambda value:ui.hotkey(*value),time.sleep)
+    print('NATIVE_FIND_NAVIGATION_KEYS',json.dumps(evidence),flush=True)
+
 def search(text):
     try:return search_unwrapped(text)
     finally:find_diagnostics(text)
@@ -358,10 +363,10 @@ for video in spec['videos']:
 
         plans=[([],[0,100,1020,690]), ([(2,lambda:perform(('ctrl','f')))],[550,55,1020,155]),
           ([(2,lambda:search('SAO LUU'))],[550,55,1020,155]),
-          ([(2,lambda:perform(('enter',)))],[550,55,1020,155]),
-          ([(2,lambda:perform(('shift','enter')))],[550,55,1020,155]),
+          ([(2,lambda:navigate_find(('enter',)))],[550,55,1020,155]),
+          ([(2,lambda:navigate_find(('shift','enter')))],[550,55,1020,155]),
           ([(2,lambda:search('SAO LUUU')),(5,lambda:search('SAO LUU'))],[550,55,1020,155]),
-          ([(2,lambda:perform(('escape',)))],[0,100,1020,690])]
+          ([(2,lambda:navigate_find(('escape',)))],[0,100,1020,690])]
     for i,((seconds,*_), (actions,target)) in enumerate(zip(video['scenes'],plans)):
         sc.append(record(vid,i,seconds,actions,target))
     metadata['videos'][vid]={'kind':kind,'scenes':sc,'native_action_capture':True}

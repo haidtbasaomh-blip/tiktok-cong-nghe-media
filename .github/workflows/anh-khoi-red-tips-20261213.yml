@@ -9,6 +9,7 @@ on:
       - 'tools/native_window_focus.py'
       - 'tools/native_find_control.py'
       - 'tools/native_text_input.py'
+      - 'tests/test_native*.py'
       - 'tests/test_native_find_control.py'
       - 'tests/test_native_text_input.py'
       - 'tests/test_native_window_focus.py'

@@ -135,3 +135,14 @@ def owned_find_popup(actual,expected,root_owner,pid,window_class):
     return (type(actual) is int and actual>0 and actual!=expected and root_owner(actual)==expected
             and pid(actual)>0 and pid(actual)==pid(expected)
             and window_class(actual)=='Chrome_WidgetWin_1' and window_class(expected)=='Chrome_WidgetWin_1')
+
+
+def perform_find_key(keys,focus_edit,verify_focus,send_key,wait):
+    if keys not in (('enter',),('shift','enter'),('escape',)):
+        raise ValueError('INVALID_NATIVE_FIND_NAVIGATION_KEY')
+    if focus_edit() is not True:raise RuntimeError('NATIVE_FIND_NAVIGATION_EDIT_FOCUS_NOT_VERIFIED')
+    evidence=verify_focus()
+    if evidence.get('foreground_verified') is not True or evidence.get('edit_focus_verified') is not True:
+        raise RuntimeError('NATIVE_FIND_NAVIGATION_FOREGROUND_NOT_VERIFIED')
+    send_key(keys);wait(.35)
+    return {'keys':list(keys),'foreground_verified':True,'edit_focus_verified':True}
