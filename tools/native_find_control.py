@@ -13,20 +13,25 @@ SCRIPT=r'''
 $ErrorActionPreference='Stop'
 [Console]::InputEncoding=New-Object System.Text.UTF8Encoding($false)
 [Console]::OutputEncoding=New-Object System.Text.UTF8Encoding($false)
+if([Threading.Thread]::CurrentThread.GetApartmentState() -ne 'MTA'){throw 'Native UIA requires MTA'}
 Add-Type -AssemblyName UIAutomationTypes
 Add-Type -AssemblyName UIAutomationClient
-[Console]::WriteLine('{"ready":true}');[Console]::Out.Flush()
+[Console]::WriteLine('{"ready":true,"apartment":"MTA"}');[Console]::Out.Flush()
 while($null -ne ($line=[Console]::ReadLine())){
   $q=$null
   try{
+    [Console]::Error.WriteLine('UIA_PHASE request-read')
     $q=ConvertFrom-Json $line
     if($q.action -notin @('focus','read') -or [long]$q.window -le 0){throw 'Invalid native query'}
     $root=[System.Windows.Automation.AutomationElement]::FromHandle([intptr][long]$q.window)
     $cond=New-Object -TypeName System.Windows.Automation.PropertyCondition -ArgumentList @([System.Windows.Automation.AutomationElement]::ControlTypeProperty,[System.Windows.Automation.ControlType]::Edit)
+    [Console]::Error.WriteLine('UIA_PHASE find-start')
     $matches=@($root.FindAll([System.Windows.Automation.TreeScope]::Descendants,$cond) | Where-Object {$_.Current.Name -eq 'Find on page' -and -not $_.Current.IsOffscreen -and $_.Current.IsEnabled})
     if($matches.Count -ne 1){throw 'Unique visible Find edit not found'}
     $el=$matches[0]
+    [Console]::Error.WriteLine('UIA_PHASE element-found')
     if($q.action -eq 'focus'){$el.SetFocus()}
+    [Console]::Error.WriteLine('UIA_PHASE focus-complete')
     $vp=$null
     if(-not $el.TryGetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern,[ref]$vp)){throw 'Find edit ValuePattern unavailable'}
     $r=@{request_id=$q.request_id;window=[long]$q.window;name=$el.Current.Name;automation_id=$el.Current.AutomationId;focused=$el.Current.HasKeyboardFocus;value=$vp.Current.Value}
@@ -36,6 +41,9 @@ while($null -ne ($line=[Console]::ReadLine())){
   }
 }
 '''
+
+def valid_ready(reply):
+    return isinstance(reply,dict) and reply.get('ready') is True and reply.get('apartment')=='MTA'
 
 class NativeFindControl:
     def __init__(self):
@@ -47,7 +55,7 @@ class NativeFindControl:
         script=Path(self.script_dir.name)/'native-find-control.ps1'
         script.write_text(SCRIPT,encoding='utf-8-sig')
         try:
-            self.process=subprocess.Popen(['powershell','-NoProfile','-NoLogo','-NonInteractive','-File',str(script)],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,encoding='utf-8',bufsize=1,creationflags=subprocess.CREATE_NO_WINDOW)
+            self.process=subprocess.Popen(['powershell','-NoProfile','-NoLogo','-NonInteractive','-Mta','-File',str(script)],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,encoding='utf-8',bufsize=1,creationflags=subprocess.CREATE_NO_WINDOW)
             def reader():
                 try:
                     for line in self.process.stdout:self.messages.put(line)
@@ -57,7 +65,7 @@ class NativeFindControl:
                     self.errors.append(line.strip()[:300]);self.errors[:]=self.errors[-4:]
             threading.Thread(target=reader,daemon=True).start()
             threading.Thread(target=errors,daemon=True).start()
-            if self._receive(15)!={'ready':True}:raise RuntimeError('NATIVE_FIND_UIA_NOT_READY')
+            if not valid_ready(self._receive(15)):raise RuntimeError('NATIVE_FIND_UIA_NOT_READY')
         except Exception:
             self.close();raise
 

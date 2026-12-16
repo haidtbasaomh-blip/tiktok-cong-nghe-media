@@ -1,6 +1,6 @@
 import queue,unittest
 from unittest.mock import Mock
-from native_find_control import NativeFindControl,SCRIPT
+from native_find_control import NativeFindControl,SCRIPT,valid_ready
 class TransportTests(unittest.TestCase):
     def client(self,message):
         c=object.__new__(NativeFindControl);c.messages=queue.Queue();c.errors=[];c.process=Mock();c.process.poll.return_value=0;c.close=Mock()
@@ -21,9 +21,13 @@ class TransportTests(unittest.TestCase):
             c=self.client(value)
             with self.assertRaises(RuntimeError):c._receive()
             c.close.assert_called_once()
+    def test_wrong_apartment_or_forged_readiness_rejected(self):
+        for reply in ({'ready':True,'apartment':'STA'},{'ready':'true','apartment':'MTA'},{'ready':True},None):
+            self.assertFalse(valid_ready(reply))
+        self.assertTrue(valid_ready({'ready':True,'apartment':'MTA'}))
     def test_no_security_override_and_file_protocol(self):
         import inspect
         source=inspect.getsource(NativeFindControl.__init__)
-        self.assertIn("'-File'",source);self.assertNotIn("'-Command'",source)
+        self.assertIn("'-Mta'",source);self.assertIn("'-File'",source);self.assertNotIn("'-Command'",source)
         self.assertNotIn('ExecutionPolicy',source);self.assertNotIn('Bypass',source)
         self.assertIn('Out.Flush()',SCRIPT)
