@@ -16,7 +16,7 @@ import pyautogui as ui
 from PIL import ImageGrab
 import websocket
 from native_text_input import type_native_query
-from native_find_control import NativeFindControl, verify_find_edit
+from native_find_control import NativeFindControl, verify_find_edit, verify_edit_foreground
 import atexit
 from native_window_focus import focus_verified, unique_window, on_verified_window, is_runner_wsl_popup, checked_frame, verified_find_query
 
@@ -216,7 +216,8 @@ def search_unwrapped(text):
         if FIND_CONTROL.query(ACTIVE_HWND,'focus')['focused'] is not True:raise RuntimeError('NATIVE_FIND_FOCUS_LOST_BEFORE_TYPE')
         def focused_input():
             if FIND_CONTROL.query(ACTIVE_HWND,'focus')['focused'] is not True:raise RuntimeError('NATIVE_FIND_FOCUS_LOST_BEFORE_TYPE')
-            if user32.GetForegroundWindow()!=ACTIVE_HWND:raise RuntimeError('NATIVE_FIND_FOREGROUND_LOST_BEFORE_TYPE')
+            focus_evidence=verify_edit_foreground(ACTIVE_HWND,user32.GetForegroundWindow,lambda:FIND_CONTROL.query(ACTIVE_HWND,'read')['focused'],time.sleep)
+            print('NATIVE_EDIT_FOCUS_STABLE',json.dumps(focus_evidence),flush=True)
             return type_native_query(value)
         evidence=on_verified_window(ACTIVE_HWND,user32,focus,focused_input)
         print('NATIVE_TEXT_EVENTS',json.dumps(evidence),flush=True)

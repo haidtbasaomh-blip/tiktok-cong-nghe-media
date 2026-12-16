@@ -121,3 +121,12 @@ def verify_find_edit(text,key,type_text,focus_edit,read_edit,wait,attempts=2):
         if read_edit()==text:
             return {'query':text,'native_edit_value_verified':True,'attempts':attempt+1,'method':'UIAutomation ValuePattern read after native keyboard input'}
     raise RuntimeError('Native Find edit value not verified')
+
+def verify_edit_foreground(window,foreground,edit_focused,wait,attempts=4):
+    observed=[]
+    for attempt in range(attempts):
+        actual=foreground();observed.append(actual)
+        if actual==window and edit_focused() is True and foreground()==window:
+            return {'foreground_verified':True,'edit_focus_verified':True,'attempts':attempt+1}
+        if attempt+1<attempts:wait(.1)
+    raise RuntimeError('NATIVE_FIND_FOREGROUND_LOST_BEFORE_TYPE expected='+str(window)+' observed='+str(observed))
