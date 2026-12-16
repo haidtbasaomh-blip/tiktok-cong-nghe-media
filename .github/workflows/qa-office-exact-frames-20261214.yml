@@ -1,7 +1,7 @@
 name: Exact Office MP4 visual evidence (no publication)
 on:
   push:
-    branches: ['production/anh-khoi-red-tips-20261213', 'fix/native-mp4-asr-20261216']
+    branches: ['production/anh-khoi-red-tips-20261213', 'fix/native-mp4-asr-20261216', 'fix/native-tip101-delivery-20261217']
     paths: ['.github/workflows/qa-office-exact-frames-20261214.yml', 'tools/qa_native_audio.py']
 permissions:
   contents: read
@@ -101,3 +101,48 @@ jobs:
           path: audio-review/
           if-no-files-found: error
           retention-days: 14
+
+  archive_tip101:
+    if: github.ref == 'refs/heads/fix/native-tip101-delivery-20261217'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: anh-khoi-native-tips-final
+          run-id: '49793516343'
+          github-token: ${{ github.token }}
+          path: reviewed-final
+      - name: Preserve only exact edited TIP101 with sample-data footage and AI voice disclosure
+        run: |
+          python - <<'PY'
+          import hashlib,json,pathlib,shutil
+          root=pathlib.Path('reviewed-final')
+          digest='87496a4e4f45c018755dc3cd393200c02ee7d16e6d6e1a2b2d00457b1d1232a9'
+          p=root/'TIP101_ANHKHOI_DO.mp4';m=json.loads((root/'TIP101.json').read_text())
+          assert hashlib.sha256(p.read_bytes()).hexdigest()==m['sha256']==digest
+          assert m['id']=='TIP101' and m['source_capture_sha256']=='61ea25da23d76456c89bcd7cf5f6f8d65d291ffbbd2224d08e5cccb9a324f558'
+          assert m['original_example_data'] is True and m['captions_burned'] is True
+          assert m['voice_preset']=='Anh Khôi' and 'giọng AI' in m['caption']
+          assert m['approved_for_publication'] is False and m['approved_for_buffer'] is False
+          out=pathlib.Path('review/NATIVE-TIP101-20261217');out.mkdir(parents=True,exist_ok=True)
+          # Final cropped/edited example-only clip; no raw desktop JPEG, browser
+          # profile, cookies, source ZIP, other TIP videos or credentials copied.
+          for name in ('TIP101_ANHKHOI_DO.mp4','TIP101.json','TIP101.srt'):
+              shutil.copyfile(root/name,out/name)
+          print('EXACT_EDITED_TIP101_ARCHIVED_NO_APPROVAL',digest)
+          PY
+      - name: Save review delivery on isolated branch without overwriting a concurrent head
+        run: |
+          test "$GITHUB_REF" = 'refs/heads/fix/native-tip101-delivery-20261217'
+          test "$(git ls-remote origin "$GITHUB_REF" | cut -f1)" = "$GITHUB_SHA"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add review/NATIVE-TIP101-20261217/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Archive exact final edited TIP101 for immutable publisher delivery; approval unchanged'
+          git push origin HEAD:"$GITHUB_REF"
