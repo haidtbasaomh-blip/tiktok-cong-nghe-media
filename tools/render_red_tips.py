@@ -15,6 +15,17 @@ from PIL import Image, ImageDraw, ImageFont
 W,H,FPS,RATE=720,1280,30,48000
 RED='#FF3636'
 
+PINNED_FIND_CAPTURE_SHA="61ea25da23d76456c89bcd7cf5f6f8d65d291ffbbd2224d08e5cccb9a324f558"
+
+def target_for_frame(capture_sha,kind,scene_id,original):
+    # Exact 1024x768 immutable capture only: measured Find edit/arrow geometry.
+    # Native pixels are untouched; this selects the editorial red annotation.
+    if capture_sha==PINNED_FIND_CAPTURE_SHA and kind=='find':
+        return {1:(500,78,814,120),2:(500,78,622,120),
+                3:(700,78,734,120),4:(664,78,698,120),
+                5:(500,78,655,120)}.get(scene_id,original)
+    return original
+
 @lru_cache(maxsize=64)
 def font(size,bold=False):
     return ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans'+('-Bold' if bold else '')+'.ttf',size)
@@ -97,6 +108,7 @@ def main():
     ap=argparse.ArgumentParser();ap.add_argument('--native',type=Path,required=True);ap.add_argument('--out',type=Path,required=True);ap.add_argument('--layouts-only',action='store_true');args=ap.parse_args()
     spec=json.loads(Path('series/anh_khoi_red_tips_20261213.json').read_text(encoding='utf8'))
     captures=json.loads((args.native/'capture.json').read_text(encoding='utf8'))
+    capture_sha=hashlib.sha256((args.native/'capture.json').read_bytes()).hexdigest()
     args.out.mkdir(parents=True,exist_ok=True)
     if not args.layouts_only:
         from vieneu import Vieneu
@@ -110,7 +122,7 @@ def main():
             seconds,title,prompt,line=scene
             if args.layouts_only:
                 frame=Image.open(args.native/vid/native['scenes'][i]['frames'][0]['file']).convert('RGB')
-                image_frame(frame,scene,i,2,elapsed,duration,prompt,item['kind'],native['scenes'][i]['target'],native['scenes'][i]['frames'][0]['cursor']).save(args.out/f'{vid}-scene-{i}.jpg')
+                image_frame(frame,scene,i,2,elapsed,duration,prompt,item['kind'],target_for_frame(capture_sha,item['kind'],i,native['scenes'][i]['target']),native['scenes'][i]['frames'][0]['cursor']).save(args.out/f'{vid}-scene-{i}.jpg')
                 elapsed+=seconds;continue
             samples,tempo=voice(model,line,seconds);offset=round((elapsed+.18)*RATE)
             speech[offset:offset+len(samples)]=samples;active[offset:offset+len(samples)]=True
@@ -141,7 +153,7 @@ def main():
                         local=fno/FPS;row=cap['frames'][max(0,bisect.bisect_right(times,local)-1)];path=args.native/vid/row['file']
                         if path!=last_path:picture=Image.open(path).convert('RGB');last_path=path
                         when=elapsed+local;caption=next((s for a,b,s in cues if a<=when<b),'')
-                        frame=image_frame(picture,scene,i,local,when,duration,caption,item['kind'],cap['target'],row['cursor'])
+                        frame=image_frame(picture,scene,i,local,when,duration,caption,item['kind'],target_for_frame(capture_sha,item['kind'],i,cap['target']),row['cursor'])
                         proc.stdin.write(frame.tobytes())
                     elapsed+=scene[0]
             finally:proc.stdin.close()
