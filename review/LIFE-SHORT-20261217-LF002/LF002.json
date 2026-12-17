@@ -1,0 +1,57 @@
+{
+  "id": "LF002",
+  "title": "Đi tìm kính đang ở trên đầu",
+  "caption": "Đi tìm kính khắp phòng, quên nhìn trên đầu! Chuyện vui hư cấu, hoạt hình tự vẽ, giọng AI Anh Khôi. #ChuyenVui #DoiSong",
+  "kind": "original_fiction_comedy",
+  "duration_seconds": 22,
+  "voice_preset": "Anh Khôi",
+  "voice_sdk": "vieneu==3.7.1",
+  "voice_license_reference": "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo#-usage-rights--licensing-faq",
+  "sha256": "b60b827b843d395419199f93d97a12c761baf5b92941f5e6b0b7484a07ae936f",
+  "original_script": true,
+  "original_vector_art": true,
+  "third_party_audio_or_video": false,
+  "caption_count": 5,
+  "pacing": [
+    {
+      "scene": 0,
+      "start": 0,
+      "duration": 4,
+      "line": "Nam tìm kính. Kính đang ở trên đầu!",
+      "voice_seconds": 2.1352708333333332,
+      "tempo": 1.0
+    },
+    {
+      "scene": 1,
+      "start": 4,
+      "duration": 5,
+      "line": "Nam lục ngăn bàn: Kính của tôi đâu rồi?",
+      "voice_seconds": 2.180125,
+      "tempo": 1.0
+    },
+    {
+      "scene": 2,
+      "start": 9,
+      "duration": 6,
+      "line": "Bạn chỉ lên đầu. Nam vẫn hỏi: Đầu tôi có gì?",
+      "voice_seconds": 2.5990416666666665,
+      "tempo": 1.0
+    },
+    {
+      "scene": 3,
+      "start": 15,
+      "duration": 7,
+      "line": "À, kính đây rồi! Nam tìm khắp phòng, chỉ quên tìm trên đầu mình!",
+      "voice_seconds": 3.6372708333333335,
+      "tempo": 1.0
+    }
+  ],
+  "decode": "PASS",
+  "publication_status": "RENDERED_NEEDS_INDEPENDENT_AUTOMATED_QA",
+  "human_audition": false,
+  "agent_audition": false,
+  "approved_for_publication": false,
+  "approved_for_buffer": false,
+  "art_provenance": "First-party adaptation of own LF001 vector room/character renderer; new glasses illustration and original LF002 script",
+  "source_renderer_commit": "917c183cf030bc79691768931b0f2ba1b12c0521"
+}

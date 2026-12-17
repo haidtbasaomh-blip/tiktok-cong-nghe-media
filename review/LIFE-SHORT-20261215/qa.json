@@ -1,0 +1,15 @@
+{
+  "id": "LF001",
+  "sha256": "93d667f34410b1b58e0ccc229e904ba76457f31c9b5d7d67d36f1b4d68355616",
+  "decode": "PASS",
+  "subtitle_timing_and_text": "PASS",
+  "rms": [
+    2673.2,
+    3928.5,
+    3513.9,
+    3528.0
+  ],
+  "human_audition": false,
+  "asr_verified": false,
+  "publication_status": "RENDER_QA_ONLY"
+}

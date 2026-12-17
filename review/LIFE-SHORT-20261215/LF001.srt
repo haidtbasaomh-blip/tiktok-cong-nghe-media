@@ -1,0 +1,23 @@
+1
+00:00:00,120 --> 00:00:02,448
+Nam vừa gọi điện, vừa hốt hoảng
+tìm điện thoại.
+
+2
+00:00:04,120 --> 00:00:07,269
+Cậu lục túi, mở ngăn bàn. Rồi bảo
+bạn: Tôi mất máy rồi!
+
+3
+00:00:09,120 --> 00:00:11,875
+Bạn hỏi: Thế ông đang nói chuyện
+với tôi bằng cái gì?
+
+4
+00:00:15,120 --> 00:00:18,164
+Nam đứng hình. Máy không mất.
+Chỉ có chủ máy quên mất mình
+
+5
+00:00:18,164 --> 00:00:18,898
+đang gọi điện!
