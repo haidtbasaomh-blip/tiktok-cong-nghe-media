@@ -1,0 +1,57 @@
+{
+  "id": "LF004",
+  "title": "Họp rất hăng nhưng quên bật micro",
+  "caption": "Nói rất hăng mà cả phòng vẫn im? Chuyện vui hư cấu, hoạt hình tự vẽ, giọng AI Anh Khôi. #CongNghe #ChuyenVui",
+  "kind": "original_fiction_comedy",
+  "duration_seconds": 22,
+  "voice_preset": "Anh Khôi",
+  "voice_sdk": "vieneu==3.7.1",
+  "voice_license_reference": "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo#-usage-rights--licensing-faq",
+  "sha256": "815eb1f5dd92d473d415cb42ba395ff2225c413c58599a7c4cfd819569a71684",
+  "original_script": true,
+  "original_vector_art": true,
+  "third_party_audio_or_video": false,
+  "caption_count": 4,
+  "pacing": [
+    {
+      "scene": 0,
+      "start": 0,
+      "duration": 4,
+      "line": "Nam họp trực tuyến, nói rất hăng.",
+      "voice_seconds": 1.8408125,
+      "tempo": 1.0
+    },
+    {
+      "scene": 1,
+      "start": 4,
+      "duration": 5,
+      "line": "Nam hỏi: Mọi người nghe rõ không? Cả phòng vẫn im.",
+      "voice_seconds": 2.88925,
+      "tempo": 1.0
+    },
+    {
+      "scene": 2,
+      "start": 9,
+      "duration": 6,
+      "line": "Bạn nhắn: Micro của ông vẫn đang tắt kìa!",
+      "voice_seconds": 2.395770833333333,
+      "tempo": 1.0
+    },
+    {
+      "scene": 3,
+      "start": 15,
+      "duration": 7,
+      "line": "Nam bật micro. Cả phòng cười: Giờ mới nghe rõ!",
+      "voice_seconds": 2.7661041666666666,
+      "tempo": 1.0
+    }
+  ],
+  "decode": "PASS",
+  "publication_status": "RENDERED_NEEDS_INDEPENDENT_AUTOMATED_QA",
+  "human_audition": false,
+  "agent_audition": false,
+  "approved_for_publication": false,
+  "approved_for_buffer": false,
+  "art_provenance": "First-party adaptation of own LF002 vector room/character renderer; new original fictional meeting, microphone-state animation and LF004 script",
+  "source_renderer_commit": "fb30d04fb0391385ed1c74f83b4be39e2649b190"
+}

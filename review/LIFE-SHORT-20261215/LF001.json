@@ -1,0 +1,53 @@
+{
+  "id": "LF001",
+  "title": "Đi tìm điện thoại trong lúc đang gọi điện",
+  "caption": "Đang gọi điện mà đi tìm điện thoại! Chuyện vui hư cấu, hoạt hình tự dựng, giọng AI. #ChuyenVui #DoiSong",
+  "kind": "original_fiction_comedy",
+  "duration_seconds": 22,
+  "voice_preset": "Anh Khôi",
+  "voice_sdk": "vieneu==3.7.1",
+  "voice_license_reference": "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo#-usage-rights--licensing-faq",
+  "sha256": "93d667f34410b1b58e0ccc229e904ba76457f31c9b5d7d67d36f1b4d68355616",
+  "original_script": true,
+  "original_vector_art": true,
+  "third_party_audio_or_video": false,
+  "caption_count": 5,
+  "pacing": [
+    {
+      "scene": 0,
+      "start": 0,
+      "duration": 4,
+      "line": "Nam vừa gọi điện, vừa hốt hoảng tìm điện thoại.",
+      "voice_seconds": 2.3278125,
+      "tempo": 1.0
+    },
+    {
+      "scene": 1,
+      "start": 4,
+      "duration": 5,
+      "line": "Cậu lục túi, mở ngăn bàn. Rồi bảo bạn: Tôi mất máy rồi!",
+      "voice_seconds": 3.149208333333333,
+      "tempo": 1.0
+    },
+    {
+      "scene": 2,
+      "start": 9,
+      "duration": 6,
+      "line": "Bạn hỏi: Thế ông đang nói chuyện với tôi bằng cái gì?",
+      "voice_seconds": 2.7550208333333335,
+      "tempo": 1.0
+    },
+    {
+      "scene": 3,
+      "start": 15,
+      "duration": 7,
+      "line": "Nam đứng hình. Máy không mất. Chỉ có chủ máy quên mất mình đang gọi điện!",
+      "voice_seconds": 3.7782708333333335,
+      "tempo": 1.0
+    }
+  ],
+  "decode": "PASS",
+  "publication_status": "RENDERED_NEEDS_INDEPENDENT_AUTOMATED_QA",
+  "human_audition": false,
+  "agent_audition": false
+}
