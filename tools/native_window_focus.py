@@ -43,10 +43,21 @@ def is_runner_wsl_popup(title, cls, system_root):
     expected=system_root.rstrip('\\/').replace('/','\\').casefold()+'\\system32\\wsl.exe'
     return cls in ('ConsoleWindowClass','CASCADIA_HOSTING_WINDOW_CLASS') and title.casefold().strip() in (expected,'administrator: '+expected)
 
-def checked_frame(ensure, grab, contaminated, attempts=2,frame_valid=None):
-    for _ in range(attempts):
+def checked_frame(ensure, grab, contaminated, attempts=2,frame_valid=None,diagnostic=None,settle=None):
+    if type(attempts) is not int or not 1<=attempts<=2:
+        raise ValueError('INVALID_NATIVE_FRAME_ATTEMPTS')
+    for attempt in range(attempts):
         ensure();frame=grab()
-        if not contaminated() and (frame_valid is None or frame_valid(frame) is True):return frame
+        dirty=bool(contaminated())
+        visual=None if dirty else (True if frame_valid is None else frame_valid(frame) is True)
+        if not dirty and visual is True:return frame
+        if diagnostic is not None:
+            diagnostic({'attempt':attempt+1,'attempt_limit':attempts,
+                        'reason':'popup_or_focus' if dirty else 'visual_guard',
+                        'frame_accepted':False})
+        # Rejected bytes are never returned. Allow asynchronous desktop repaint
+        # to settle before a fresh ensure/grab/check, within the original bound.
+        if attempt+1<attempts and settle is not None:settle(.15)
     raise RuntimeError('Native frame contaminated by popup or focus change')
 
 def verified_find_query(text, key, type_text, clear_clipboard, read_clipboard, wait, attempts=2):
@@ -72,10 +83,10 @@ def minimize_verified_popups(rows,api,system_root,seen,limit=5):
     return changed
 
 
-def locked_frame(lock,ensure,grab,contaminated,attempts=2,frame_valid=None):
+def locked_frame(lock,ensure,grab,contaminated,attempts=2,frame_valid=None,diagnostic=None,settle=None):
     # A popup must not be minimized by the watcher between grab and its check.
     with lock:
-        return checked_frame(ensure,grab,contaminated,attempts=attempts,frame_valid=frame_valid)
+        return checked_frame(ensure,grab,contaminated,attempts=attempts,frame_valid=frame_valid,diagnostic=diagnostic,settle=settle)
 
 
 def controlled_light_frame(frame):

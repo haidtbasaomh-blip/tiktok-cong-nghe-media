@@ -306,10 +306,16 @@ if os.environ.get('NATIVE_FOCUS_SMOKE_ONLY')=='true':
     raise SystemExit(0)
 
 threading.Thread(target=watch_runner_popups,daemon=True).start()
-FIND_CONTROL=NativeFindControl()
-atexit.register(FIND_CONTROL.close)
+FIND_CONTROL=None
+def initialize_find_control():
+    global FIND_CONTROL
+    if FIND_CONTROL is None:
+        FIND_CONTROL=NativeFindControl()
+        atexit.register(FIND_CONTROL.close)
+    return FIND_CONTROL
 
 if os.environ.get('NATIVE_FIND_SMOKE_ONLY')=='true':
+    initialize_find_control()
     target=open_page('find.html',True);focus(activate(target))
     search('SAO LUU')
     (ROOT/'capture.json').write_text(json.dumps({'mode':'native_find_smoke','find_checks':FIND_CHECKS,'publish_enabled':False},indent=2),encoding='utf8')
@@ -319,6 +325,14 @@ if os.environ.get('NATIVE_FIND_SMOKE_ONLY')=='true':
 spec=json.loads(Path('series/anh_khoi_red_tips_20261213.json').read_text(encoding='utf8'))
 metadata={'platform':subprocess.check_output(['cmd','/c','ver'],text=True).strip(),'desktop':list(ui.size()),'browser':cdp('Browser.getVersion'),'fps':6,'videos':{},'capture_complete':False}
 
+FRAME_REJECTIONS=[]
+def frame_rejection(vid,scene,data):
+    event={'video':vid,'scene':scene,**data}
+    FRAME_REJECTIONS.append(event)
+    # Only bounded technical reasons; no screenshot, page text, profile or input.
+    (ROOT/'frame-diagnostic.json').write_text(json.dumps({'rejections':FRAME_REJECTIONS[-20:],'total':len(FRAME_REJECTIONS),'publish_enabled':False},indent=2),encoding='utf8')
+    print('NATIVE_FRAME_REJECTED',json.dumps(event),flush=True)
+
 def record(vid,scene,seconds,actions,target):
     folder=ROOT/vid;folder.mkdir(exist_ok=True)
     rows=[];start=time.monotonic();done=set();n=0
@@ -326,7 +340,7 @@ def record(vid,scene,seconds,actions,target):
         elapsed=time.monotonic()-start
         for i,(when,fn) in enumerate(actions):
             if i not in done and elapsed>=when:fn();done.add(i)
-        image=locked_frame(POPUP_LOCK,ensure_foreground,lambda:ImageGrab.grab().convert('RGB'),lambda:bool(runner_popups()) or user32.GetForegroundWindow()!=ACTIVE_HWND,frame_valid=controlled_light_frame)
+        image=locked_frame(POPUP_LOCK,ensure_foreground,lambda:ImageGrab.grab().convert('RGB'),lambda:bool(runner_popups()) or user32.GetForegroundWindow()!=ACTIVE_HWND,frame_valid=controlled_light_frame,diagnostic=lambda data:frame_rejection(vid,scene,data),settle=time.sleep)
         x,y=ui.position();name=f'{scene:02d}-{n:04d}.jpg'
         image.save(folder/name,quality=85)
         rows.append({'time':round(time.monotonic()-start,3),'file':name,'cursor':[x,y]})
@@ -359,6 +373,7 @@ for video in spec['videos']:
           ([(2,snap_right),(5,verify_split)],[510,60,1020,690]),
           ([(2,lambda:focus(h_a))],[0,60,510,690]),([],[0,60,1020,690])]
     else:
+        initialize_find_control()
         # Restore a full-size single native browser for the Find-on-page demonstration.
         t=open_page('find.html',True);h=activate(t);focus(h);user32.ShowWindow(wintypes.HWND(h),3);time.sleep(.5)
         # Search helper is shared with the short native diagnostic.
