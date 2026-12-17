@@ -5,13 +5,13 @@ from functools import lru_cache
 import numpy as np
 from PIL import Image,ImageDraw,ImageFont
 W,H,FPS,RATE=720,1280,30,48000
-VID="LF003"
+VID="LF004"
 DURATION=22
 SCENES=[
- (4,"MÀN HÌNH ĐEN THUI!","Nam tưởng máy hỏng. Màn hình đen thui!"),
- (5,"KHOAN GỌI THỢ ĐÃ!","Nam định gọi thợ. Bạn hỏi: Bật ổ cắm chưa?"),
- (6,"CÔNG TẮC VẪN TẮT!","Nam cúi xuống. À, công tắc vẫn đang tắt!"),
- (7,"À! MÀN HÌNH SÁNG RỒI!","Bật ổ cắm, màn hình sáng! Kiểm tra nguồn trước, đỡ mất công đoán bệnh!")
+ (4,"NÓI RẤT HĂNG!","Nam họp trực tuyến, nói rất hăng."),
+ (5,"SAO AI CŨNG IM?","Nam hỏi: Mọi người nghe rõ không? Cả phòng vẫn im."),
+ (6,"MICRO VẪN ĐANG TẮT!","Bạn nhắn: Micro của ông vẫn đang tắt kìa!"),
+ (7,"À! GIỜ MỚI NGHE!","Nam bật micro. Cả phòng: Giờ mới nghe! Kiểm tra micro trước khi nói nhé!")
 ]
 assert sum(x[0] for x in SCENES)==DURATION
 INK="#213149"; RED="#E44A44"; TEAL="#176E76"; SKIN="#F2BD96"
@@ -33,70 +33,54 @@ def limb(d,p,q,c,w):
     r=w/2
     for x,y in (p,q):d.ellipse((x-r,y-r,x+r,y+r),fill=c)
 def frame(i,t,elapsed,caption=""):
-    im=Image.new("RGB",(W,H),"#F9F1E5");d=ImageDraw.Draw(im)
+    im=Image.new("RGB",(W,H),"#F4F0E7");d=ImageDraw.Draw(im)
     d.rectangle((0,0,720,105),fill=INK)
     d.text((38,30),"GÓC CÔNG NGHỆ TIỆN ÍCH",font=font(27,True),fill="white")
-    d.text((42,131),"CHUYỆN VUI  •  CÔNG NGHỆ & CUỘC SỐNG",font=font(20,True),fill=TEAL)
-    for j,s in enumerate(wrap(SCENES[i][1],42,590)):d.text((42,177+j*49),s,font=font(42,True),fill=INK)
-    d.rounded_rectangle((36,270,646,864),radius=24,fill="#FFECC8")
-    d.rectangle((39,674,643,842),fill="#D7B88D")
-    # Original cartoon living room, with moving character and drawer.
-    d.rounded_rectangle((71,307,248,469),radius=12,fill="#D7F1F6",outline="#739DA8",width=5)
-    d.ellipse((173,326,219,372),fill="#FFC85B")
-    d.polygon([(77,454),(123,399),(164,432),(212,390),(241,436),(241,462),(77,462)],fill="#80B69F")
-    d.line((159,311,159,465),fill="white",width=4)
-    # First-party cartoon desk and screen: no real electrical work shown.
-    d.rounded_rectangle((59,385,287,553),radius=13,fill=INK)
-    d.rectangle((70,397,276,535),fill="#6ECAC1" if i==3 else "#172231")
-    if i==3:
-        d.line((127,463,156,494,219,430),fill="white",width=10)
-    d.rectangle((162,554,183,579),fill=INK)
-    d.rounded_rectangle((117,576,229,589),radius=5,fill=INK)
-    d.rounded_rectangle((53,594,300,615),radius=8,fill="#BC8C64")
-    d.rectangle((70,615,87,767),fill="#875A3C")
-    d.rectangle((264,615,281,767),fill="#875A3C")
-    x=[344,320,335,342][i]+int(8*math.sin(t*3))
-    y=531+int(4*math.sin(t*4))
-    limb(d,(x-25,y+187),(x-37,y+263),"#39556C",30)
-    limb(d,(x+25,y+187),(x+39,y+263),"#39556C",30)
-    d.rounded_rectangle((x-65,y+253,x-10,y+274),radius=8,fill=INK)
-    d.rounded_rectangle((x+14,y+253,x+68,y+274),radius=8,fill=INK)
-    d.rounded_rectangle((x-70,y+66,x+70,y+197),radius=25,fill=TEAL)
-    d.rectangle((x-17,y+45,x+17,y+75),fill=SKIN)
-    # The left arm searches; the right arm always holds the handset.
-    reach=90 if i==1 else 70
-    hand=(x-reach-20,y+143+int(22*math.sin(t*3.5)))
-    limb(d,(x-55,y+88),(x-reach,y+129),TEAL,25)
-    limb(d,(x-reach,y+129),hand,SKIN,19)
-    d.ellipse((x-59,y-65,x+59,y+58),fill=SKIN,outline="#996348",width=3)
-    d.pieslice((x-62,y-75,x+62,y+30),180,360,fill="#423239")
-    d.ellipse((x-30,y-8,x-18,y+4),fill=INK);d.ellipse((x+19,y-8,x+31,y+4),fill=INK)
-    if i==3:d.arc((x-23,y+9,x+26,y+46),0,180,fill="#9E4B3D",width=5)
-    elif i==2:d.ellipse((x-9,y+18,x+11,y+39),fill="#9E4B3D")
-    else:d.line((x-14,y+29,x+14,y+29),fill="#9E4B3D",width=4)
-    limb(d,(x+54,y+88),(x+103,y+132),TEAL,24)
-    limb(d,(x+103,y+132),(x+75,y+189),SKIN,19)
-    # Original simplified power-strip illustration; never open a socket.
-    d.line((279,754,472,754,472,774),fill=INK,width=5)
-    d.rounded_rectangle((80,769,278,824),radius=14,fill="white",outline=INK,width=4)
-    for px in (104,143,182):
-        d.ellipse((px,788,px+7,795),fill=INK)
-        d.ellipse((px+13,788,px+20,795),fill=INK)
-    d.rounded_rectangle((224,781,266,813),radius=6,fill="#2A9D72" if i==3 else RED,outline=INK,width=2)
-    center(d,"ON" if i==3 else "OFF",786,15,"white",cx=245)
+    d.text((42,131),"CHUYỆN VUI · HỌP TRỰC TUYẾN",font=font(22,True),fill=TEAL)
+    for j,line in enumerate(wrap(SCENES[i][1],40,590)):
+        d.text((42,177+j*49),line,font=font(40,True),fill=INK)
+    d.rounded_rectangle((36,280,646,855),radius=24,fill="#DDECF0")
+    # Original fictional meeting interface, no real product logo or controls.
+    d.rounded_rectangle((64,310,618,620),radius=15,fill=INK)
+    d.rounded_rectangle((77,323,605,557),radius=8,fill="#FAE7D1")
+    for j,c in enumerate(("#619AAA","#9581BB","#CC976B")):
+        px=98+j*164
+        d.rounded_rectangle((px,350,px+140,535),radius=8,fill=c)
+        d.ellipse((px+42,375,px+98,431),fill=SKIN)
+        d.rounded_rectangle((px+24,438,px+116,516),radius=15,fill="#EDF2F4")
+        d.line((px+57,409,px+83,409),fill=INK,width=3)
+    # Central microphone changes red muted to green unmuted in the final scene.
+    mx,my=340,587
+    d.ellipse((mx-24,my-24,mx+24,my+24),fill="#269A70" if i==3 else RED)
+    d.rounded_rectangle((mx-5,my-14,mx+5,my+4),radius=5,outline="white",width=2)
+    d.arc((mx-10,my-7,mx+10,my+12),0,180,fill="white",width=2)
+    d.line((mx,my+12,mx,my+17),fill="white",width=2)
+    if i<3:d.line((mx-15,my-17,mx+15,my+17),fill="white",width=4)
     if i>=2:
-        d.rounded_rectangle((216,774,273,820),radius=9,outline=RED,width=5)
-        d.line((318,759,282,788),fill=RED,width=5)
-    words=["Máy hỏng thật rồi sao?","Bật ổ cắm chưa ông?","À! Công tắc đang tắt!","Kiểm tra nguồn trước nhé!"][i]
-    d.rounded_rectangle((270,330,613,432),radius=21,fill="white",outline=INK,width=3)
-    d.polygon([(325,430),(346,455),(368,430)],fill="white")
-    for j,s in enumerate(wrap(words,25,314)):center(d,s,345+j*32,25,cx=441)
-    if i<2:center(d,"?",y-130,46,RED,cx=x-55)
-    d.text((42,877),"CHUYỆN HƯ CẤU · HOẠT HÌNH TỰ SÁNG TÁC",font=font(18,True),fill="#5D6C78")
+        d.rounded_rectangle((mx-34,my-33,mx+34,my+33),radius=12,outline=RED,width=4)
+        d.line((433,633,mx+39,my+14),fill=RED,width=5)
+    # Moving first-party character at desk.
+    x=290+int(6*math.sin(t*3)); y=713
+    d.rounded_rectangle((x-66,y+37,x+66,y+116),radius=19,fill=TEAL)
+    d.ellipse((x-44,y-49,x+44,y+42),fill=SKIN,outline="#996348",width=3)
+    d.pieslice((x-47,y-58,x+47,y+5),180,360,fill="#423239")
+    for ex in (-18,18):d.ellipse((x+ex-4,y-14,x+ex+4,y-6),fill=INK)
+    if i==3:d.arc((x-20,y+1,x+20,y+27),0,180,fill="#9E4B3D",width=4)
+    else:
+        mouth=8+int(5*abs(math.sin(t*7)))
+        d.ellipse((x-9,y+4,x+9,y+4+mouth),fill="#9E4B3D")
+    limb(d,(x-48,y+55),(x-101,y+27+int(13*math.sin(t*4))),TEAL,20)
+    limb(d,(x+48,y+55),(x+115,y+52),TEAL,20)
+    d.rounded_rectangle((90,823,595,843),radius=6,fill="#B28B6A")
+    words=["Xin chào cả nhà!","Mọi người nghe rõ không?","Micro đang tắt kìa!","Giờ mới nghe!"][i]
+    d.rounded_rectangle((388,671,624,776),radius=16,fill="white",outline=INK,width=3)
+    for j,line in enumerate(wrap(words,23,218)):
+        center(d,line,685+j*30,23,cx=505)
+    d.text((42,877),"HƯ CẤU · HOẠT HÌNH & GIAO DIỆN MÔ PHỎNG",font=font(17,True),fill="#5D6C78")
     d.rounded_rectangle((37,917,644,1080),radius=21,fill=INK)
     lines=caption.split("\n") if caption else []
     assert len(lines)<=2
-    for j,s in enumerate(lines):center(d,s,951+(2-len(lines))*17+j*42,28,"white")
+    for j,line in enumerate(lines):center(d,line,951+(2-len(lines))*17+j*42,28,"white")
     d.text((42,1104),"Giọng AI Anh Khôi",font=font(19),fill="#596B77")
     d.rounded_rectangle((42,1142,638,1156),radius=7,fill="#D9D6CC")
     d.rounded_rectangle((42,1142,42+max(5,596*elapsed/DURATION),1156),radius=7,fill=TEAL)
@@ -155,7 +139,7 @@ def main():
     assert a_stream["codec_name"]=="aac"
     srt="\n".join(f"{i+1}\n{stamp(lo)} --> {stamp(hi)}\n{b}\n" for i,(lo,hi,b) in enumerate(cues))
     (a.out/(VID+".srt")).write_text(srt,encoding="utf8")
-    m={"id":VID,"title":"Màn hình đen vì quên bật ổ cắm","caption":"Màn hình đen, khoan đoán máy hỏng! Chuyện vui hư cấu, hoạt hình tự vẽ, giọng AI Anh Khôi. #CongNghe #ChuyenVui","kind":"original_fiction_comedy","duration_seconds":22,"voice_preset":"Anh Khôi","voice_sdk":"vieneu==3.7.1","voice_license_reference":"https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo#-usage-rights--licensing-faq","sha256":hashlib.sha256(final.read_bytes()).hexdigest(),"original_script":True,"original_vector_art":True,"third_party_audio_or_video":False,"caption_count":len(cues),"pacing":pacing,"decode":"PASS","publication_status":"RENDERED_NEEDS_INDEPENDENT_AUTOMATED_QA","human_audition":False,"agent_audition":False,"approved_for_publication":False,"approved_for_buffer":False,"art_provenance":"First-party adaptation of own LF002 vector room/character renderer; original desk, monitor and switch illustration with new LF003 fiction script","source_renderer_commit":"d17f9c5c67cfc5b0d68e7a8735300a65667700ae"}
+    m={"id":VID,"title":"Họp rất hăng nhưng quên bật micro","caption":"Nói rất hăng mà cả phòng vẫn im? Chuyện vui hư cấu, hoạt hình tự vẽ, giọng AI Anh Khôi. #CongNghe #ChuyenVui","kind":"original_fiction_comedy","duration_seconds":22,"voice_preset":"Anh Khôi","voice_sdk":"vieneu==3.7.1","voice_license_reference":"https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo#-usage-rights--licensing-faq","sha256":hashlib.sha256(final.read_bytes()).hexdigest(),"original_script":True,"original_vector_art":True,"third_party_audio_or_video":False,"caption_count":len(cues),"pacing":pacing,"decode":"PASS","publication_status":"RENDERED_NEEDS_INDEPENDENT_AUTOMATED_QA","human_audition":False,"agent_audition":False,"approved_for_publication":False,"approved_for_buffer":False,"art_provenance":"First-party adaptation of own LF002 vector room/character renderer; new original fictional meeting, microphone-state animation and LF004 script","source_renderer_commit":"fb30d04fb0391385ed1c74f83b4be39e2649b190"}
     (a.out/(VID+".json")).write_text(json.dumps(m,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
     print("LIFE_SHORT_RENDER_PASS",json.dumps(m,ensure_ascii=False),flush=True)
 if __name__=="__main__":main()
