@@ -57,7 +57,7 @@ jobs:
           if-no-files-found: error
           retention-days: ${{ github.ref == 'refs/heads/fix/native-find-diagnostic-20261216' && 1 || 14 }}
   render:
-    if: github.ref == 'refs/heads/production/anh-khoi-red-tips-20261213'
+    if: github.ref == 'refs/heads/production/anh-khoi-red-tips-20261213' && !contains(github.event.head_commit.message, '[capture-only]')
     needs: capture
     runs-on: ubuntu-24.04
     timeout-minutes: 30
