@@ -1,13 +1,13 @@
 {
-  "id": "LF004",
-  "sha256": "815eb1f5dd92d473d415cb42ba395ff2225c413c58599a7c4cfd819569a71684",
+  "id": "LF005",
+  "sha256": "64fdd68f8aa598ae0a8b8330fe74dc653cc6a22d42122cd74a3e26ab6e852b3b",
   "decode": "PASS",
   "subtitle_timing_and_text": "PASS",
   "rms": [
-    2349.8,
-    3046.7,
-    3270.6,
-    3726.6
+    2839.4,
+    1941.1,
+    1346.8,
+    3725.9
   ],
   "human_audition": false,
   "asr_verified": false,
