@@ -1,17 +1,17 @@
-"""Original 22-second fictional cartoon. No borrowed video, music or sound."""
+"""Original 18-second fictional cartoon. No borrowed video, music or sound."""
 import argparse, hashlib, json, math, subprocess, tempfile, wave
 from pathlib import Path
 from functools import lru_cache
 import numpy as np
 from PIL import Image,ImageDraw,ImageFont
 W,H,FPS,RATE=720,1280,30,48000
-VID="LF004"
-DURATION=22
+VID="LF005"
+DURATION=18
 SCENES=[
- (4,"NÓI RẤT HĂNG!","Nam họp trực tuyến, nói rất hăng."),
- (5,"SAO AI CŨNG IM?","Nam hỏi: Mọi người nghe rõ không? Cả phòng vẫn im."),
- (6,"MICRO VẪN ĐANG TẮT!","Bạn nhắn: Micro của ông vẫn đang tắt kìa!"),
- (7,"À! GIỜ MỚI NGHE!","Nam bật micro. Cả phòng cười: Giờ mới nghe rõ!")
+ (4,"MẬT KHẨU LẠI SAI?","Nam gõ mật khẩu. Máy cứ báo sai!"),
+ (4,"KHOAN ĐỔ LỖI CHO MÁY!","Nam định gọi thợ. Bạn chỉ xuống bàn phím."),
+ (5,"PHÍM VIẾT HOA ĐANG BẬT!","À, phím viết hoa đang bật! Đèn vẫn sáng."),
+ (5,"KIỂM TRA BÀN PHÍM TRƯỚC!","Nam tắt phím viết hoa rồi nhập lại. Máy vẫn bình thường! Kiểm tra bàn phím trước khi nhờ thợ nhé!")
 ]
 assert sum(x[0] for x in SCENES)==DURATION
 INK="#213149"; RED="#E44A44"; TEAL="#176E76"; SKIN="#F2BD96"
@@ -33,50 +33,42 @@ def limb(d,p,q,c,w):
     r=w/2
     for x,y in (p,q):d.ellipse((x-r,y-r,x+r,y+r),fill=c)
 def frame(i,t,elapsed,caption=""):
-    im=Image.new("RGB",(W,H),"#F4F0E7");d=ImageDraw.Draw(im)
+    im=Image.new("RGB",(W,H),"#F7F0E5");d=ImageDraw.Draw(im)
     d.rectangle((0,0,720,105),fill=INK)
     d.text((38,30),"GÓC CÔNG NGHỆ TIỆN ÍCH",font=font(27,True),fill="white")
-    d.text((42,131),"CHUYỆN VUI · HỌP TRỰC TUYẾN",font=font(22,True),fill=TEAL)
-    for j,line in enumerate(wrap(SCENES[i][1],40,590)):
-        d.text((42,177+j*49),line,font=font(40,True),fill=INK)
-    d.rounded_rectangle((36,280,646,855),radius=24,fill="#DDECF0")
-    # Original fictional meeting interface, no real product logo or controls.
-    d.rounded_rectangle((64,310,618,620),radius=15,fill=INK)
-    d.rounded_rectangle((77,323,605,557),radius=8,fill="#FAE7D1")
-    for j,c in enumerate(("#619AAA","#9581BB","#CC976B")):
-        px=98+j*164
-        d.rounded_rectangle((px,350,px+140,535),radius=8,fill=c)
-        d.ellipse((px+42,375,px+98,431),fill=SKIN)
-        d.rounded_rectangle((px+24,438,px+116,516),radius=15,fill="#EDF2F4")
-        d.line((px+57,409,px+83,409),fill=INK,width=3)
-    # Central microphone changes red muted to green unmuted in the final scene.
-    mx,my=340,587
-    d.ellipse((mx-24,my-24,mx+24,my+24),fill="#269A70" if i==3 else RED)
-    d.rounded_rectangle((mx-5,my-14,mx+5,my+4),radius=5,outline="white",width=2)
-    d.arc((mx-10,my-7,mx+10,my+12),0,180,fill="white",width=2)
-    d.line((mx,my+12,mx,my+17),fill="white",width=2)
-    if i<3:d.line((mx-15,my-17,mx+15,my+17),fill="white",width=4)
+    d.text((42,131),"CHUYỆN VUI · BÀN PHÍM",font=font(24,True),fill=TEAL)
+    for j,line in enumerate(wrap(SCENES[i][1],38,590)):
+        d.text((42,177+j*47),line,font=font(38,True),fill=INK)
+    d.rounded_rectangle((36,280,646,855),radius=24,fill="#DCECF0")
+    # Fictional login panel. Only vector dots, no real credentials or app UI.
+    d.rounded_rectangle((83,311,601,557),radius=16,fill=INK)
+    d.rounded_rectangle((97,325,587,542),radius=7,fill="#F7FCFD")
+    center(d,"TÀI KHOẢN MẪU",344,23,TEAL)
+    d.rounded_rectangle((144,391,542,441),radius=8,outline="#71909D",width=3)
+    for x in range(184,505,40):d.ellipse((x,411,x+10,421),fill=INK)
+    center(d,"HÃY KIỂM TRA LẠI" if i<3 else "VÍ DỤ HƯ CẤU",469,23,RED if i<3 else TEAL)
+    d.rectangle((326,558,356,582),fill=INK)
+    d.rounded_rectangle((263,580,420,592),radius=6,fill=INK)
+    # Own animated keyboard, English key labels shown clearly.
+    d.rounded_rectangle((73,620,610,768),radius=17,fill="#516576",outline=INK,width=4)
+    for row in range(3):
+        for col in range(8):
+            px=181+col*49;py=638+row*36
+            d.rounded_rectangle((px,py,px+40,py+28),radius=4,fill="#EFF5F7")
+    d.rounded_rectangle((85,675,169,729),radius=7,fill="#E6A548" if i<3 else "#F5F7F8",outline=INK,width=2)
+    center(d,"Caps",679,17,INK,cx=127);center(d,"Lock",700,17,INK,cx=127)
+    d.ellipse((107,643,123,659),fill="#F8BA4D" if i<3 else "#78919B")
     if i>=2:
-        d.rounded_rectangle((mx-34,my-33,mx+34,my+33),radius=12,outline=RED,width=4)
-        d.line((433,633,mx+39,my+14),fill=RED,width=5)
-    # Moving first-party character at desk.
-    x=290+int(6*math.sin(t*3)); y=713
-    d.rounded_rectangle((x-66,y+37,x+66,y+116),radius=19,fill=TEAL)
-    d.ellipse((x-44,y-49,x+44,y+42),fill=SKIN,outline="#996348",width=3)
-    d.pieslice((x-47,y-58,x+47,y+5),180,360,fill="#423239")
-    for ex in (-18,18):d.ellipse((x+ex-4,y-14,x+ex+4,y-6),fill=INK)
-    if i==3:d.arc((x-20,y+1,x+20,y+27),0,180,fill="#9E4B3D",width=4)
-    else:
-        mouth=8+int(5*abs(math.sin(t*7)))
-        d.ellipse((x-9,y+4,x+9,y+4+mouth),fill="#9E4B3D")
-    limb(d,(x-48,y+55),(x-101,y+27+int(13*math.sin(t*4))),TEAL,20)
-    limb(d,(x+48,y+55),(x+115,y+52),TEAL,20)
-    d.rounded_rectangle((90,823,595,843),radius=6,fill="#B28B6A")
-    words=["Xin chào cả nhà!","Mọi người nghe rõ không?","Micro đang tắt kìa!","Giờ mới nghe!"][i]
-    d.rounded_rectangle((388,671,624,776),radius=16,fill="white",outline=INK,width=3)
-    for j,line in enumerate(wrap(words,23,218)):
-        center(d,line,685+j*30,23,cx=505)
-    d.text((42,877),"HƯ CẤU · HOẠT HÌNH & GIAO DIỆN MÔ PHỎNG",font=font(17,True),fill="#5D6C78")
+        d.rounded_rectangle((79,636,175,735),radius=9,outline=RED,width=5)
+        d.line((276,795,185,730),fill=RED,width=5)
+    # An original bouncing face reacts; no borrowed media or brand assets.
+    x=554;y=806+int(3*math.sin(t*5))
+    d.ellipse((x-34,y-34,x+34,y+34),fill=SKIN,outline=INK,width=2)
+    for ex in (-13,13):d.ellipse((x+ex-3,y-8,x+ex+3,y-2),fill=INK)
+    if i==3:d.arc((x-17,y-1,x+17,y+22),0,180,fill="#9E4B3D",width=4)
+    else:d.ellipse((x-5,y+8,x+5,y+21),fill="#9E4B3D")
+    center(d,["Sao lại sai?","Nhìn bàn phím kìa!","Đèn viết hoa đang sáng!","À! Đỡ phải gọi thợ!"][i],794,22,cx=282)
+    d.text((42,877),"HƯ CẤU · GIAO DIỆN MÔ PHỎNG · DỮ LIỆU GIẢ",font=font(17,True),fill="#5D6C78")
     d.rounded_rectangle((37,917,644,1080),radius=21,fill=INK)
     lines=caption.split("\n") if caption else []
     assert len(lines)<=2
@@ -135,11 +127,11 @@ def main():
     subprocess.run(["ffmpeg","-v","error","-xerror","-i",str(final),"-f","null","-"],check=True)
     probe=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams","-show_format","-of","json",str(final)]))
     v=next(x for x in probe["streams"] if x["codec_type"]=="video");a_stream=next(x for x in probe["streams"] if x["codec_type"]=="audio")
-    assert abs(float(probe["format"]["duration"])-22)<.08 and (v["width"],v["height"])==(720,1280)
+    assert abs(float(probe["format"]["duration"])-18)<.08 and (v["width"],v["height"])==(720,1280)
     assert a_stream["codec_name"]=="aac"
     srt="\n".join(f"{i+1}\n{stamp(lo)} --> {stamp(hi)}\n{b}\n" for i,(lo,hi,b) in enumerate(cues))
     (a.out/(VID+".srt")).write_text(srt,encoding="utf8")
-    m={"id":VID,"title":"Họp rất hăng nhưng quên bật micro","caption":"Nói rất hăng mà cả phòng vẫn im? Chuyện vui hư cấu, hoạt hình tự vẽ, giọng AI Anh Khôi. #CongNghe #ChuyenVui","kind":"original_fiction_comedy","duration_seconds":22,"voice_preset":"Anh Khôi","voice_sdk":"vieneu==3.7.1","voice_license_reference":"https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo#-usage-rights--licensing-faq","sha256":hashlib.sha256(final.read_bytes()).hexdigest(),"original_script":True,"original_vector_art":True,"third_party_audio_or_video":False,"caption_count":len(cues),"pacing":pacing,"decode":"PASS","publication_status":"RENDERED_NEEDS_INDEPENDENT_AUTOMATED_QA","human_audition":False,"agent_audition":False,"approved_for_publication":False,"approved_for_buffer":False,"art_provenance":"First-party adaptation of own LF002 vector room/character renderer; new original fictional meeting, microphone-state animation and LF004 script","source_renderer_commit":"fb30d04fb0391385ed1c74f83b4be39e2649b190"}
+    m={"id":VID,"title":"Tưởng quên mật khẩu vì bật phím viết hoa","caption":"Tưởng quên mật khẩu, nhìn lại đèn Caps Lock! Chuyện vui hư cấu, hoạt hình tự vẽ, giọng AI Anh Khôi. #CongNghe #ChuyenVui","kind":"original_fiction_comedy","duration_seconds":18,"voice_preset":"Anh Khôi","voice_sdk":"vieneu==3.7.1","voice_license_reference":"https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo#-usage-rights--licensing-faq","sha256":hashlib.sha256(final.read_bytes()).hexdigest(),"original_script":True,"original_vector_art":True,"third_party_audio_or_video":False,"caption_count":len(cues),"pacing":pacing,"decode":"PASS","publication_status":"RENDERED_NEEDS_INDEPENDENT_AUTOMATED_QA","human_audition":False,"agent_audition":False,"approved_for_publication":False,"approved_for_buffer":False,"art_provenance":"First-party adaptation of own LF002 vector room/character renderer; new first-party fictional login panel, keyboard/Caps Lock light animation and LF005 script","source_renderer_commit":"0cd6a81d1d0e0890e07a40d07e1688134d4cf91a"}
     (a.out/(VID+".json")).write_text(json.dumps(m,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
     print("LIFE_SHORT_RENDER_PASS",json.dumps(m,ensure_ascii=False),flush=True)
 if __name__=="__main__":main()
