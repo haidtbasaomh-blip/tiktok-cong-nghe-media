@@ -1,0 +1,57 @@
+{
+  "id": "LF003",
+  "title": "Màn hình đen vì quên bật ổ cắm",
+  "caption": "Màn hình đen, khoan đoán máy hỏng! Chuyện vui hư cấu, hoạt hình tự vẽ, giọng AI Anh Khôi. #CongNghe #ChuyenVui",
+  "kind": "original_fiction_comedy",
+  "duration_seconds": 22,
+  "voice_preset": "Anh Khôi",
+  "voice_sdk": "vieneu==3.7.1",
+  "voice_license_reference": "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo#-usage-rights--licensing-faq",
+  "sha256": "06e045c2aa2306cc161c99b87cb371333328c3e0dddff5d5479c534ee1e277f3",
+  "original_script": true,
+  "original_vector_art": true,
+  "third_party_audio_or_video": false,
+  "caption_count": 5,
+  "pacing": [
+    {
+      "scene": 0,
+      "start": 0,
+      "duration": 4,
+      "line": "Nam tưởng máy hỏng. Màn hình đen thui!",
+      "voice_seconds": 1.9977916666666666,
+      "tempo": 1.0
+    },
+    {
+      "scene": 1,
+      "start": 4,
+      "duration": 5,
+      "line": "Nam định gọi thợ. Bạn hỏi: Bật ổ cắm chưa?",
+      "voice_seconds": 2.6492916666666666,
+      "tempo": 1.0
+    },
+    {
+      "scene": 2,
+      "start": 9,
+      "duration": 6,
+      "line": "Nam cúi xuống. À, công tắc vẫn đang tắt!",
+      "voice_seconds": 2.4,
+      "tempo": 1.0
+    },
+    {
+      "scene": 3,
+      "start": 15,
+      "duration": 7,
+      "line": "Bật ổ cắm, màn hình sáng! Kiểm tra nguồn trước, đỡ mất công đoán bệnh!",
+      "voice_seconds": 3.548375,
+      "tempo": 1.0
+    }
+  ],
+  "decode": "PASS",
+  "publication_status": "RENDERED_NEEDS_INDEPENDENT_AUTOMATED_QA",
+  "human_audition": false,
+  "agent_audition": false,
+  "approved_for_publication": false,
+  "approved_for_buffer": false,
+  "art_provenance": "First-party adaptation of own LF002 vector room/character renderer; original desk, monitor and switch illustration with new LF003 fiction script",
+  "source_renderer_commit": "d17f9c5c67cfc5b0d68e7a8735300a65667700ae"
+}
