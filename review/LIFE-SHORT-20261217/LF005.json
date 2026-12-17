@@ -1,0 +1,57 @@
+{
+  "id": "LF005",
+  "title": "Tưởng quên mật khẩu vì bật phím viết hoa",
+  "caption": "Tưởng quên mật khẩu, nhìn lại đèn Caps Lock! Chuyện vui hư cấu, hoạt hình tự vẽ, giọng AI Anh Khôi. #CongNghe #ChuyenVui",
+  "kind": "original_fiction_comedy",
+  "duration_seconds": 18,
+  "voice_preset": "Anh Khôi",
+  "voice_sdk": "vieneu==3.7.1",
+  "voice_license_reference": "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo#-usage-rights--licensing-faq",
+  "sha256": "e60f0d93e54703bb68a11ccb8e0accd16d8bcd255b68d7f638a37bb5d3f537d7",
+  "original_script": true,
+  "original_vector_art": true,
+  "third_party_audio_or_video": false,
+  "caption_count": 5,
+  "pacing": [
+    {
+      "scene": 0,
+      "start": 0,
+      "duration": 4,
+      "line": "Nam gõ mật khẩu. Máy cứ báo sai!",
+      "voice_seconds": 1.963625,
+      "tempo": 1.0
+    },
+    {
+      "scene": 1,
+      "start": 4,
+      "duration": 4,
+      "line": "Nam định gọi thợ. Bạn chỉ xuống bàn phím.",
+      "voice_seconds": 2.2630625,
+      "tempo": 1.0
+    },
+    {
+      "scene": 2,
+      "start": 8,
+      "duration": 5,
+      "line": "À, phím viết hoa đang bật! Đèn vẫn sáng.",
+      "voice_seconds": 2.3955208333333333,
+      "tempo": 1.0
+    },
+    {
+      "scene": 3,
+      "start": 13,
+      "duration": 5,
+      "line": "Nam tắt phím viết hoa rồi nhập lại. Máy vẫn bình thường! Kiểm tra bàn phím trước khi nhờ thợ nhé!",
+      "voice_seconds": 4.604479166666667,
+      "tempo": 1.029516711469534
+    }
+  ],
+  "decode": "PASS",
+  "publication_status": "RENDERED_NEEDS_INDEPENDENT_AUTOMATED_QA",
+  "human_audition": false,
+  "agent_audition": false,
+  "approved_for_publication": false,
+  "approved_for_buffer": false,
+  "art_provenance": "First-party adaptation of own LF002 vector room/character renderer; new first-party fictional login panel, keyboard/Caps Lock light animation and LF005 script",
+  "source_renderer_commit": "0cd6a81d1d0e0890e07a40d07e1688134d4cf91a"
+}
