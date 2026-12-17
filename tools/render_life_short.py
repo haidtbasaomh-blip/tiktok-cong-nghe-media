@@ -5,13 +5,13 @@ from functools import lru_cache
 import numpy as np
 from PIL import Image,ImageDraw,ImageFont
 W,H,FPS,RATE=720,1280,30,48000
-VID="LF001"
+VID="LF002"
 DURATION=22
 SCENES=[
- (4,"MÁY ĐÂU RỒI?","Nam vừa gọi điện, vừa hốt hoảng tìm điện thoại."),
- (5,"TÌM KHẮP NHÀ","Cậu lục túi, mở ngăn bàn. Rồi bảo bạn: Tôi mất máy rồi!"),
- (6,"Ơ... KHOAN ĐÃ!","Bạn hỏi: Thế ông đang nói chuyện với tôi bằng cái gì?"),
- (7,"MÁY VẪN Ở ĐÂY!","Nam đứng hình. Máy không mất. Chỉ có chủ máy quên mất mình đang gọi điện!")
+ (4,"KÍNH ĐÂU RỒI?","Nam tìm kính. Kính đang ở trên đầu!"),
+ (5,"TÌM CẢ NGĂN BÀN","Nam lục ngăn bàn: Kính của tôi đâu rồi?"),
+ (6,"NHÌN LÊN MỘT CHÚT!","Bạn chỉ lên đầu. Nam vẫn hỏi: Đầu tôi có gì?"),
+ (7,"À! KÍNH Ở ĐÂY!","À, kính đây rồi! Nam tìm khắp phòng, chỉ quên tìm trên đầu mình!")
 ]
 assert sum(x[0] for x in SCENES)==DURATION
 INK="#213149"; RED="#E44A44"; TEAL="#176E76"; SKIN="#F2BD96"
@@ -72,16 +72,17 @@ def frame(i,t,elapsed,caption=""):
     if i==3:d.arc((x-23,y+9,x+26,y+46),0,180,fill="#9E4B3D",width=5)
     elif i==2:d.ellipse((x-9,y+18,x+11,y+39),fill="#9E4B3D")
     else:d.line((x-14,y+29,x+14,y+29),fill="#9E4B3D",width=4)
-    limb(d,(x+54,y+88),(x+87,y+47),TEAL,24)
-    limb(d,(x+87,y+47),(x+66,y-5),SKIN,19)
-    box=(x+44,y-45,x+78,y+25)
-    d.rounded_rectangle(box,radius=7,fill=INK,outline="#101E2A",width=3)
-    d.rounded_rectangle((x+49,y-36,x+73,y+13),radius=3,fill="#A8E0CB")
+    # The character searches with one hand; his own glasses remain on his head.
+    limb(d,(x+54,y+88),(x+89,y+40),TEAL,24)
+    limb(d,(x+89,y+40),(x+84,y-31),SKIN,19)
+    glasses=(x-49,y-87,x+49,y-47)
+    for lo,hi in ((x-47,x-6),(x+6,x+47)):
+        d.rounded_rectangle((lo,y-83,hi,y-51),radius=10,outline=INK,width=5)
+    d.line((x-6,y-69,x+6,y-69),fill=INK,width=5)
     if i>=2:
-        r=8+int(3*math.sin(t*4))
-        d.rounded_rectangle((box[0]-r,box[1]-r,box[2]+r,box[3]+r),radius=14,outline=RED,width=5)
-        for j in range(3):d.line((x+100,y-31+j*22,x+123,y-43+j*26),fill=RED,width=5)
-    words=["Điện thoại đâu mất rồi?","Trong túi cũng không có!","Thế ông đang gọi bằng gì?","À! Máy vẫn ở bên tai!"][i]
+        d.rounded_rectangle((glasses[0]-8,glasses[1]-8,glasses[2]+8,glasses[3]+8),radius=15,outline=RED,width=5)
+        d.line((x+94,y-105,x+64,y-81),fill=RED,width=5)
+    words=["Kính của tôi đâu nhỉ?","Trong ngăn bàn cũng không!","Nhìn lên đầu ông kìa!","À! Kính đang ở trên đầu!"][i]
     d.rounded_rectangle((270,330,613,432),radius=21,fill="white",outline=INK,width=3)
     d.polygon([(325,430),(346,455),(368,430)],fill="white")
     for j,s in enumerate(wrap(words,25,314)):center(d,s,345+j*32,25,cx=441)
@@ -149,7 +150,7 @@ def main():
     assert a_stream["codec_name"]=="aac"
     srt="\n".join(f"{i+1}\n{stamp(lo)} --> {stamp(hi)}\n{b}\n" for i,(lo,hi,b) in enumerate(cues))
     (a.out/(VID+".srt")).write_text(srt,encoding="utf8")
-    m={"id":VID,"title":"Đi tìm điện thoại trong lúc đang gọi điện","caption":"Đang gọi điện mà đi tìm điện thoại! Chuyện vui hư cấu, hoạt hình tự dựng, giọng AI. #ChuyenVui #DoiSong","kind":"original_fiction_comedy","duration_seconds":22,"voice_preset":"Anh Khôi","voice_sdk":"vieneu==3.7.1","voice_license_reference":"https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo#-usage-rights--licensing-faq","sha256":hashlib.sha256(final.read_bytes()).hexdigest(),"original_script":True,"original_vector_art":True,"third_party_audio_or_video":False,"caption_count":len(cues),"pacing":pacing,"decode":"PASS","publication_status":"RENDERED_NEEDS_INDEPENDENT_AUTOMATED_QA","human_audition":False,"agent_audition":False}
+    m={"id":VID,"title":"Đi tìm kính đang ở trên đầu","caption":"Đi tìm kính khắp phòng, quên nhìn trên đầu! Chuyện vui hư cấu, hoạt hình tự vẽ, giọng AI Anh Khôi. #ChuyenVui #DoiSong","kind":"original_fiction_comedy","duration_seconds":22,"voice_preset":"Anh Khôi","voice_sdk":"vieneu==3.7.1","voice_license_reference":"https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo#-usage-rights--licensing-faq","sha256":hashlib.sha256(final.read_bytes()).hexdigest(),"original_script":True,"original_vector_art":True,"third_party_audio_or_video":False,"caption_count":len(cues),"pacing":pacing,"decode":"PASS","publication_status":"RENDERED_NEEDS_INDEPENDENT_AUTOMATED_QA","human_audition":False,"agent_audition":False,"approved_for_publication":False,"approved_for_buffer":False,"art_provenance":"First-party adaptation of own LF001 vector room/character renderer; new glasses illustration and original LF002 script","source_renderer_commit":"917c183cf030bc79691768931b0f2ba1b12c0521"}
     (a.out/(VID+".json")).write_text(json.dumps(m,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
     print("LIFE_SHORT_RENDER_PASS",json.dumps(m,ensure_ascii=False),flush=True)
 if __name__=="__main__":main()
