@@ -1,0 +1,44 @@
+name: Exact LF002 original speech evidence (no publication)
+on:
+  push:
+    branches: ['review/lf002-asr-20261217']
+    paths: ['.github/workflows/qa-office-exact-frames-20261214.yml','tools/qa_lf002_audio.py']
+permissions:
+  contents: read
+concurrency:
+  group: lf002-exact-speech-review
+  cancel-in-progress: false
+jobs:
+  native_audio:
+    if: github.ref == 'refs/heads/review/lf002-asr-20261217'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PUBLISH_ENABLED: 'false'
+      DRY_RUN: 'true'
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate exact hash and provenance before model install
+        run: python tools/qa_lf002_audio.py --check-only
+      - name: Install free local decoder and CPU ASR
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get -o Acquire::Retries=3 update
+            sudo apt-get -o Acquire::Retries=3 install --yes --no-install-recommends ffmpeg
+          fi
+          python -m pip install 'faster-whisper==1.2.1' 'tokenizers==0.23.3'
+          python -m pip check
+      - name: Transcribe original AAC independently without narration conditioning
+        run: python -u tools/qa_lf002_audio.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lf002-independent-speech
+          path: lf002-asr/
+          if-no-files-found: error
+          retention-days: 14
