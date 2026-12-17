@@ -1,22 +1,23 @@
 1
-00:00:00,120 --> 00:00:02,084
-Nam gõ mật khẩu. Máy cứ báo sai!
+00:00:00,120 --> 00:00:02,123
+Bình nhập mật khẩu. Máy cứ báo
+sai!
 
 2
-00:00:04,120 --> 00:00:06,383
-Nam định gọi thợ. Bạn chỉ xuống
+00:00:04,120 --> 00:00:06,247
+Bình định gọi thợ. Bạn chỉ xuống
 bàn phím.
 
 3
-00:00:08,120 --> 00:00:10,516
+00:00:08,120 --> 00:00:10,536
 À, phím viết hoa đang bật! Đèn
 vẫn sáng.
 
 4
-00:00:13,120 --> 00:00:16,238
-Nam tắt phím viết hoa rồi nhập
+00:00:13,120 --> 00:00:16,254
+Bình tắt phím viết hoa rồi nhập
 lại. Máy vẫn bình thường! Kiểm tra
 
 5
-00:00:16,238 --> 00:00:17,724
+00:00:16,254 --> 00:00:17,726
 bàn phím trước khi nhờ thợ nhé!

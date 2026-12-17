@@ -7,7 +7,7 @@
   "voice_preset": "Anh Khôi",
   "voice_sdk": "vieneu==3.7.1",
   "voice_license_reference": "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo#-usage-rights--licensing-faq",
-  "sha256": "e60f0d93e54703bb68a11ccb8e0accd16d8bcd255b68d7f638a37bb5d3f537d7",
+  "sha256": "64fdd68f8aa598ae0a8b8330fe74dc653cc6a22d42122cd74a3e26ab6e852b3b",
   "original_script": true,
   "original_vector_art": true,
   "third_party_audio_or_video": false,
@@ -17,16 +17,16 @@
       "scene": 0,
       "start": 0,
       "duration": 4,
-      "line": "Nam gõ mật khẩu. Máy cứ báo sai!",
-      "voice_seconds": 1.963625,
+      "line": "Bình nhập mật khẩu. Máy cứ báo sai!",
+      "voice_seconds": 2.0025625,
       "tempo": 1.0
     },
     {
       "scene": 1,
       "start": 4,
       "duration": 4,
-      "line": "Nam định gọi thợ. Bạn chỉ xuống bàn phím.",
-      "voice_seconds": 2.2630625,
+      "line": "Bình định gọi thợ. Bạn chỉ xuống bàn phím.",
+      "voice_seconds": 2.1274166666666665,
       "tempo": 1.0
     },
     {
@@ -34,16 +34,16 @@
       "start": 8,
       "duration": 5,
       "line": "À, phím viết hoa đang bật! Đèn vẫn sáng.",
-      "voice_seconds": 2.3955208333333333,
+      "voice_seconds": 2.4162916666666665,
       "tempo": 1.0
     },
     {
       "scene": 3,
       "start": 13,
       "duration": 5,
-      "line": "Nam tắt phím viết hoa rồi nhập lại. Máy vẫn bình thường! Kiểm tra bàn phím trước khi nhờ thợ nhé!",
-      "voice_seconds": 4.604479166666667,
-      "tempo": 1.029516711469534
+      "line": "Bình tắt phím viết hoa rồi nhập lại. Máy vẫn bình thường! Kiểm tra bàn phím trước khi nhờ thợ nhé!",
+      "voice_seconds": 4.606125,
+      "tempo": 1.1135928763440859
     }
   ],
   "decode": "PASS",
