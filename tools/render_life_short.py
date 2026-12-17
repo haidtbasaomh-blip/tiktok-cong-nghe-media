@@ -11,7 +11,7 @@ SCENES=[
  (4,"NÓI RẤT HĂNG!","Nam họp trực tuyến, nói rất hăng."),
  (5,"SAO AI CŨNG IM?","Nam hỏi: Mọi người nghe rõ không? Cả phòng vẫn im."),
  (6,"MICRO VẪN ĐANG TẮT!","Bạn nhắn: Micro của ông vẫn đang tắt kìa!"),
- (7,"À! GIỜ MỚI NGHE!","Nam bật micro. Cả phòng: Giờ mới nghe! Kiểm tra micro trước khi nói nhé!")
+ (7,"À! GIỜ MỚI NGHE!","Nam bật micro. Cả phòng cười: Giờ mới nghe rõ!")
 ]
 assert sum(x[0] for x in SCENES)==DURATION
 INK="#213149"; RED="#E44A44"; TEAL="#176E76"; SKIN="#F2BD96"
