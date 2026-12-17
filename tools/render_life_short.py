@@ -8,10 +8,10 @@ W,H,FPS,RATE=720,1280,30,48000
 VID="LF005"
 DURATION=18
 SCENES=[
- (4,"MẬT KHẨU LẠI SAI?","Nam gõ mật khẩu. Máy cứ báo sai!"),
- (4,"KHOAN ĐỔ LỖI CHO MÁY!","Nam định gọi thợ. Bạn chỉ xuống bàn phím."),
+ (4,"MẬT KHẨU LẠI SAI?","Bình nhập mật khẩu. Máy cứ báo sai!"),
+ (4,"KHOAN ĐỔ LỖI CHO MÁY!","Bình định gọi thợ. Bạn chỉ xuống bàn phím."),
  (5,"PHÍM VIẾT HOA ĐANG BẬT!","À, phím viết hoa đang bật! Đèn vẫn sáng."),
- (5,"KIỂM TRA BÀN PHÍM TRƯỚC!","Nam tắt phím viết hoa rồi nhập lại. Máy vẫn bình thường! Kiểm tra bàn phím trước khi nhờ thợ nhé!")
+ (5,"KIỂM TRA BÀN PHÍM TRƯỚC!","Bình tắt phím viết hoa rồi nhập lại. Máy vẫn bình thường! Kiểm tra bàn phím trước khi nhờ thợ nhé!")
 ]
 assert sum(x[0] for x in SCENES)==DURATION
 INK="#213149"; RED="#E44A44"; TEAL="#176E76"; SKIN="#F2BD96"
