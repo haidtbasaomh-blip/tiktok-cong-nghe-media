@@ -7,18 +7,18 @@
   "voice_preset": "Anh Khôi",
   "voice_sdk": "vieneu==3.7.1",
   "voice_license_reference": "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo#-usage-rights--licensing-faq",
-  "sha256": "7d8229b7e64ecc0171016716bb4b4c5eec9b5ad417deb9099d9924f3622a6f50",
+  "sha256": "815eb1f5dd92d473d415cb42ba395ff2225c413c58599a7c4cfd819569a71684",
   "original_script": true,
   "original_vector_art": true,
   "third_party_audio_or_video": false,
-  "caption_count": 5,
+  "caption_count": 4,
   "pacing": [
     {
       "scene": 0,
       "start": 0,
       "duration": 4,
       "line": "Nam họp trực tuyến, nói rất hăng.",
-      "voice_seconds": 1.8156875,
+      "voice_seconds": 1.8408125,
       "tempo": 1.0
     },
     {
@@ -26,7 +26,7 @@
       "start": 4,
       "duration": 5,
       "line": "Nam hỏi: Mọi người nghe rõ không? Cả phòng vẫn im.",
-      "voice_seconds": 2.7840208333333334,
+      "voice_seconds": 2.88925,
       "tempo": 1.0
     },
     {
@@ -34,15 +34,15 @@
       "start": 9,
       "duration": 6,
       "line": "Bạn nhắn: Micro của ông vẫn đang tắt kìa!",
-      "voice_seconds": 2.4784166666666665,
+      "voice_seconds": 2.395770833333333,
       "tempo": 1.0
     },
     {
       "scene": 3,
       "start": 15,
       "duration": 7,
-      "line": "Nam bật micro. Cả phòng: Giờ mới nghe! Kiểm tra micro trước khi nói nhé!",
-      "voice_seconds": 4.015229166666667,
+      "line": "Nam bật micro. Cả phòng cười: Giờ mới nghe rõ!",
+      "voice_seconds": 2.7661041666666666,
       "tempo": 1.0
     }
   ],
