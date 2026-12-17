@@ -5,13 +5,13 @@ from functools import lru_cache
 import numpy as np
 from PIL import Image,ImageDraw,ImageFont
 W,H,FPS,RATE=720,1280,30,48000
-VID="LF001"
+VID="LF003"
 DURATION=22
 SCENES=[
- (4,"MÁY ĐÂU RỒI?","Nam vừa gọi điện, vừa hốt hoảng tìm điện thoại."),
- (5,"TÌM KHẮP NHÀ","Cậu lục túi, mở ngăn bàn. Rồi bảo bạn: Tôi mất máy rồi!"),
- (6,"Ơ... KHOAN ĐÃ!","Bạn hỏi: Thế ông đang nói chuyện với tôi bằng cái gì?"),
- (7,"MÁY VẪN Ở ĐÂY!","Nam đứng hình. Máy không mất. Chỉ có chủ máy quên mất mình đang gọi điện!")
+ (4,"MÀN HÌNH ĐEN THUI!","Nam tưởng máy hỏng. Màn hình đen thui!"),
+ (5,"KHOAN GỌI THỢ ĐÃ!","Nam định gọi thợ. Bạn hỏi: Bật ổ cắm chưa?"),
+ (6,"CÔNG TẮC VẪN TẮT!","Nam cúi xuống. À, công tắc vẫn đang tắt!"),
+ (7,"À! MÀN HÌNH SÁNG RỒI!","Bật ổ cắm, màn hình sáng! Kiểm tra nguồn trước, đỡ mất công đoán bệnh!")
 ]
 assert sum(x[0] for x in SCENES)==DURATION
 INK="#213149"; RED="#E44A44"; TEAL="#176E76"; SKIN="#F2BD96"
@@ -45,14 +45,16 @@ def frame(i,t,elapsed,caption=""):
     d.ellipse((173,326,219,372),fill="#FFC85B")
     d.polygon([(77,454),(123,399),(164,432),(212,390),(241,436),(241,462),(77,462)],fill="#80B69F")
     d.line((159,311,159,465),fill="white",width=4)
-    d.rounded_rectangle((62,552,328,728),radius=28,fill="#86BEB4",outline="#3D8581",width=4)
-    d.rounded_rectangle((73,606,317,743),radius=18,fill="#9ED3C8")
-    d.rounded_rectangle((111,566,203,646),radius=12,fill="#F5C567")
-    d.rounded_rectangle((486,560,619,742),radius=12,fill="#BC8C64",outline="#875A3C",width=4)
-    for k in range(3):
-        off=18 if i==1 and k==0 else 0;y=574+k*52
-        d.rounded_rectangle((496-off,y,609-off,y+43),radius=6,fill="#E7BE94",outline="#A47550",width=2)
-        d.line((539-off,y+21,564-off,y+21),fill="#875A3C",width=4)
+    # First-party cartoon desk and screen: no real electrical work shown.
+    d.rounded_rectangle((59,385,287,553),radius=13,fill=INK)
+    d.rectangle((70,397,276,535),fill="#6ECAC1" if i==3 else "#172231")
+    if i==3:
+        d.line((127,463,156,494,219,430),fill="white",width=10)
+    d.rectangle((162,554,183,579),fill=INK)
+    d.rounded_rectangle((117,576,229,589),radius=5,fill=INK)
+    d.rounded_rectangle((53,594,300,615),radius=8,fill="#BC8C64")
+    d.rectangle((70,615,87,767),fill="#875A3C")
+    d.rectangle((264,615,281,767),fill="#875A3C")
     x=[344,320,335,342][i]+int(8*math.sin(t*3))
     y=531+int(4*math.sin(t*4))
     limb(d,(x-25,y+187),(x-37,y+263),"#39556C",30)
@@ -72,16 +74,20 @@ def frame(i,t,elapsed,caption=""):
     if i==3:d.arc((x-23,y+9,x+26,y+46),0,180,fill="#9E4B3D",width=5)
     elif i==2:d.ellipse((x-9,y+18,x+11,y+39),fill="#9E4B3D")
     else:d.line((x-14,y+29,x+14,y+29),fill="#9E4B3D",width=4)
-    limb(d,(x+54,y+88),(x+87,y+47),TEAL,24)
-    limb(d,(x+87,y+47),(x+66,y-5),SKIN,19)
-    box=(x+44,y-45,x+78,y+25)
-    d.rounded_rectangle(box,radius=7,fill=INK,outline="#101E2A",width=3)
-    d.rounded_rectangle((x+49,y-36,x+73,y+13),radius=3,fill="#A8E0CB")
+    limb(d,(x+54,y+88),(x+103,y+132),TEAL,24)
+    limb(d,(x+103,y+132),(x+75,y+189),SKIN,19)
+    # Original simplified power-strip illustration; never open a socket.
+    d.line((279,754,472,754,472,774),fill=INK,width=5)
+    d.rounded_rectangle((80,769,278,824),radius=14,fill="white",outline=INK,width=4)
+    for px in (104,143,182):
+        d.ellipse((px,788,px+7,795),fill=INK)
+        d.ellipse((px+13,788,px+20,795),fill=INK)
+    d.rounded_rectangle((224,781,266,813),radius=6,fill="#2A9D72" if i==3 else RED,outline=INK,width=2)
+    center(d,"ON" if i==3 else "OFF",786,15,"white",cx=245)
     if i>=2:
-        r=8+int(3*math.sin(t*4))
-        d.rounded_rectangle((box[0]-r,box[1]-r,box[2]+r,box[3]+r),radius=14,outline=RED,width=5)
-        for j in range(3):d.line((x+100,y-31+j*22,x+123,y-43+j*26),fill=RED,width=5)
-    words=["Điện thoại đâu mất rồi?","Trong túi cũng không có!","Thế ông đang gọi bằng gì?","À! Máy vẫn ở bên tai!"][i]
+        d.rounded_rectangle((216,774,273,820),radius=9,outline=RED,width=5)
+        d.line((318,759,282,788),fill=RED,width=5)
+    words=["Máy hỏng thật rồi sao?","Bật ổ cắm chưa ông?","À! Công tắc đang tắt!","Kiểm tra nguồn trước nhé!"][i]
     d.rounded_rectangle((270,330,613,432),radius=21,fill="white",outline=INK,width=3)
     d.polygon([(325,430),(346,455),(368,430)],fill="white")
     for j,s in enumerate(wrap(words,25,314)):center(d,s,345+j*32,25,cx=441)
@@ -149,7 +155,7 @@ def main():
     assert a_stream["codec_name"]=="aac"
     srt="\n".join(f"{i+1}\n{stamp(lo)} --> {stamp(hi)}\n{b}\n" for i,(lo,hi,b) in enumerate(cues))
     (a.out/(VID+".srt")).write_text(srt,encoding="utf8")
-    m={"id":VID,"title":"Đi tìm điện thoại trong lúc đang gọi điện","caption":"Đang gọi điện mà đi tìm điện thoại! Chuyện vui hư cấu, hoạt hình tự dựng, giọng AI. #ChuyenVui #DoiSong","kind":"original_fiction_comedy","duration_seconds":22,"voice_preset":"Anh Khôi","voice_sdk":"vieneu==3.7.1","voice_license_reference":"https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo#-usage-rights--licensing-faq","sha256":hashlib.sha256(final.read_bytes()).hexdigest(),"original_script":True,"original_vector_art":True,"third_party_audio_or_video":False,"caption_count":len(cues),"pacing":pacing,"decode":"PASS","publication_status":"RENDERED_NEEDS_INDEPENDENT_AUTOMATED_QA","human_audition":False,"agent_audition":False}
+    m={"id":VID,"title":"Màn hình đen vì quên bật ổ cắm","caption":"Màn hình đen, khoan đoán máy hỏng! Chuyện vui hư cấu, hoạt hình tự vẽ, giọng AI Anh Khôi. #CongNghe #ChuyenVui","kind":"original_fiction_comedy","duration_seconds":22,"voice_preset":"Anh Khôi","voice_sdk":"vieneu==3.7.1","voice_license_reference":"https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo#-usage-rights--licensing-faq","sha256":hashlib.sha256(final.read_bytes()).hexdigest(),"original_script":True,"original_vector_art":True,"third_party_audio_or_video":False,"caption_count":len(cues),"pacing":pacing,"decode":"PASS","publication_status":"RENDERED_NEEDS_INDEPENDENT_AUTOMATED_QA","human_audition":False,"agent_audition":False,"approved_for_publication":False,"approved_for_buffer":False,"art_provenance":"First-party adaptation of own LF002 vector room/character renderer; original desk, monitor and switch illustration with new LF003 fiction script","source_renderer_commit":"d17f9c5c67cfc5b0d68e7a8735300a65667700ae"}
     (a.out/(VID+".json")).write_text(json.dumps(m,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
     print("LIFE_SHORT_RENDER_PASS",json.dumps(m,ensure_ascii=False),flush=True)
 if __name__=="__main__":main()
