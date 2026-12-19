@@ -1,0 +1,53 @@
+name: Complete exact TIP103 archive blob
+on:
+  push:
+    branches: ['fix/tip103-archive-complete-20261220']
+    paths: ['.github/workflows/archive-tip103-media.yml']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: archive-tip103-exact
+  cancel-in-progress: false
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v6
+        with:
+          github-token: ${{ github.token }}
+          repository: haidtbasaomh-blip/tiktok-cong-nghe-media
+          run-id: 49793516343
+          name: anh-khoi-native-tips-final
+          path: /tmp/tip103-artifact
+      - name: Verify and persist exact media
+        shell: bash
+        run: |
+          set -euo pipefail
+          src=/tmp/tip103-artifact/TIP103_ANHKHOI_DO.mp4
+          test "$(stat -c %s "$src")" = 1565929
+          echo "7b12d83f5d1db89073acbb4b07a4ca74844ced702d9b9049010c10f1e79806b9  $src" | sha256sum -c -
+          ffmpeg -v error -xerror -i "$src" -f null -
+          dst=review/NATIVE-TIP103-20261219
+          install -m 0644 "$src" "$dst/TIP103_ANHKHOI_DO.mp4"
+          python3 - <<'PY'
+          import hashlib,json,pathlib
+          root=pathlib.Path("review/NATIVE-TIP103-20261219")
+          p=root/"TIP103_ANHKHOI_DO.mp4"
+          m=json.loads((root/"archive-manifest.json").read_text())
+          m["archive_corrected_at_vn"]="2026-12-20T05:12:00+07:00"
+          m["archive_validation"]={"bytes":p.stat().st_size,"sha256":hashlib.sha256(p.read_bytes()).hexdigest(),"full_content_upload":"PASS"}
+          m["status"]="ARCHIVED_VALIDATED_AWAITING_PUBLISHER_INTEGRATION"
+          (root/"archive-manifest.json").write_text(json.dumps(m,ensure_ascii=False,indent=2)+"\n")
+          PY
+          test "$(sha256sum "$dst/TIP103_ANHKHOI_DO.mp4" | cut -d' ' -f1)" = 7b12d83f5d1db89073acbb4b07a4ca74844ced702d9b9049010c10f1e79806b9
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add "$dst/TIP103_ANHKHOI_DO.mp4" "$dst/archive-manifest.json"
+          git diff --cached --quiet && exit 1
+          git commit -m "fix(media): persist complete TIP103 MP4 [archive-complete]"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
