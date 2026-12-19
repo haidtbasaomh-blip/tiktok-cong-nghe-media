@@ -1,0 +1,65 @@
+1
+00:00:00,180 --> 00:00:03,477
+Đang đối chiếu hai tài liệu mà
+phải đổi qua lại liên tục? Hãy đặt
+
+2
+00:00:03,477 --> 00:00:04,542
+hai cửa sổ cạnh nhau.
+
+3
+00:00:06,180 --> 00:00:09,382
+Đầu tiên, bấm chọn cửa sổ muốn
+đặt bên trái. Phím tắt sẽ tác
+
+4
+00:00:09,382 --> 00:00:11,036
+động lên cửa sổ đang được chọn.
+
+5
+00:00:14,180 --> 00:00:17,269
+Giữ phím Windows rồi bấm mũi
+tên trái. Cửa sổ đang dùng sẽ
+
+6
+00:00:17,269 --> 00:00:18,920
+được đưa về phía trái màn hình.
+
+7
+00:00:22,180 --> 00:00:25,290
+Tiếp theo, chọn cửa sổ thứ hai.
+Bạn có thể dùng gợi ý của
+
+8
+00:00:25,290 --> 00:00:27,364
+Windows hoặc chọn cửa sổ đó
+trực tiếp.
+
+9
+00:00:31,180 --> 00:00:34,373
+Giữ Windows và bấm mũi tên
+phải. Bây giờ có thể đọc một bên
+
+10
+00:00:34,373 --> 00:00:36,105
+và nhập thông tin ở bên còn lại.
+
+11
+00:00:41,180 --> 00:00:44,060
+Nếu cửa sổ không sang đúng
+phía mong muốn, hãy kiểm tra
+
+12
+00:00:44,060 --> 00:00:46,312
+bạn đã chọn đúng cửa sổ trước
+khi bấm phím.
+
+13
+00:00:50,180 --> 00:00:53,528
+Nhìn lại hai cửa sổ, chọn kích
+thước dễ đọc. Cách bố trí thực tế
+
+14
+00:00:53,528 --> 00:00:55,515
+có thể khác theo ứng dụng và
+màn hình.
