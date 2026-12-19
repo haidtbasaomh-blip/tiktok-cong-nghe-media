@@ -24,6 +24,8 @@ jobs:
           run-id: 49793516343
           name: anh-khoi-native-tips-final
           path: /tmp/tip103-artifact
+      - name: Install FFmpeg for independent full decode
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: Verify and persist exact media
         shell: bash
         run: |
