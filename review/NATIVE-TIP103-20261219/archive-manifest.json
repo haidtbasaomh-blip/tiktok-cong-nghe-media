@@ -35,10 +35,16 @@
     "native_capture": true,
     "original_example_data": true
   },
-  "status": "ARCHIVED_AWAITING_PUBLISHER_INTEGRATION",
+  "status": "ARCHIVED_VALIDATED_AWAITING_PUBLISHER_INTEGRATION",
   "publication": {
     "approved": false,
     "buffer_post_id": null,
     "tiktok_url": null
+  },
+  "archive_corrected_at_vn": "2026-12-20T05:12:00+07:00",
+  "archive_validation": {
+    "bytes": 1565929,
+    "sha256": "7b12d83f5d1db89073acbb4b07a4ca74844ced702d9b9049010c10f1e79806b9",
+    "full_content_upload": "PASS"
   }
 }
