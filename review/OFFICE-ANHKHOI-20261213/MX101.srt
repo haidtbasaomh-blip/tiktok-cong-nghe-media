@@ -1,0 +1,68 @@
+1
+00:00:00,180 --> 00:00:02,895
+Công thức cộng nhìn đúng,
+nhưng tổng lại thiếu? Có thể
+
+2
+00:00:02,895 --> 00:00:04,755
+một ô số đang được lưu dưới
+dạng chữ.
+
+3
+00:00:06,180 --> 00:00:09,709
+Với bảng ví dụ này, chọn ô B
+năm để tính tổng. Ba khoản cần
+
+4
+00:00:09,709 --> 00:00:11,384
+cộng nằm từ B hai đến B bốn.
+
+5
+00:00:14,180 --> 00:00:17,051
+Nhập dấu bằng, hàm SUM và
+vùng B hai đến B bốn trong
+
+6
+00:00:17,051 --> 00:00:18,817
+ngoặc. Sau đó bấm Enter để
+tính.
+
+7
+00:00:22,180 --> 00:00:24,998
+Một trăm hai mươi, cộng một
+trăm tám mươi, cộng một trăm
+
+8
+00:00:24,998 --> 00:00:27,665
+bằng bốn trăm. Hãy đối chiếu
+kết quả với dữ liệu gốc.
+
+9
+00:00:31,180 --> 00:00:34,295
+Nếu số một trăm tám mươi đang
+lưu dạng chữ, hàm SUM có thể
+
+10
+00:00:34,295 --> 00:00:36,820
+bỏ qua ô này và chỉ cho tổng hai
+trăm hai mươi.
+
+11
+00:00:41,180 --> 00:00:44,248
+Kiểm tra giá trị gốc, rồi chuyển
+ô về số bằng lựa chọn chuyển
+
+12
+00:00:44,248 --> 00:00:46,511
+đổi phù hợp. Đừng gõ đè tổng
+chỉ để cho khớp.
+
+13
+00:00:50,180 --> 00:00:53,296
+Cuối cùng, kiểm lại vùng cộng
+và kiểu dữ liệu. Cùng một công
+
+14
+00:00:53,296 --> 00:00:56,048
+thức, dữ liệu đúng kiểu mới cho
+kết quả bạn mong đợi.

@@ -1,0 +1,106 @@
+{
+  "video_id": "MX101",
+  "video_sha256": "bdaffdb22586ef76c064274a63cc2fdf03bd3cfdf874cfdc2eeace198be50642",
+  "method": "faster-whisper small CPU int8, Vietnamese, automated transcription of final MP4",
+  "telemetry_disabled_before_import": true,
+  "hf_offline": true,
+  "onnx_vad_used": false,
+  "human_audition": false,
+  "agent_audition": false,
+  "expected_narration": "Công thức cộng nhìn đúng, nhưng tổng lại thiếu? Có thể một ô số đang được lưu dưới dạng chữ. Với bảng ví dụ này, chọn ô B năm để tính tổng. Ba khoản cần cộng nằm từ B hai đến B bốn. Nhập dấu bằng, hàm SUM và vùng B hai đến B bốn trong ngoặc. Sau đó bấm Enter để tính. Một trăm hai mươi, cộng một trăm tám mươi, cộng một trăm bằng bốn trăm. Hãy đối chiếu kết quả với dữ liệu gốc. Nếu số một trăm tám mươi đang lưu dạng chữ, hàm SUM có thể bỏ qua ô này và chỉ cho tổng hai trăm hai mươi. Kiểm tra giá trị gốc, rồi chuyển ô về số bằng lựa chọn chuyển đổi phù hợp. Đừng gõ đè tổng chỉ để cho khớp. Cuối cùng, kiểm lại vùng cộng và kiểu dữ liệu. Cùng một công thức, dữ liệu đúng kiểu mới cho kết quả bạn mong đợi.",
+  "asr_transcript": " Công thức cộng nhìn đúng, nhưng tổng lại thiếu, có thể một ô số đang được lưu dưới dạng chữ.  Với bằng ví dụ này, chọn OB5 để tính tổng, ba khoản cần cộng nằm từ B2 đến B4.  Giập dấu bằng hàm zoom vào vùng B2 đến B4 trong hoặc, sau đó bấm Enter để tính.  120, cộng 180, cộng 100 bằng 400, hãy đối chiếu kết quả với dữ liệu gốc.  Nếu số 180 đang lưu dạng chứ,  Hàm Xung có thể bỏ qua ôn này,  và chỉ cho tổng 220.  Kiểm tra giá trị gốc,  rồi chuyển ô về số bằng lựa chọn truyền đổi phù hợp,  đừng gó đè tổng chỉ để cho khớp.  Cuối cùng, kiểm lại vùng cộng và kiểu giữ liệu.  Cùng một công thức,  giữ liệu đúng kiểu mới cho kết quả bạn mong đợi.",
+  "normalized_word_sequence_similarity": 0.8039,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 4.86,
+      "text": " Công thức cộng nhìn đúng, nhưng tổng lại thiếu, có thể một ô số đang được lưu dưới dạng chữ.",
+      "avg_logprob": -0.19750687301158906,
+      "no_speech_prob": 0.0046099526807665825
+    },
+    {
+      "start": 6.140000000000001,
+      "end": 11.52,
+      "text": " Với bằng ví dụ này, chọn OB5 để tính tổng, ba khoản cần cộng nằm từ B2 đến B4.",
+      "avg_logprob": -0.19750687301158906,
+      "no_speech_prob": 0.0046099526807665825
+    },
+    {
+      "start": 14.08,
+      "end": 18.94,
+      "text": " Giập dấu bằng hàm zoom vào vùng B2 đến B4 trong hoặc, sau đó bấm Enter để tính.",
+      "avg_logprob": -0.19750687301158906,
+      "no_speech_prob": 0.0046099526807665825
+    },
+    {
+      "start": 22.02,
+      "end": 27.900000000000002,
+      "text": " 120, cộng 180, cộng 100 bằng 400, hãy đối chiếu kết quả với dữ liệu gốc.",
+      "avg_logprob": -0.19750687301158906,
+      "no_speech_prob": 0.0046099526807665825
+    },
+    {
+      "start": 30.0,
+      "end": 33.0,
+      "text": " Nếu số 180 đang lưu dạng chứ,",
+      "avg_logprob": -0.16982253470452002,
+      "no_speech_prob": 0.011836673133075237
+    },
+    {
+      "start": 33.0,
+      "end": 35.0,
+      "text": " Hàm Xung có thể bỏ qua ôn này,",
+      "avg_logprob": -0.16982253470452002,
+      "no_speech_prob": 0.011836673133075237
+    },
+    {
+      "start": 35.0,
+      "end": 37.0,
+      "text": " và chỉ cho tổng 220.",
+      "avg_logprob": -0.16982253470452002,
+      "no_speech_prob": 0.011836673133075237
+    },
+    {
+      "start": 41.0,
+      "end": 42.0,
+      "text": " Kiểm tra giá trị gốc,",
+      "avg_logprob": -0.16982253470452002,
+      "no_speech_prob": 0.011836673133075237
+    },
+    {
+      "start": 42.0,
+      "end": 45.0,
+      "text": " rồi chuyển ô về số bằng lựa chọn truyền đổi phù hợp,",
+      "avg_logprob": -0.16982253470452002,
+      "no_speech_prob": 0.011836673133075237
+    },
+    {
+      "start": 45.0,
+      "end": 47.0,
+      "text": " đừng gó đè tổng chỉ để cho khớp.",
+      "avg_logprob": -0.16982253470452002,
+      "no_speech_prob": 0.011836673133075237
+    },
+    {
+      "start": 50.0,
+      "end": 52.0,
+      "text": " Cuối cùng, kiểm lại vùng cộng và kiểu giữ liệu.",
+      "avg_logprob": -0.16982253470452002,
+      "no_speech_prob": 0.011836673133075237
+    },
+    {
+      "start": 52.0,
+      "end": 54.0,
+      "text": " Cùng một công thức,",
+      "avg_logprob": -0.16982253470452002,
+      "no_speech_prob": 0.011836673133075237
+    },
+    {
+      "start": 54.0,
+      "end": 56.0,
+      "text": " giữ liệu đúng kiểu mới cho kết quả bạn mong đợi.",
+      "avg_logprob": -0.16982253470452002,
+      "no_speech_prob": 0.011836673133075237
+    }
+  ]
+}

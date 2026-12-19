@@ -1,0 +1,110 @@
+{
+  "video_id": "MX101",
+  "video_sha256": "b22b6acf3638f51b54ce7b37850175613f70932303a3fa02ca74f41423457d16",
+  "method": "faster-whisper small CPU int8, Vietnamese, independent FFmpeg PCM of exact final MP4",
+  "expected_source": "Hash-matched export metadata pacing; not original series file",
+  "telemetry_disabled_before_import": true,
+  "hf_offline": true,
+  "onnx_vad_used": false,
+  "human_audition": false,
+  "agent_audition": false,
+  "approved": false,
+  "expected_narration": "Công thức cộng nhìn đúng, nhưng tổng lại thiếu? Có thể một ô số đang được lưu dưới dạng chữ. Với bảng ví dụ này, chọn ô B năm để tính tổng. Ba khoản cần cộng nằm từ B hai đến B bốn. Nhập công thức cộng đúng như trên màn hình. Bắt đầu bằng dấu bằng, rồi nhập hàm cộng và vùng B hai đến B bốn. Bấm Enter. Một trăm hai mươi, cộng một trăm tám mươi, cộng một trăm bằng bốn trăm. Hãy đối chiếu kết quả với dữ liệu gốc. Nếu ô một trăm tám mươi đang lưu dạng chữ, công thức cộng có thể bỏ qua ô đó. Tổng chỉ còn hai trăm hai mươi. Kiểm tra ô B ba. Nếu Excel hiện cảnh báo số lưu dạng chữ, chọn chuyển thành số. Kiểm lại tổng bằng bốn trăm. Cuối cùng, kiểm lại vùng cộng và kiểu dữ liệu. Cùng một công thức, dữ liệu đúng kiểu mới cho kết quả bạn mong đợi.",
+  "asr_transcript": " Công thức cộng nhìn đúng, nhưng tổng lại thiếu có thể một ô số đang được lưu dưới dạng chữ.  Với bảng ví dụ này, chọn OB5 để tính tổng 3 khoản cần cộng nằm từ B2 đến B4.  Nhập công thức cộng đúng như trên màn hình, bắt đầu bằng dấu bằng, rồi nhập hàm cộng vào vùng B2 đến B4, bấm Enter.  120, cộng 180, cộng 100 bằng 400, hãy đối chiếu kết quả với dữ liệu gốc.  Nếu O180 đang lưu dạng chữ, công thức cộng có thể bỏ qua O đó, tổng chỉ còn 220.  Kiểm tra OB3, nếu Excel hiện cảnh báo số lưu dạng chữ, trọn chuyển thành số, kiểm lại tổng bằng 400.  Cuối cùng, kiểm lại vùng cộng và kiểu dữ liệu, cùng một công thức, dữ liệu đúng kiểu mới cho kết quả bản mong đợi.",
+  "normalized_word_sequence_similarity": 0.8228,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 5.0,
+      "text": " Công thức cộng nhìn đúng, nhưng tổng lại thiếu có thể một ô số đang được lưu dưới dạng chữ.",
+      "avg_logprob": -0.14127496764602432,
+      "no_speech_prob": 0.005320229101926088
+    },
+    {
+      "start": 6.0,
+      "end": 11.5,
+      "text": " Với bảng ví dụ này, chọn OB5 để tính tổng 3 khoản cần cộng nằm từ B2 đến B4.",
+      "avg_logprob": -0.14127496764602432,
+      "no_speech_prob": 0.005320229101926088
+    },
+    {
+      "start": 14.0,
+      "end": 20.5,
+      "text": " Nhập công thức cộng đúng như trên màn hình, bắt đầu bằng dấu bằng, rồi nhập hàm cộng vào vùng B2 đến B4, bấm Enter.",
+      "avg_logprob": -0.14127496764602432,
+      "no_speech_prob": 0.005320229101926088
+    },
+    {
+      "start": 22.0,
+      "end": 28.0,
+      "text": " 120, cộng 180, cộng 100 bằng 400, hãy đối chiếu kết quả với dữ liệu gốc.",
+      "avg_logprob": -0.14127496764602432,
+      "no_speech_prob": 0.005320229101926088
+    },
+    {
+      "start": 30.0,
+      "end": 37.0,
+      "text": " Nếu O180 đang lưu dạng chữ, công thức cộng có thể bỏ qua O đó, tổng chỉ còn 220.",
+      "avg_logprob": -0.12994668865931852,
+      "no_speech_prob": 0.10622235387563705
+    },
+    {
+      "start": 41.0,
+      "end": 47.0,
+      "text": " Kiểm tra OB3, nếu Excel hiện cảnh báo số lưu dạng chữ, trọn chuyển thành số, kiểm lại tổng bằng 400.",
+      "avg_logprob": -0.12994668865931852,
+      "no_speech_prob": 0.10622235387563705
+    },
+    {
+      "start": 50.0,
+      "end": 56.0,
+      "text": " Cuối cùng, kiểm lại vùng cộng và kiểu dữ liệu, cùng một công thức, dữ liệu đúng kiểu mới cho kết quả bản mong đợi.",
+      "avg_logprob": -0.12994668865931852,
+      "no_speech_prob": 0.10622235387563705
+    }
+  ],
+  "numeric_surface_diagnostic": {
+    "similarity": 0.9882,
+    "expected_facts": {
+      "sample_numeric_facts": [
+        "mot tram hai muoi",
+        "mot tram tam muoi",
+        "mot tram",
+        "bon tram",
+        "mot tram tam muoi",
+        "hai tram hai muoi",
+        "bon tram"
+      ],
+      "b_cell_references": [
+        "b nam",
+        "b hai",
+        "b bon",
+        "b hai",
+        "b bon",
+        "b ba"
+      ]
+    },
+    "recognized_facts": {
+      "sample_numeric_facts": [
+        "mot tram hai muoi",
+        "mot tram tam muoi",
+        "mot tram",
+        "bon tram",
+        "mot tram tam muoi",
+        "hai tram hai muoi",
+        "bon tram"
+      ],
+      "b_cell_references": [
+        "b nam",
+        "b hai",
+        "b bon",
+        "b hai",
+        "b bon",
+        "b ba"
+      ]
+    },
+    "facts_match": true,
+    "diagnostic_only": true,
+    "publication_approved": false
+  }
+}

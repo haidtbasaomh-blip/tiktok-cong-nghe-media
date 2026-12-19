@@ -1,0 +1,64 @@
+{
+  "video_id": "MX103",
+  "video_sha256": "4ad5cf22093faa3bd37a71524ca1da50867ad9d589c221465b6b4228b8a5c717",
+  "method": "faster-whisper small CPU int8, Vietnamese, automated transcription of final MP4",
+  "telemetry_disabled_before_import": true,
+  "hf_offline": true,
+  "onnx_vad_used": false,
+  "human_audition": false,
+  "agent_audition": false,
+  "expected_narration": "Ba khối trên slide trông vẫn lệch dù đã kéo bằng tay? Hãy tách việc căn hàng và chia đều khoảng cách. Chọn khối đầu tiên, giữ Control rồi chọn thêm hai khối còn lại. Cần chọn đúng các đối tượng muốn sắp xếp. Với các hình khối, mở Shape Format, tìm Align rồi chọn Align Top. Lệnh này căn thẳng các mép trên. Tiếp theo, vẫn giữ các khối được chọn, vào Align và chọn Distribute Horizontally để chia đều khoảng cách ngang. Trong ví dụ này, ba khối cùng nằm trên một hàng và khoảng cách đã bằng nhau. Không cần dò từng khoảng bằng mắt. Nếu các khối chạy ra vị trí khác dự kiến, kiểm tra đang căn theo đối tượng được chọn hay theo toàn bộ slide. Nhớ ngắn gọn, chọn đủ đối tượng, căn hàng, rồi chia khoảng cách. Đọc lại nội dung trước khi trình chiếu hoặc xuất bản.",
+  "asr_transcript": " Bà khối trên slide trông vẫn lệch dù đã kéo bằng tay, hãy tách việc căn hàng và chia đều khoảng cách.  Chọn khối đầu tiên, giữ control rồi chọn thêm hai khối còn lại, cần chọn đúng các đối tượng muốn sắp xếp.  Với các hình khối, mở set format, tìm ally rồi chọn ally top, lệnh này căn thẳng các map trên.  Kiếp theo, vẫn giữ các khối được chọn vào ally và chọn Distribute Horizontally để chia đều khoảng cách ngang.  Trong ví dụ này, bà khối cùng nằm trên một hàng và khoảng cách đã bằng nhau, không cần do từng khoảng bằng mắt.  Nếu các khối chạy ra vị trí khác dự kiếm, kiểm tra đang càng theo đối tượng được chọn hay theo toàn bộ slide.  Nhớ ngắn gọn, chọn đủ đối tượng, căn hàng rồi chia khoảng cách, đọc lại nội dung trước khi trình chiếu hoặc xuất bản.",
+  "normalized_word_sequence_similarity": 0.9487,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 5.0,
+      "text": " Bà khối trên slide trông vẫn lệch dù đã kéo bằng tay, hãy tách việc căn hàng và chia đều khoảng cách.",
+      "avg_logprob": -0.15243905320574966,
+      "no_speech_prob": 0.003644051030278206
+    },
+    {
+      "start": 6.0,
+      "end": 11.5,
+      "text": " Chọn khối đầu tiên, giữ control rồi chọn thêm hai khối còn lại, cần chọn đúng các đối tượng muốn sắp xếp.",
+      "avg_logprob": -0.15243905320574966,
+      "no_speech_prob": 0.003644051030278206
+    },
+    {
+      "start": 14.0,
+      "end": 20.0,
+      "text": " Với các hình khối, mở set format, tìm ally rồi chọn ally top, lệnh này căn thẳng các map trên.",
+      "avg_logprob": -0.15243905320574966,
+      "no_speech_prob": 0.003644051030278206
+    },
+    {
+      "start": 22.0,
+      "end": 28.5,
+      "text": " Kiếp theo, vẫn giữ các khối được chọn vào ally và chọn Distribute Horizontally để chia đều khoảng cách ngang.",
+      "avg_logprob": -0.15243905320574966,
+      "no_speech_prob": 0.003644051030278206
+    },
+    {
+      "start": 30.0,
+      "end": 37.0,
+      "text": " Trong ví dụ này, bà khối cùng nằm trên một hàng và khoảng cách đã bằng nhau, không cần do từng khoảng bằng mắt.",
+      "avg_logprob": -0.13612930710191157,
+      "no_speech_prob": 0.06765871495008469
+    },
+    {
+      "start": 41.0,
+      "end": 47.0,
+      "text": " Nếu các khối chạy ra vị trí khác dự kiếm, kiểm tra đang càng theo đối tượng được chọn hay theo toàn bộ slide.",
+      "avg_logprob": -0.13612930710191157,
+      "no_speech_prob": 0.06765871495008469
+    },
+    {
+      "start": 50.0,
+      "end": 57.0,
+      "text": " Nhớ ngắn gọn, chọn đủ đối tượng, căn hàng rồi chia khoảng cách, đọc lại nội dung trước khi trình chiếu hoặc xuất bản.",
+      "avg_logprob": -0.13612930710191157,
+      "no_speech_prob": 0.06765871495008469
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "schema": 1,
+  "owner_delegation": "Có bôi đỏ và k cần đưa tôi xem bạn duyệt hết nhé",
+  "videos": [
+    {
+      "id": "MX101",
+      "kind": "excel",
+      "title": "Excel: SUM đúng mà tổng vẫn thiếu?",
+      "source": "https://support.microsoft.com/en-us/excel/functions/sum-function",
+      "caption": "Excel: SUM có thể bỏ qua số đang lưu dạng chữ. Kiểm tra kiểu dữ liệu và vùng cộng. Ví dụ minh họa, giọng AI Anh Khôi. #Excel",
+      "scenes": [
+        [
+          6,
+          "SUM ĐÚNG, TỔNG VẪN THIẾU?",
+          "Kiểm tra cả vùng cộng và kiểu dữ liệu.",
+          "Công thức cộng nhìn đúng, nhưng tổng lại thiếu? Có thể một ô số đang được lưu dưới dạng chữ."
+        ],
+        [
+          8,
+          "1 · CHỌN Ô KẾT QUẢ",
+          "Ví dụ dùng ô B5.",
+          "Với bảng ví dụ này, chọn ô B năm để tính tổng. Ba khoản cần cộng nằm từ B hai đến B bốn."
+        ],
+        [
+          8,
+          "2 · NHẬP =SUM(B2:B4)",
+          "Có dấu bằng ở đầu công thức.",
+          "Nhập dấu bằng, hàm SUM và vùng B hai đến B bốn trong ngoặc. Sau đó bấm Enter để tính."
+        ],
+        [
+          9,
+          "3 · ĐỐI CHIẾU KẾT QUẢ",
+          "120 + 180 + 100 = 400.",
+          "Một trăm hai mươi, cộng một trăm tám mươi, cộng một trăm bằng bốn trăm. Hãy đối chiếu kết quả với dữ liệu gốc."
+        ],
+        [
+          10,
+          "SỐ LƯU DẠNG CHỮ",
+          "SUM có thể bỏ qua ô đó.",
+          "Nếu số một trăm tám mươi đang lưu dạng chữ, hàm SUM có thể bỏ qua ô này và chỉ cho tổng hai trăm hai mươi."
+        ],
+        [
+          9,
+          "KIỂM TRA RỒI CHUYỂN ĐỔI",
+          "Đừng sửa tổng bằng cách đoán số.",
+          "Kiểm tra giá trị gốc, rồi chuyển ô về số bằng lựa chọn chuyển đổi phù hợp. Đừng gõ đè tổng chỉ để cho khớp."
+        ],
+        [
+          8,
+          "NHỚ HAI ĐIỀU",
+          "Đúng vùng cộng · đúng kiểu dữ liệu.",
+          "Cuối cùng, kiểm lại vùng cộng và kiểu dữ liệu. Cùng một công thức, dữ liệu đúng kiểu mới cho kết quả bạn mong đợi."
+        ]
+      ]
+    },
+    {
+      "id": "MX102",
+      "kind": "word",
+      "title": "Word: thay chữ nhanh mà không sửa nhầm mã",
+      "source": "https://support.microsoft.com/en-gb/word/training/find-and-replace-text-in-word",
+      "caption": "Word: Ctrl+H tìm và thay thế. Dùng cụm từ đủ rõ, thử từng chỗ trước khi thay tất cả. Minh họa dữ liệu mẫu, giọng AI. #Word",
+      "scenes": [
+        [
+          6,
+          "THAY CHỮ, ĐỪNG THAY NHẦM MÃ",
+          "Chọn cụm từ đủ rõ trước khi thay.",
+          "Muốn đổi tháng trong báo cáo Word? Đừng vội thay tất cả những con số giống nhau trong tài liệu."
+        ],
+        [
+          8,
+          "1 · MỞ TÌM VÀ THAY THẾ",
+          "Phím tắt trên Windows: Ctrl + H.",
+          "Trên Word cho Windows, bấm Control H để mở tìm và thay thế. Vị trí các nút có thể khác theo phiên bản."
+        ],
+        [
+          8,
+          "2 · TÌM CẢ CỤM TỪ",
+          "Tìm: tháng 11.",
+          "Nhập cụm tháng mười một vào phần tìm kiếm. Tìm cả cụm rõ nghĩa giúp giảm nguy cơ đụng vào mã hồ sơ."
+        ],
+        [
+          9,
+          "3 · NHẬP NỘI DUNG MỚI",
+          "Thay bằng: tháng 12.",
+          "Trong phần thay bằng, nhập tháng mười hai. Chọn tìm tiếp và kiểm tra một chỗ trước khi thực hiện thay thế."
+        ],
+        [
+          10,
+          "THỬ THAY TỪNG CHỖ",
+          "Kiểm tra đúng nội dung cần sửa.",
+          "Hãy thử thay từng chỗ, rồi đọc lại câu. Khi đã chắc phạm vi phù hợp, mới cân nhắc thay tất cả những chỗ còn lại."
+        ],
+        [
+          9,
+          "ĐỪNG CHỈ TÌM SỐ 11",
+          "Mã HS-1101 có thể bị đổi nhầm.",
+          "Nếu chỉ tìm một con số, mã hồ sơ trong ví dụ cũng có thể bị sửa nhầm. Vì vậy, hãy tìm cả cụm từ rõ nghĩa."
+        ],
+        [
+          8,
+          "ĐỌC LẠI SAU KHI THAY",
+          "Báo cáo đổi tháng · mã giữ nguyên.",
+          "Sau khi thay, đọc lại các vị trí đã sửa và lưu một bản riêng. Làm nhanh vẫn cần kiểm tra, nhất là với mã và ngày tháng."
+        ]
+      ]
+    },
+    {
+      "id": "MX103",
+      "kind": "ppt",
+      "title": "PowerPoint: ba khối đều hàng trong vài bước",
+      "source": "https://support.microsoft.com/en-us/office/graphics-visuals/align-or-arrange-objects",
+      "caption": "PowerPoint: chọn ba khối, Align Top rồi Distribute Horizontally để đều hàng và đều khoảng cách. Minh họa file mẫu, giọng AI. #PowerPoint",
+      "scenes": [
+        [
+          6,
+          "BA KHỐI NHÌN VẪN LỆCH?",
+          "Căn hàng và khoảng cách là hai việc.",
+          "Ba khối trên slide trông vẫn lệch dù đã kéo bằng tay? Hãy tách việc căn hàng và chia đều khoảng cách."
+        ],
+        [
+          8,
+          "1 · CHỌN CẢ BA KHỐI",
+          "Giữ Ctrl khi chọn thêm đối tượng.",
+          "Chọn khối đầu tiên, giữ Control rồi chọn thêm hai khối còn lại. Cần chọn đúng các đối tượng muốn sắp xếp."
+        ],
+        [
+          8,
+          "2 · ALIGN TOP",
+          "Căn thẳng mép trên các khối.",
+          "Với các hình khối, mở Shape Format, tìm Align rồi chọn Align Top. Lệnh này căn thẳng các mép trên."
+        ],
+        [
+          9,
+          "3 · DISTRIBUTE HORIZONTALLY",
+          "Chia đều khoảng cách theo chiều ngang.",
+          "Tiếp theo, vẫn giữ các khối được chọn, vào Align và chọn Distribute Horizontally để chia đều khoảng cách ngang."
+        ],
+        [
+          10,
+          "NHÌN TRƯỚC VÀ SAU",
+          "Cùng hàng · khoảng cách bằng nhau.",
+          "Trong ví dụ này, ba khối cùng nằm trên một hàng và khoảng cách đã bằng nhau. Không cần dò từng khoảng bằng mắt."
+        ],
+        [
+          9,
+          "KIỂM TRA PHẠM VI CĂN",
+          "Căn các đối tượng đang chọn.",
+          "Nếu các khối chạy ra vị trí khác dự kiến, kiểm tra đang căn theo đối tượng được chọn hay theo toàn bộ slide."
+        ],
+        [
+          8,
+          "MẸO NHỚ NHANH",
+          "Căn hàng trước · chia khoảng cách sau.",
+          "Nhớ ngắn gọn, chọn đủ đối tượng, căn hàng, rồi chia khoảng cách. Đọc lại nội dung trước khi trình chiếu hoặc xuất bản."
+        ]
+      ]
+    }
+  ]
+}

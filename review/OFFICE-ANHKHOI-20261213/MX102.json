@@ -1,0 +1,94 @@
+{
+  "video_id": "MX102",
+  "title": "Word: thay chữ nhanh mà không sửa nhầm mã",
+  "caption": "Word: Ctrl+H tìm và thay thế. Dùng cụm từ đủ rõ, thử từng chỗ trước khi thay tất cả. Minh họa dữ liệu mẫu, giọng AI. #Word",
+  "source_url": "https://support.microsoft.com/en-gb/word/training/find-and-replace-text-in-word",
+  "voice_preset": "Anh Khôi",
+  "voice_sdk": "vieneu==3.7.1",
+  "voice_rights_url": "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo#-usage-rights--licensing-faq",
+  "visuals": "Original animated sample data read from owned XLSX/DOCX/PPTX. No synthetic Office controls. Not native Office capture.",
+  "native_office_capture": false,
+  "sample_files_verified": true,
+  "red_annotations": true,
+  "captions_burned": true,
+  "caption_count": 14,
+  "voice_over_music_db": 34.25,
+  "video_sha256": "a49d5c5576240eaa4e8c99761ba6eb75084e916c4db367df86ad246e39262521",
+  "duration_seconds": 58,
+  "ffprobe": {
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 720,
+        "height": 1280,
+        "avg_frame_rate": "30/1"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0"
+      }
+    ],
+    "format": {
+      "duration": "58.000000",
+      "size": "1681164"
+    }
+  },
+  "pacing": [
+    {
+      "scene": 0,
+      "voice_seconds": 4.391229166666666,
+      "tempo": 1.0,
+      "line": "Muốn đổi tháng trong báo cáo Word? Đừng vội thay tất cả những con số giống nhau trong tài liệu."
+    },
+    {
+      "scene": 1,
+      "voice_seconds": 5.723395833333333,
+      "tempo": 1.0,
+      "line": "Trên Word cho Windows, bấm Control H để mở tìm và thay thế. Vị trí các nút có thể khác theo phiên bản."
+    },
+    {
+      "scene": 2,
+      "voice_seconds": 5.133541666666667,
+      "tempo": 1.0,
+      "line": "Nhập cụm tháng mười một vào phần tìm kiếm. Tìm cả cụm rõ nghĩa giúp giảm nguy cơ đụng vào mã hồ sơ."
+    },
+    {
+      "scene": 3,
+      "voice_seconds": 5.103083333333333,
+      "tempo": 1.0,
+      "line": "Trong phần thay bằng, nhập tháng mười hai. Chọn tìm tiếp và kiểm tra một chỗ trước khi thực hiện thay thế."
+    },
+    {
+      "scene": 4,
+      "voice_seconds": 6.0245,
+      "tempo": 1.0,
+      "line": "Hãy thử thay từng chỗ, rồi đọc lại câu. Khi đã chắc phạm vi phù hợp, mới cân nhắc thay tất cả những chỗ còn lại."
+    },
+    {
+      "scene": 5,
+      "voice_seconds": 6.4105625,
+      "tempo": 1.0,
+      "line": "Nếu chỉ tìm một con số, mã hồ sơ trong ví dụ cũng có thể bị sửa nhầm. Vì vậy, hãy tìm cả cụm từ rõ nghĩa."
+    },
+    {
+      "scene": 6,
+      "voice_seconds": 6.743458333333334,
+      "tempo": 1.0,
+      "line": "Sau khi thay, đọc lại các vị trí đã sửa và lưu một bản riêng. Làm nhanh vẫn cần kiểm tra, nhất là với mã và ngày tháng."
+    }
+  ],
+  "original_script": true,
+  "third_party_music_reused": false,
+  "owner_delegation": "Có bôi đỏ và k cần đưa tôi xem bạn duyệt hết nhé",
+  "human_watched": false,
+  "agent_final_qa": false,
+  "agent_approved": false,
+  "approved_for_publication": false,
+  "approved_for_buffer": false,
+  "status": "RENDERED_REQUIRES_AGENT_FINAL_QA",
+  "PUBLISH_ENABLED": false,
+  "DRY_RUN": true
+}

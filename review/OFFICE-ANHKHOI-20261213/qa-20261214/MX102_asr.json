@@ -1,0 +1,64 @@
+{
+  "video_id": "MX102",
+  "video_sha256": "a49d5c5576240eaa4e8c99761ba6eb75084e916c4db367df86ad246e39262521",
+  "method": "faster-whisper small CPU int8, Vietnamese, automated transcription of final MP4",
+  "telemetry_disabled_before_import": true,
+  "hf_offline": true,
+  "onnx_vad_used": false,
+  "human_audition": false,
+  "agent_audition": false,
+  "expected_narration": "Muốn đổi tháng trong báo cáo Word? Đừng vội thay tất cả những con số giống nhau trong tài liệu. Trên Word cho Windows, bấm Control H để mở tìm và thay thế. Vị trí các nút có thể khác theo phiên bản. Nhập cụm tháng mười một vào phần tìm kiếm. Tìm cả cụm rõ nghĩa giúp giảm nguy cơ đụng vào mã hồ sơ. Trong phần thay bằng, nhập tháng mười hai. Chọn tìm tiếp và kiểm tra một chỗ trước khi thực hiện thay thế. Hãy thử thay từng chỗ, rồi đọc lại câu. Khi đã chắc phạm vi phù hợp, mới cân nhắc thay tất cả những chỗ còn lại. Nếu chỉ tìm một con số, mã hồ sơ trong ví dụ cũng có thể bị sửa nhầm. Vì vậy, hãy tìm cả cụm từ rõ nghĩa. Sau khi thay, đọc lại các vị trí đã sửa và lưu một bản riêng. Làm nhanh vẫn cần kiểm tra, nhất là với mã và ngày tháng.",
+  "asr_transcript": " Muốn đổi tháng trong báo cáo Word, đừng vội thay tất cả những con số giống nhau trong tài liệu.  Trên Word cho Windows, bấm Ctrl-H để mở tìm và thay thế, vị trí các nút có thể khác theo phiên bản.  Nhập cùng tháng 11 vào phần tìm kiếm, tìm cả cùng rõ nghĩa giúp giảm nguy cơ đụng vào mã hồ sơ.  Trong phần thay bằng, nhập tháng 12, trọn tìm tiếp và kiểm tra một chỗ trước khi thực hiện thay thế.  Hãy thử thay từng chỗ, rồi đọc lại câu, khi đã chắc phạm vi phù hợp mới cần nhắc thay tất cả những chỗ còn lại.  Nếu chỉ tìm một con số, má hồ sơ trong ví dụ cũng có thể bị sửa nhầm, vì vậy, hãy tìm cả cũng tử rõ nghĩa.  Sau khi thay, đọc lại các vị trí đã sửa và lưu một bản riêng, làm nhanh vẫn cần kiểm tra, nhất là với má và ngày tháng.",
+  "normalized_word_sequence_similarity": 0.9583,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 5.0,
+      "text": " Muốn đổi tháng trong báo cáo Word, đừng vội thay tất cả những con số giống nhau trong tài liệu.",
+      "avg_logprob": -0.12740977687968147,
+      "no_speech_prob": 0.008719400502741337
+    },
+    {
+      "start": 6.0,
+      "end": 12.0,
+      "text": " Trên Word cho Windows, bấm Ctrl-H để mở tìm và thay thế, vị trí các nút có thể khác theo phiên bản.",
+      "avg_logprob": -0.12740977687968147,
+      "no_speech_prob": 0.008719400502741337
+    },
+    {
+      "start": 14.0,
+      "end": 20.0,
+      "text": " Nhập cùng tháng 11 vào phần tìm kiếm, tìm cả cùng rõ nghĩa giúp giảm nguy cơ đụng vào mã hồ sơ.",
+      "avg_logprob": -0.12740977687968147,
+      "no_speech_prob": 0.008719400502741337
+    },
+    {
+      "start": 22.0,
+      "end": 28.0,
+      "text": " Trong phần thay bằng, nhập tháng 12, trọn tìm tiếp và kiểm tra một chỗ trước khi thực hiện thay thế.",
+      "avg_logprob": -0.12740977687968147,
+      "no_speech_prob": 0.008719400502741337
+    },
+    {
+      "start": 30.0,
+      "end": 40.0,
+      "text": " Hãy thử thay từng chỗ, rồi đọc lại câu, khi đã chắc phạm vi phù hợp mới cần nhắc thay tất cả những chỗ còn lại.",
+      "avg_logprob": -0.12599681647831962,
+      "no_speech_prob": 0.05571851506829262
+    },
+    {
+      "start": 40.0,
+      "end": 49.0,
+      "text": " Nếu chỉ tìm một con số, má hồ sơ trong ví dụ cũng có thể bị sửa nhầm, vì vậy, hãy tìm cả cũng tử rõ nghĩa.",
+      "avg_logprob": -0.12599681647831962,
+      "no_speech_prob": 0.05571851506829262
+    },
+    {
+      "start": 49.0,
+      "end": 59.0,
+      "text": " Sau khi thay, đọc lại các vị trí đã sửa và lưu một bản riêng, làm nhanh vẫn cần kiểm tra, nhất là với má và ngày tháng.",
+      "avg_logprob": -0.12599681647831962,
+      "no_speech_prob": 0.05571851506829262
+    }
+  ]
+}

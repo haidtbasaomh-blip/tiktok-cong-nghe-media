@@ -1,0 +1,101 @@
+{
+  "id": "MX101",
+  "sha256": "b22b6acf3638f51b54ce7b37850175613f70932303a3fa02ca74f41423457d16",
+  "decode": "PASS",
+  "format": "PASS",
+  "captionTimingAndExactNarration": "PASS",
+  "subtitleCount": 15,
+  "sampleTypesAndFormula": "PASS",
+  "samples": [
+    {
+      "file": "Excel_SUM_so.xlsx",
+      "cells": {
+        "B2": {
+          "value": 120,
+          "type": "n"
+        },
+        "B3": {
+          "value": 180,
+          "type": "n"
+        },
+        "B4": {
+          "value": 100,
+          "type": "n"
+        },
+        "B5": {
+          "value": "=SUM(B2:B4)",
+          "type": "f"
+        }
+      },
+      "independentTypedSum": 400,
+      "nativeExcelExecution": false
+    },
+    {
+      "file": "Excel_SUM_so_dang_chu.xlsx",
+      "cells": {
+        "B2": {
+          "value": 120,
+          "type": "n"
+        },
+        "B3": {
+          "value": "180",
+          "type": "s"
+        },
+        "B4": {
+          "value": 100,
+          "type": "n"
+        },
+        "B5": {
+          "value": "=SUM(B2:B4)",
+          "type": "f"
+        }
+      },
+      "independentTypedSum": 220,
+      "nativeExcelExecution": false
+    }
+  ],
+  "nativeExcelExecution": false,
+  "independentASR": {
+    "status": "COMPLETE_NOT_FINAL_APPROVAL",
+    "rawSimilarity": 0.8228,
+    "numericSurfaceDiagnostic": 0.9882,
+    "factsMatch": true
+  },
+  "approved": false,
+  "humanAudition": false,
+  "frames": [
+    3,
+    9,
+    17,
+    26,
+    35,
+    44,
+    54
+  ],
+  "visualFrameReview": {
+    "method": "Agent visual inspection of seven frames from exact MP4",
+    "timestamps": [
+      3,
+      9,
+      17,
+      26,
+      35,
+      44,
+      54
+    ],
+    "result": "PASS",
+    "observed": [
+      "Original sample illustration disclosure visible",
+      "Red markers on B5 total, B2:B4 range, B3 text and corrected total",
+      "Numeric total400/text-case220/corrected400 visible",
+      "Vietnamese subtitles visible and inside frame"
+    ],
+    "continuousVideoPlayback": false,
+    "humanAudition": false
+  },
+  "qualityDecision": "HOLD_PENDING_TESTED_EXCEL_PUBLISHER_RULE",
+  "sourceReference": "https://support.microsoft.com/en-us/excel/functions/sum-function",
+  "sourceCheckedDateVN": "2026-12-16",
+  "sourceMediaCommit": "9d2cff08fbfb1088ba3235d368190abfa240cf97",
+  "contactSheetSha256": "1d6a07691879989dbfbf82f79a6098d12b14cf5cf5fe789c87ad847002568681"
+}
