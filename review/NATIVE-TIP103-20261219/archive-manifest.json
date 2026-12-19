@@ -1,0 +1,44 @@
+{
+  "id": "TIP103",
+  "title": "Tìm đúng chữ trong trang dài bằng Ctrl+F",
+  "archived_at_vn": "2026-12-19T16:00:00+07:00",
+  "source_run": 49793516343,
+  "source_artifact": 16997895965,
+  "producer_commit": "349b57a6d3b7bf9886baf72b1467175e9b8da540",
+  "source_capture_sha256": "61ea25da23d76456c89bcd7cf5f6f8d65d291ffbbd2224d08e5cccb9a324f558",
+  "files": {
+    "TIP103_ANHKHOI_DO.mp4": "7b12d83f5d1db89073acbb4b07a4ca74844ced702d9b9049010c10f1e79806b9",
+    "TIP103.srt": "ec409b043bb5582da819dcf1ca699f57d9b5b08171b03b6600873c39ab04d3a2",
+    "TIP103.json": "f4fd67536b3a6496bd27310d3d9b70c1a2851b72e81a2476dbfa7833342f6b7e"
+  },
+  "media": {
+    "duration_seconds": 58,
+    "width": 720,
+    "height": 1280,
+    "fps": 30,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "audio_hz": 48000,
+    "channels": 1,
+    "decode": "PASS"
+  },
+  "qa": {
+    "visual_fixture_pr": "https://github.com/haidtbasaomh-blip/pc-gia-tot/pull/58",
+    "asr_similarity": 0.97973,
+    "subtitle_count": 14,
+    "human_watched": false,
+    "human_audition": false
+  },
+  "rights": {
+    "source": "https://support.microsoft.com/en-us/edge/keyboard-shortcuts-in-microsoft-edge",
+    "voice": "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo#-usage-rights--licensing-faq",
+    "native_capture": true,
+    "original_example_data": true
+  },
+  "status": "ARCHIVED_AWAITING_PUBLISHER_INTEGRATION",
+  "publication": {
+    "approved": false,
+    "buffer_post_id": null,
+    "tiktok_url": null
+  }
+}
