@@ -1,0 +1,22 @@
+{
+  "id": "TIP102",
+  "source_run": 49793516343,
+  "source_artifact": 16997895965,
+  "artifact_name": "anh-khoi-native-tips-final",
+  "archived_from_existing_verified_artifact": true,
+  "files": {
+    "TIP102.json": {
+      "bytes": 3373,
+      "sha256": "cb6b959291a9bc1d14341e7ef6b190df6f0b6592ce8d414f86499fec90ae9ce4"
+    },
+    "TIP102.srt": {
+      "bytes": 1368,
+      "sha256": "05ee88c981265579504979acef490df9952f593e2311011d47fba0a286de3021"
+    },
+    "TIP102_ANHKHOI_DO.mp4": {
+      "bytes": 1723317,
+      "sha256": "c0447ceb0f4871b38815afdbc18b424105d75a1ec5fdc74b7a70a6a4073940ab"
+    }
+  },
+  "limitations": "Immutable media archive only; publication QA and Buffer release are separate gates."
+}
