@@ -1,0 +1,83 @@
+name: Repair MX101 narration and verify actual media (no publishing)
+on:
+  push:
+    branches: ['production/anh-khoi-red-tips-20261213']
+    paths:
+      - '.github/workflows/office-anh-khoi-20261213.yml'
+      - 'tools/render_office_tips.py'
+      - 'series/office_anh_khoi_20261213.json'
+permissions:
+  contents: read
+concurrency:
+  group: office-anh-khoi-render-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    permissions:
+      contents: write
+    env:
+      PUBLISH_ENABLED: 'false'
+      DRY_RUN: 'true'
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install free local voice and sample-file dependencies
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! test -r /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf; then
+            sudo apt-get -o Acquire::Retries=3 update
+            sudo apt-get -o Acquire::Retries=3 install --yes --no-install-recommends ffmpeg fonts-dejavu-core
+          fi
+          python -m pip install 'vieneu==3.7.1' numpy Pillow openpyxl python-docx python-pptx
+      - name: Rebuild Excel narration with clear Vietnamese and verify MP4
+        run: |
+          mkdir -p office-output
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("series/office_anh_khoi_20261213.json")
+          obj=json.loads(p.read_text(encoding="utf-8"))
+          v=next(v for v in obj["videos"] if v["id"]=="MX101")
+          v["scenes"][2][3]="Nhập công thức cộng đúng như trên màn hình. Bắt đầu bằng dấu bằng, rồi nhập hàm cộng và vùng B hai đến B bốn. Bấm Enter."
+          v["scenes"][4][3]="Nếu ô một trăm tám mươi đang lưu dạng chữ, công thức cộng có thể bỏ qua ô đó. Tổng chỉ còn hai trăm hai mươi."
+          v["scenes"][5][3]="Kiểm tra ô B ba. Nếu Excel hiện cảnh báo số lưu dạng chữ, chọn chuyển thành số. Kiểm lại tổng bằng bốn trăm."
+          p.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          Path("office-output/MX101-script-revision.json").write_text(json.dumps(v,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          PY
+          python -u tools/render_office_tips.py --out office-output --only MX101
+          python - <<'PY'
+          import json,hashlib,subprocess
+          from pathlib import Path
+          p=Path("office-output/MX101_ANHKHOI_DO.mp4")
+          m=json.loads(Path("office-output/MX101.json").read_text())
+          assert hashlib.sha256(p.read_bytes()).hexdigest()==m["video_sha256"]
+          subprocess.run(["ffmpeg","-v","error","-xerror","-i",str(p),"-f","null","-"],check=True)
+          assert m["duration_seconds"]==58 and m["captions_burned"] is True and m["red_annotations"] is True
+          assert m["approved_for_publication"] is False and m["approved_for_buffer"] is False
+          print("EXCEL_MX101_RENDER_DECODE_HASH_PASS_REVIEW_REQUIRED")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: office-mx101-narration-fix-review
+          path: office-output/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Archive revised video separately; never change existing approved assets
+        run: |
+          test "$GITHUB_REF" = 'refs/heads/production/anh-khoi-red-tips-20261213'
+          test "$(git ls-remote origin "$GITHUB_REF" | cut -f1)" = "$GITHUB_SHA"
+          test -s office-output/MX101_ANHKHOI_DO.mp4
+          mkdir -p review/OFFICE-ANHKHOI-20261214-FIX
+          cp -R office-output/. review/OFFICE-ANHKHOI-20261214-FIX/
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add review/OFFICE-ANHKHOI-20261214-FIX/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Archive revised Excel narration for new QA, no publication'
+          git push origin HEAD:"$GITHUB_REF"

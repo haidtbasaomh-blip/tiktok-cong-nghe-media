@@ -1,0 +1,93 @@
+{
+  "id": "TIP103",
+  "title": "Tìm đúng chữ trong trang dài bằng Ctrl+F",
+  "source": "https://support.microsoft.com/en-us/edge/keyboard-shortcuts-in-microsoft-edge",
+  "voice_preset": "Anh Khôi",
+  "voice_sdk": "vieneu==3.7.1",
+  "voice_rights": "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo#-usage-rights--licensing-faq",
+  "source_capture_sha256": "0b6d1b6428f2cdda73058f8a0e21a106b9b96e6a31070c1320b845574b1231ea",
+  "native_device_capture": true,
+  "original_example_data": true,
+  "red_highlight_and_arrow": true,
+  "final_target_visual_qa": false,
+  "agent_audio_visual_qa": false,
+  "owner_delegation": "Có bôi đỏ và k cần đưa tôi xem bạn duyệt hết nhé",
+  "human_watched": false,
+  "agent_approved": false,
+  "approved_for_publication": false,
+  "approved_for_buffer": false,
+  "status": "RENDERED_AWAITING_AGENT_QA",
+  "sha256": "b7fd88849bafbf2e40c953baa360aa2a6ac06811c254819760bfc7b4e34a4cbd",
+  "duration_seconds": 58,
+  "captions_burned": true,
+  "caption_count": 14,
+  "voice_over_music_db": 32.59,
+  "pacing": [
+    {
+      "scene": 0,
+      "narration_seconds": 4.286708333333333,
+      "tempo": 1.0,
+      "text": "Trang web dài quá, tìm mãi không thấy đoạn cần đọc? Thử tìm nhanh ngay trong trang."
+    },
+    {
+      "scene": 1,
+      "narration_seconds": 5.4005625,
+      "tempo": 1.0,
+      "text": "Bấm Control F để mở ô tìm. Đây là tìm trong trang đang mở, không phải tìm kiếm toàn bộ Internet."
+    },
+    {
+      "scene": 2,
+      "narration_seconds": 5.457104166666666,
+      "tempo": 1.0,
+      "text": "Gõ cụm từ cần tìm. Ví dụ này dùng hai từ sao lưu. Trình duyệt đánh dấu những chỗ khớp trong trang."
+    },
+    {
+      "scene": 3,
+      "narration_seconds": 4.733416666666667,
+      "tempo": 1.0,
+      "text": "Bấm Enter để chuyển tới kết quả kế tiếp. Nhờ vậy bạn không phải kéo trang rồi dò từng dòng."
+    },
+    {
+      "scene": 4,
+      "narration_seconds": 4.4989791666666665,
+      "tempo": 1.0,
+      "text": "Nếu lỡ đi qua đoạn cần đọc, giữ Shift và bấm Enter để quay lại kết quả trước đó."
+    },
+    {
+      "scene": 5,
+      "narration_seconds": 6.183,
+      "tempo": 1.0,
+      "text": "Không có kết quả thì kiểm tra chính tả, hoặc thử cụm từ ngắn hơn. Đừng kết luận trang không có thông tin chỉ vì gõ sai."
+    },
+    {
+      "scene": 6,
+      "narration_seconds": 5.344645833333334,
+      "tempo": 1.0,
+      "text": "Tìm được đoạn cần đọc rồi, bấm Escape để đóng ô tìm. Mẹo đơn giản này giúp đọc tài liệu nhanh hơn."
+    }
+  ],
+  "ffprobe": {
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 720,
+        "height": 1280,
+        "avg_frame_rate": "30/1"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0"
+      }
+    ],
+    "format": {
+      "duration": "58.000000",
+      "size": "1603334"
+    }
+  },
+  "caption": "Ctrl+F tìm chữ trong trang đang mở; Enter tìm tiếp, Esc đóng ô tìm. Quay thật, giọng AI Anh Khôi. #MeoTrinhDuyet",
+  "PUBLISH_ENABLED": false,
+  "DRY_RUN": true
+}

@@ -1,0 +1,72 @@
+1
+00:00:00,180 --> 00:00:02,952
+Công thức cộng nhìn đúng,
+nhưng tổng lại thiếu? Có thể
+
+2
+00:00:02,952 --> 00:00:04,851
+một ô số đang được lưu dưới
+dạng chữ.
+
+3
+00:00:06,180 --> 00:00:09,729
+Với bảng ví dụ này, chọn ô B
+năm để tính tổng. Ba khoản cần
+
+4
+00:00:09,729 --> 00:00:11,413
+cộng nằm từ B hai đến B bốn.
+
+5
+00:00:14,180 --> 00:00:17,151
+Nhập công thức cộng đúng như
+trên màn hình. Bắt đầu bằng
+
+6
+00:00:17,151 --> 00:00:20,121
+dấu bằng, rồi nhập hàm cộng và
+vùng B hai đến B bốn. Bấm
+
+7
+00:00:20,121 --> 00:00:20,439
+Enter.
+
+8
+00:00:22,180 --> 00:00:25,039
+Một trăm hai mươi, cộng một
+trăm tám mươi, cộng một trăm
+
+9
+00:00:25,039 --> 00:00:27,745
+bằng bốn trăm. Hãy đối chiếu
+kết quả với dữ liệu gốc.
+
+10
+00:00:31,180 --> 00:00:34,394
+Nếu ô một trăm tám mươi đang
+lưu dạng chữ, công thức cộng có
+
+11
+00:00:34,394 --> 00:00:36,966
+thể bỏ qua ô đó. Tổng chỉ còn
+hai trăm hai mươi.
+
+12
+00:00:41,180 --> 00:00:44,513
+Kiểm tra ô B ba. Nếu Excel hiện
+cảnh báo số lưu dạng chữ, chọn
+
+13
+00:00:44,513 --> 00:00:46,932
+chuyển thành số. Kiểm lại tổng
+bằng bốn trăm.
+
+14
+00:00:50,180 --> 00:00:53,265
+Cuối cùng, kiểm lại vùng cộng
+và kiểu dữ liệu. Cùng một công
+
+15
+00:00:53,265 --> 00:00:55,991
+thức, dữ liệu đúng kiểu mới cho
+kết quả bạn mong đợi.

@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "dateVN": "2026-12-14",
+  "source_asset_commit": "a14069161787bd113d49344ae4bae1da424275e0",
+  "stage": "AUTOMATED_AUDIO_TEXT_AND_DECODE_QA_COMPLETE_NOT_FINAL_APPROVAL",
+  "mp4_built": 3,
+  "automated_checked": 3,
+  "full_qa_accepted": 0,
+  "approved": 0,
+  "queued": 0,
+  "published": 0,
+  "items": [
+    {
+      "id": "MX101",
+      "sha256": "bdaffdb22586ef76c064274a63cc2fdf03bd3cfdf874cfdc2eeace198be50642",
+      "duration": 58,
+      "decode": "PASS",
+      "srt_text_matches_script": true,
+      "caption_count": 14,
+      "asr_similarity_raw": 0.8039,
+      "voice_over_music_db": 34.5,
+      "native_office_capture": false,
+      "human_audition": false,
+      "agent_audition": false,
+      "approved_for_publication": false
+    },
+    {
+      "id": "MX102",
+      "sha256": "a49d5c5576240eaa4e8c99761ba6eb75084e916c4db367df86ad246e39262521",
+      "duration": 58,
+      "decode": "PASS",
+      "srt_text_matches_script": true,
+      "caption_count": 14,
+      "asr_similarity_raw": 0.9583,
+      "voice_over_music_db": 34.25,
+      "native_office_capture": false,
+      "human_audition": false,
+      "agent_audition": false,
+      "approved_for_publication": false
+    },
+    {
+      "id": "MX103",
+      "sha256": "4ad5cf22093faa3bd37a71524ca1da50867ad9d589c221465b6b4228b8a5c717",
+      "duration": 58,
+      "decode": "PASS",
+      "srt_text_matches_script": true,
+      "caption_count": 15,
+      "asr_similarity_raw": 0.9487,
+      "voice_over_music_db": 33.71,
+      "native_office_capture": false,
+      "human_audition": false,
+      "agent_audition": false,
+      "approved_for_publication": false
+    }
+  ],
+  "privacy": {
+    "initial_automatic_review_rejected": "Potential Microsoft ONNX telemetry; no disclosure scope was established. No claim is made whether data was sent.",
+    "safer_alternative_completed": true,
+    "ORT_DISABLE_TELEMETRY_before_runtime_import": "1",
+    "HF_HUB_OFFLINE": "1",
+    "HF_HUB_DISABLE_TELEMETRY": "1",
+    "local_files_only": true,
+    "onnx_vad_used": false,
+    "packet_capture_performed": false,
+    "vendor_reference": "https://github.com/microsoft/onnxruntime/blob/main/docs/Privacy.md"
+  },
+  "limitations": [
+    "ASR transcript is machine output; homophone/English-command errors are not proof of incorrect audio or perfect speech.",
+    "Raw token similarity includes numeral/cell-name formatting differences; not a final voice-quality score.",
+    "Final naturalness, pronunciation and full media/publisher acceptance remain unapproved.",
+    "Original animated examples are not native Office screen recordings and do not increment CN100."
+  ],
+  "observed_frames": {
+    "MX101": [
+      35
+    ],
+    "MX102": [
+      43
+    ],
+    "MX103": [
+      26
+    ]
+  },
+  "visual_notes": [
+    "Excel 180-as-text -> SUM220 shown, labels readable.",
+    "Word preserves HS-1101; revised line avoids spelling ambiguous record digits.",
+    "PowerPoint aligned shapes and red borders readable; English command visible."
+  ],
+  "new_cost": 0,
+  "publisher_calls": 0,
+  "mp4_modified": false
+}

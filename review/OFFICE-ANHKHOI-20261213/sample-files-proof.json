@@ -1,0 +1,79 @@
+{
+  "workbook_formula": "=SUM(B2:B4)",
+  "numeric_sum": 400,
+  "sum_when_B3_is_text": 220,
+  "excel_runtime": "Arithmetic and XLSX types checked; not a Microsoft Excel UI execution",
+  "word_before": [
+    "Báo cáo tháng 11",
+    "Lịch trực tháng 11 đã hoàn thành.",
+    "Tổng hợp tháng 11 để đối chiếu.",
+    "Mã hồ sơ: HS-1101."
+  ],
+  "word_after": [
+    "Báo cáo tháng 12",
+    "Lịch trực tháng 12 đã hoàn thành.",
+    "Tổng hợp tháng 12 để đối chiếu.",
+    "Mã hồ sơ: HS-1101."
+  ],
+  "ppt_shapes": {
+    "truoc": [
+      {
+        "text": "Kế hoạch",
+        "x": 0.6,
+        "y": 2.0,
+        "w": 2.8,
+        "h": 1.6
+      },
+      {
+        "text": "Thực hiện",
+        "x": 4.2,
+        "y": 2.8,
+        "w": 2.8,
+        "h": 1.6
+      },
+      {
+        "text": "Kiểm tra",
+        "x": 9.4,
+        "y": 2.4,
+        "w": 2.8,
+        "h": 1.6
+      }
+    ],
+    "sau": [
+      {
+        "text": "Kế hoạch",
+        "x": 0.6,
+        "y": 2.0,
+        "w": 2.8,
+        "h": 1.6
+      },
+      {
+        "text": "Thực hiện",
+        "x": 5.0,
+        "y": 2.0,
+        "w": 2.8,
+        "h": 1.6
+      },
+      {
+        "text": "Kiểm tra",
+        "x": 9.4,
+        "y": 2.0,
+        "w": 2.8,
+        "h": 1.6
+      }
+    ]
+  },
+  "ppt_equal_gaps_inches": [
+    1.6,
+    1.6000000000000005
+  ],
+  "native_office_app_capture": false,
+  "files": {
+    "PowerPoint_sau.pptx": "d2ae66fe7fb6870fdcf58a7932284997b762662ca4198364decc5e45031b1094",
+    "Word_sau.docx": "49feb7291c20a3108077838986d99624637d122e9c2e1cfa3a3be29278ee0a12",
+    "Excel_SUM_so_dang_chu.xlsx": "1d8d65b28a90c7888dea635bb4b7bc4f4f78e0193ba826f34e4b0bd500b890df",
+    "Word_truoc.docx": "0839b42dcbd4e4028523ec5e32dcf14d0593ca3f54649f04075e696e8c2fb83c",
+    "PowerPoint_truoc.pptx": "e729466b950d7e732f5a1202fe805eb1a2f5ee02f44a9add010f4b077fc9d9ef",
+    "Excel_SUM_so.xlsx": "8d3644b1eebfdf0497f67eb322508004d3ed71977828f00b7d7c9ea3f88f91e7"
+  }
+}

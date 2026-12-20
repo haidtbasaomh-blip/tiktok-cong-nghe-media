@@ -1,0 +1,66 @@
+1
+00:00:00,180 --> 00:00:02,840
+Trang web dài quá, tìm mãi
+không thấy đoạn cần đọc? Thử
+
+2
+00:00:02,840 --> 00:00:04,146
+tìm nhanh ngay trong trang.
+
+3
+00:00:06,180 --> 00:00:09,299
+Bấm Control F để mở ô tìm. Đây
+là tìm trong trang đang mở,
+
+4
+00:00:09,299 --> 00:00:11,289
+không phải tìm kiếm toàn bộ
+Internet.
+
+5
+00:00:14,180 --> 00:00:17,553
+Gõ cụm từ cần tìm. Ví dụ này
+dùng hai từ sao lưu. Trình duyệt
+
+6
+00:00:17,553 --> 00:00:19,543
+đánh dấu những chỗ khớp trong
+trang.
+
+7
+00:00:22,180 --> 00:00:25,610
+Bấm Enter để chuyển tới kết quả
+kế tiếp. Nhờ vậy bạn không phải
+
+8
+00:00:25,610 --> 00:00:27,080
+kéo trang rồi dò từng dòng.
+
+9
+00:00:31,180 --> 00:00:34,453
+Nếu lỡ đi qua đoạn cần đọc, giữ
+Shift và bấm Enter để quay lại
+
+10
+00:00:34,453 --> 00:00:35,350
+kết quả trước đó.
+
+11
+00:00:41,180 --> 00:00:44,425
+Không có kết quả thì kiểm tra
+chính tả, hoặc thử cụm từ ngắn
+
+12
+00:00:44,425 --> 00:00:47,562
+hơn. Đừng kết luận trang không
+có thông tin chỉ vì gõ sai.
+
+13
+00:00:50,180 --> 00:00:53,440
+Tìm được đoạn cần đọc rồi, bấm
+Escape để đóng ô tìm. Mẹo đơn
+
+14
+00:00:53,440 --> 00:00:55,450
+giản này giúp đọc tài liệu nhanh
+hơn.

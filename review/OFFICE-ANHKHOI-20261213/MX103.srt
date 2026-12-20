@@ -1,0 +1,73 @@
+1
+00:00:00,180 --> 00:00:03,184
+Ba khối trên slide trông vẫn lệch
+dù đã kéo bằng tay? Hãy tách
+
+2
+00:00:03,184 --> 00:00:05,025
+việc căn hàng và chia đều
+khoảng cách.
+
+3
+00:00:06,180 --> 00:00:09,394
+Chọn khối đầu tiên, giữ Control
+rồi chọn thêm hai khối còn lại.
+
+4
+00:00:09,394 --> 00:00:11,486
+Cần chọn đúng các đối tượng
+muốn sắp xếp.
+
+5
+00:00:14,180 --> 00:00:17,609
+Với các hình khối, mở Shape
+Format, tìm Align rồi chọn Align
+
+6
+00:00:17,609 --> 00:00:19,724
+Top. Lệnh này căn thẳng các
+mép trên.
+
+7
+00:00:22,180 --> 00:00:25,380
+Tiếp theo, vẫn giữ các khối được
+chọn, vào Align và chọn
+
+8
+00:00:25,380 --> 00:00:28,466
+Distribute Horizontally để chia
+đều khoảng cách ngang.
+
+9
+00:00:31,180 --> 00:00:34,002
+Trong ví dụ này, ba khối cùng
+nằm trên một hàng và khoảng
+
+10
+00:00:34,002 --> 00:00:36,625
+cách đã bằng nhau. Không cần
+dò từng khoảng bằng mắt.
+
+11
+00:00:41,180 --> 00:00:44,323
+Nếu các khối chạy ra vị trí khác
+dự kiến, kiểm tra đang căn theo
+
+12
+00:00:44,323 --> 00:00:46,434
+đối tượng được chọn hay theo
+toàn bộ slide.
+
+13
+00:00:50,180 --> 00:00:52,807
+Nhớ ngắn gọn, chọn đủ đối
+tượng, căn hàng, rồi chia
+
+14
+00:00:52,807 --> 00:00:55,949
+khoảng cách. Đọc lại nội dung
+trước khi trình chiếu hoặc xuất
+
+15
+00:00:55,949 --> 00:00:56,155
+bản.

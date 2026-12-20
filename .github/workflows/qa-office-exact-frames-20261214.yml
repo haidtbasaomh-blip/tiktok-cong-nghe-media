@@ -1,0 +1,53 @@
+name: Exact Office MP4 visual evidence (no publication)
+on:
+  push:
+    branches: ['production/anh-khoi-red-tips-20261213']
+    paths: ['.github/workflows/qa-office-exact-frames-20261214.yml']
+permissions:
+  contents: write
+concurrency:
+  group: office-exact-frame-evidence
+  cancel-in-progress: false
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode verified exports and extract seven frames per video
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib, subprocess, json
+          out=Path('review/office-exact-frame-evidence-20261214')
+          out.mkdir(parents=True,exist_ok=True)
+          videos=[
+              ('MX101','review/OFFICE-ANHKHOI-20261214-FIX','b22b6acf3638f51b54ce7b37850175613f70932303a3fa02ca74f41423457d16'),
+              ('MX102','review/OFFICE-ANHKHOI-20261213','a49d5c5576240eaa4e8c99761ba6eb75084e916c4db367df86ad246e39262521'),
+              ('MX103','review/OFFICE-ANHKHOI-20261213','4ad5cf22093faa3bd37a71524ca1da50867ad9d589c221465b6b4228b8a5c717')]
+          records=[]
+          for vid,folder,digest in videos:
+              p=Path(folder)/(vid+'_ANHKHOI_DO.mp4')
+              assert hashlib.sha256(p.read_bytes()).hexdigest()==digest
+              subprocess.run(['ffmpeg','-v','error','-xerror','-i',str(p),'-f','null','-'],check=True)
+              probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(p)]))
+              assert 57.9<=float(probe['format']['duration'])<=58.1
+              assert any(x['codec_type']=='video' and x['width']==720 and x['height']==1280 for x in probe['streams'])
+              assert any(x['codec_type']=='audio' for x in probe['streams'])
+              stamps=[3,9,17,26,35,44,54]
+              for n,t in enumerate(stamps,1):
+                  subprocess.run(['ffmpeg','-v','error','-y','-ss',str(t),'-i',str(p),'-frames:v','1','-vf','scale=540:960','-q:v','4',str(out/f'{vid}-{n}.jpg')],check=True)
+              records.append({'id':vid,'sha256':digest,'timestamps':stamps,'decode':'PASS','human_audition':False,'approved':False})
+          (out/'evidence.json').write_text(json.dumps(records,indent=2)+'\n')
+          print('EXACT_MEDIA_FRAME_EVIDENCE_READY',len(records))
+          PY
+      - name: Persist frames only, no approval or publisher calls
+        run: |
+          test "$GITHUB_REF" = 'refs/heads/production/anh-khoi-red-tips-20261213'
+          test "$(git ls-remote origin "$GITHUB_REF" | cut -f1)" = "$GITHUB_SHA"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add review/office-exact-frame-evidence-20261214/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Save exact final Office video frames for evidence review only'
+          git push origin HEAD:"$GITHUB_REF"

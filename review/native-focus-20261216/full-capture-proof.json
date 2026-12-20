@@ -1,0 +1,78 @@
+{
+  "sourceCommit": "41fdcb4fd764e1c2cf47d1456c46eabffdab4451",
+  "run": 49694114795,
+  "captureJob": 153074939019,
+  "renderJob": 153077038005,
+  "render": "SKIPPED on review branch",
+  "artifactId": 16952231984,
+  "offlineTests": 13,
+  "result": "FULL_NATIVE_CAPTURE_PASS",
+  "capture_sha256": "6bb3b6903fc9b0e90557ab9892d554c5578c67d6fcb0d6068496a00f4ff7392f",
+  "snap_bounds": {
+    "left": [
+      -7,
+      0,
+      519,
+      727
+    ],
+    "right": [
+      505,
+      0,
+      1031,
+      727
+    ]
+  },
+  "fps": 6,
+  "videos": {
+    "TIP101": {
+      "scenes": 7,
+      "seconds": 58,
+      "frames": 337,
+      "actions_executed": [
+        0,
+        0,
+        2,
+        3,
+        2,
+        2,
+        0
+      ]
+    },
+    "TIP102": {
+      "scenes": 7,
+      "seconds": 58,
+      "frames": 337,
+      "actions_executed": [
+        0,
+        1,
+        1,
+        1,
+        2,
+        1,
+        0
+      ]
+    },
+    "TIP103": {
+      "scenes": 7,
+      "seconds": 58,
+      "frames": 317,
+      "actions_executed": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1
+      ]
+    }
+  },
+  "zip_bytes": 49185182,
+  "visualFrameReview": {
+    "TIP101": "Restored local c.html / TRANG CAN TIM",
+    "TIP102": "a.html left and b.html right with target-specific titles; verified split bounds",
+    "TIP103": "Find SAO LUU query visible with1/3 results and highlighted original sample heading"
+  },
+  "renderedMP4s": 0,
+  "publishedNew": 0
+}
