@@ -16,12 +16,12 @@ LICENSE = "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo#-usage-rights--
 LINES = (
     "Vì sao một đội ở Canada làm năm mẫu robot trên cùng một nền tảng?",
     "Ngày 22 tháng 12, AXIBO công bố dự án robot hình người của đội tại Waterloo.",
-    "Hãng cho biết họ dùng chung nền tảng để thử nhiều kiểu robot.",
-    "Cách làm đó cho phép đội phát triển tái sử dụng một phần thiết kế giữa các mẫu.",
-    "Mẫu được hãng giới thiệu trước là Junior. AXIBO mô tả máy có lớp vỏ ngoài mềm.",
-    "Thiết kế mô-đun của Junior hướng tới việc sửa chữa dễ hơn.",
-    "AXIBO dự kiến đưa Junior đến các phòng lab, nhóm chế tạo và dây chuyền của hãng năm 2027.",
-    "Đó là kế hoạch AXIBO công bố. Mốc triển khai vẫn cần theo dõi.",
+    "Cùng một nền tảng, hãng có thể thử nhiều kiểu robot.",
+    "Nhờ vậy, các mẫu có thể dùng lại một phần thiết kế.",
+    "Junior là mẫu đầu tiên. Hãng cho biết robot có lớp vỏ mềm.",
+    "Robot được thiết kế theo mô-đun để dễ sửa chữa.",
+    "Năm 2027, hãng dự kiến đưa robot tới các nhóm nghiên cứu, chế tạo và dây chuyền của mình.",
+    "Thời điểm triển khai thực tế vẫn cần theo dõi.",
 )
 
 

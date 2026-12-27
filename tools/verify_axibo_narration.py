@@ -49,7 +49,7 @@ def main():
                 "asr_transcript": heard, "word_sequence_similarity": round(ratio, 4)}
         checks.append(item)
         print("AXIBO_ASR_SCENE", json.dumps(item, ensure_ascii=False), flush=True)
-    result = {"voice_run": 52060362586, "model": "Systran/faster-whisper-small",
+    result = {"model": "Systran/faster-whisper-small",
               "language": "vi", "human_audition": False, "approved_for_buffer": False,
               "scenes": checks}
     Path("axibo-asr.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n",
