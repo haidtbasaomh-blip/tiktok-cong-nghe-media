@@ -1,0 +1,50 @@
+name: AXIBO consolidated narration verification
+on:
+  push:
+    branches: ['review/axibo-junior-voice-20261227']
+    paths: ['.github/workflows/qa-axibo-consolidated-20261227.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      OMP_NUM_THREADS: '4'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v6
+        with:
+          name: axibo-junior-narration-qa-20261227
+          path: name-reference
+          run-id: 52060362586
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v6
+        with:
+          name: axibo-targeted-retake-qa-20261227
+          path: retake
+          run-id: 52066613979
+          github-token: ${{ github.token }}
+      - name: Install independent Vietnamese speech recognition tools
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get -o Acquire::Retries=2 update
+            sudo apt-get -o Acquire::Retries=2 install --yes --no-install-recommends ffmpeg
+          fi
+          python -m pip install 'faster-whisper==1.2.1'
+          python -m pip check
+      - name: Verify all eight exact cues
+        run: python -u tools/verify_axibo_consolidated.py
+      - uses: actions/upload-artifact@v6
+        with:
+          name: axibo-final-voice-asr-qa-20261227
+          path: axibo-consolidated/
+          if-no-files-found: error
+          retention-days: 2
