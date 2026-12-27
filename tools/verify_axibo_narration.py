@@ -3,15 +3,27 @@
 import hashlib
 import json
 import re
+import subprocess
 import unicodedata
 from difflib import SequenceMatcher
 from pathlib import Path
+
+import numpy as np
 
 from render_axibo_narration import LINES
 
 
 def tokens(text):
     return re.findall(r"[^\W_]+", unicodedata.normalize("NFC", text).casefold())
+
+
+def decode_for_asr(path):
+    pcm = subprocess.check_output(
+        ["ffmpeg", "-nostdin", "-v", "error", "-xerror", "-i", str(path),
+         "-map", "0:a:0", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
+        timeout=30,
+    )
+    return np.frombuffer(pcm, dtype="<f4")
 
 
 def main():
@@ -29,7 +41,7 @@ def main():
         if (entry["scene"] != index or entry["sha256"] != digest
                 or entry["sha256_script"] != hashlib.sha256(expected.encode()).hexdigest()):
             raise ValueError(f"Voice manifest does not match scene {index}")
-        segments, _ = model.transcribe(str(path), language="vi", beam_size=5,
+        segments, _ = model.transcribe(decode_for_asr(path), language="vi", beam_size=5,
                                        condition_on_previous_text=False)
         heard = " ".join(s.text.strip() for s in segments).strip()
         ratio = SequenceMatcher(None, tokens(expected), tokens(heard), autojunk=False).ratio()
