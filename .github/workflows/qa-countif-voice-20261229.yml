@@ -1,4 +1,4 @@
-name: COUNTIF narration QA
+name: COUNTIF voice retake QA
 on:
   push:
     branches: ['review/countif-voice-20261229']
@@ -29,7 +29,7 @@ jobs:
           fi
           python -m pip install 'vieneu==3.7.1' 'faster-whisper==1.2.1' 'tokenizers==0.23.3' numpy
           python -m pip check
-      - name: Render six Vietnamese cues and save ASR evidence
+      - name: Retake four flagged cues and save ASR evidence
         env:
           PYTHONPATH: tools
         run: |
@@ -47,12 +47,12 @@ jobs:
           from verify_axibo_narration import decode_for_asr, tokens
 
           cues = (
-              (0, 8, "Bảng có năm phiếu với nhiều trạng thái. Để đếm những phiếu đã hoàn tất, dùng COUNTIF."),
+              (0, 8, "Bảng có năm phiếu với nhiều trạng thái. Để đếm những phiếu đã hoàn tất, dùng Count If."),
               (8, 18, "Vùng cần đếm là bê hai đến bê sáu. Hàng một là tiêu đề, nên bắt đầu từ hàng hai."),
-              (18, 29, "Nhập COUNTIF, vùng bê hai đến bê sáu và điều kiện Hoàn tất trong dấu ngoặc kép. Sau đó nhấn Enter."),
-              (29, 38, "Pê một không một và pê một không bốn đều mang trạng thái Hoàn tất. Công thức trả về hai."),
+              (18, 29, "Nhập Count If, vùng bê hai đến bê sáu, và điều kiện Hoàn tất, đặt trong dấu ngoặc kép. Sau đó nhấn Enter."),
+              (29, 38, "Pê một linh một và pê một linh bốn đều mang trạng thái Hoàn tất. Công thức trả về hai."),
               (38, 49, "Đổi pê một không hai từ Chờ duyệt sang Hoàn tất. Kiểm tra lại ô kết quả, số đếm tăng lên ba."),
-              (49, 58, "Bạn có thể đổi điều kiện thành Đang làm. Nếu bảng tính yêu cầu dấu chấm phẩy, thay dấu phẩy giữa hai đối số."),
+              (49, 58, "Bạn có thể đổi điều kiện thành Đang làm. Nếu bảng tính yêu cầu dấu chấm phẩy, hãy dùng dấu chấm phẩy thay cho dấu phẩy giữa hai đối số."),
           )
           voice = Vieneu(precision="int8")
           if voice.sample_rate != tts.RATE or tts.PRESET != "Anh Khôi":
@@ -71,9 +71,12 @@ jobs:
               "approved_for_publication": False,
               "segments": [],
           }
+          retake_indices = {1, 3, 4, 6}
           for index, (start, end, line) in enumerate(cues, 1):
+              if index not in retake_indices:
+                  continue
               tts.WINDOW = int((end - start - 0.43) * tts.RATE)
-              pcm, tempo = tts.fit_narration(voice.infer(line, voice=tts.PRESET, temperature=0.52))
+              pcm, tempo = tts.fit_narration(voice.infer(line, voice=tts.PRESET, temperature=0.35))
               wav_path = output / f"{index:02d}.wav"
               with wave.open(str(wav_path), "wb") as writer:
                   writer.setparams((1, 2, tts.RATE, 0, "NONE", "not compressed"))
@@ -97,7 +100,7 @@ jobs:
           PY
       - uses: actions/upload-artifact@v6
         with:
-          name: countif-anh-khoi-narration-qa
+          name: countif-anh-khoi-retake-qa
           path: countif-voice/
           if-no-files-found: error
           retention-days: 2
