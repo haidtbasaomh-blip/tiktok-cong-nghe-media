@@ -1,0 +1,103 @@
+name: COUNTIF narration QA
+on:
+  push:
+    branches: ['review/countif-voice-20261229']
+    paths: ['.github/workflows/qa-countif-voice-20261229.yml']
+permissions:
+  contents: read
+jobs:
+  narration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      OMP_NUM_THREADS: '4'
+      OPENBLAS_NUM_THREADS: '2'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      ORT_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install the same speech tools used for AXIBO
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get -o Acquire::Retries=2 update
+            sudo apt-get -o Acquire::Retries=2 install --yes --no-install-recommends ffmpeg
+          fi
+          python -m pip install 'vieneu==3.7.1' 'faster-whisper==1.2.1' 'tokenizers==0.23.3' numpy
+          python -m pip check
+      - name: Render six Vietnamese cues and save ASR evidence
+        env:
+          PYTHONPATH: tools
+        run: |
+          python -u - <<'PY'
+          import hashlib
+          import json
+          import wave
+          from difflib import SequenceMatcher
+          from pathlib import Path
+
+          from faster_whisper import WhisperModel
+          from vieneu import Vieneu
+
+          import render_axibo_narration as tts
+          from verify_axibo_narration import decode_for_asr, tokens
+
+          cues = (
+              (0, 8, "Bảng có năm phiếu với nhiều trạng thái. Để đếm những phiếu đã hoàn tất, dùng COUNTIF."),
+              (8, 18, "Vùng cần đếm là bê hai đến bê sáu. Hàng một là tiêu đề, nên bắt đầu từ hàng hai."),
+              (18, 29, "Nhập COUNTIF, vùng bê hai đến bê sáu và điều kiện Hoàn tất trong dấu ngoặc kép. Sau đó nhấn Enter."),
+              (29, 38, "Pê một không một và pê một không bốn đều mang trạng thái Hoàn tất. Công thức trả về hai."),
+              (38, 49, "Đổi pê một không hai từ Chờ duyệt sang Hoàn tất. Kiểm tra lại ô kết quả, số đếm tăng lên ba."),
+              (49, 58, "Bạn có thể đổi điều kiện thành Đang làm. Nếu bảng tính yêu cầu dấu chấm phẩy, thay dấu phẩy giữa hai đối số."),
+          )
+          voice = Vieneu(precision="int8")
+          if voice.sample_rate != tts.RATE or tts.PRESET != "Anh Khôi":
+              raise RuntimeError("Unexpected voice preset or sample rate")
+          asr_model = "Systran/faster-whisper-medium"
+          recognizer = WhisperModel(asr_model, device="cpu", compute_type="int8", cpu_threads=4)
+          output = Path("countif-voice")
+          output.mkdir()
+          proof = {
+              "picture_sha256": "4c4d265793212ecc5db66b0cadba4cdd96797f5e5e0fb8a210efe2fe3d50ec08",
+              "provider": "VieNeu-TTS-v3-Turbo",
+              "license_evidence": tts.LICENSE,
+              "preset": tts.PRESET,
+              "asr_model": asr_model,
+              "human_audition": False,
+              "approved_for_publication": False,
+              "segments": [],
+          }
+          for index, (start, end, line) in enumerate(cues, 1):
+              tts.WINDOW = int((end - start - 0.43) * tts.RATE)
+              pcm, tempo = tts.fit_narration(voice.infer(line, voice=tts.PRESET, temperature=0.52))
+              wav_path = output / f"{index:02d}.wav"
+              with wave.open(str(wav_path), "wb") as writer:
+                  writer.setparams((1, 2, tts.RATE, 0, "NONE", "not compressed"))
+                  writer.writeframes(pcm.tobytes())
+              transcript, _ = recognizer.transcribe(
+                  decode_for_asr(wav_path), language="vi", beam_size=5, condition_on_previous_text=False
+              )
+              recognized = " ".join(segment.text.strip() for segment in transcript)
+              item = {
+                  "cue": index, "start_seconds": start, "end_seconds": end,
+                  "expected_spoken": line, "recognized": recognized,
+                  "similarity": round(SequenceMatcher(None, tokens(line), tokens(recognized), autojunk=False).ratio(), 4),
+                  "duration_seconds": round(len(pcm) / tts.RATE, 3), "tempo": round(tempo, 3),
+                  "sha256": hashlib.sha256(wav_path.read_bytes()).hexdigest(),
+              }
+              proof["segments"].append(item)
+              print("CUE_ASR", json.dumps(item, ensure_ascii=False), flush=True)
+          (output / "voice-proof.json").write_text(
+              json.dumps(proof, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+          )
+          PY
+      - uses: actions/upload-artifact@v6
+        with:
+          name: countif-anh-khoi-narration-qa
+          path: countif-voice/
+          if-no-files-found: error
+          retention-days: 2
