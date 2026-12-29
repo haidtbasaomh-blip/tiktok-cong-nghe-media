@@ -1,0 +1,33 @@
+name: COUNTIF real LibreOffice Calc action QA (no publish)
+on:
+  push:
+    branches: ['review/countif-native-calc-20261229']
+    paths:
+      - '.github/workflows/qa-countif-real-calc.yml'
+      - 'tools/capture_countif_calc.py'
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Install native application and disposable graphical desktop
+        run: |
+          sudo apt-get -o Acquire::Retries=2 update
+          sudo apt-get -o Acquire::Retries=2 install --yes --no-install-recommends libreoffice-calc python3-uno xvfb xauth xdotool xclip openbox wmctrl fonts-dejavu-core ffmpeg
+      - name: Capture real native keyboard actions and verify calculated outcomes
+        run: |
+          /usr/bin/python3 -m py_compile tools/capture_countif_calc.py
+          xvfb-run -a -s '-screen 0 1280x900x24 -nolisten tcp' /usr/bin/python3 -u tools/capture_countif_calc.py
+      - name: Preserve raw footage and truthful QA evidence, including failures
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: countif-native-calc-evidence
+          path: countif-native-capture/
+          if-no-files-found: warn
+          retention-days: 2
