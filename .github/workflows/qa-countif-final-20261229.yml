@@ -1,0 +1,82 @@
+name: COUNTIF native final MP4 QA (no publication)
+on:
+  push:
+    branches: ['review/countif-voice-20261229']
+    paths: ['.github/workflows/qa-countif-final-20261229.yml']
+permissions:
+  contents: read
+jobs:
+  final_qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      OMP_NUM_THREADS: '4'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      ORT_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install independent ASR
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get -o Acquire::Retries=2 update
+            sudo apt-get -o Acquire::Retries=2 install --yes --no-install-recommends ffmpeg
+          fi
+          python -m pip install 'faster-whisper==1.2.1' 'tokenizers==0.23.3' numpy
+          python -m pip check
+      - name: Decode and transcribe exact exported MP4
+        env:
+          PYTHONPATH: tools
+        run: |
+          python -u - <<'PY'
+          import hashlib, json, subprocess, re, tempfile
+          from pathlib import Path
+          from difflib import SequenceMatcher
+          from faster_whisper import WhisperModel
+          import unicodedata
+          def tokens(text):
+              return re.findall(r"[^\W_]+",unicodedata.normalize('NFC',text).casefold())
+          folder=Path('review/COUNTIF-NATIVE-CALC-20261229')
+          p=folder/'PCGT_COUNTIF_Calc_QuayThat_AnhKhoi_V3_QA.mp4'
+          proof=json.loads((folder/'selected-voice-proof.json').read_text(encoding='utf-8'))
+          digest=hashlib.sha256(p.read_bytes()).hexdigest()
+          assert digest=='54bf46f85ea6648b844ff0e5015244594b401cc7354823c4844ece92a187f786'
+          assert proof['approved_for_publication'] is False and proof['human_audition'] is False
+          subprocess.run(['ffmpeg','-v','error','-i',str(p),'-f','null','-'],check=True)
+          probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(p)]))
+          v=next(t for t in probe['streams'] if t['codec_type']=='video')
+          a=next(t for t in probe['streams'] if t['codec_type']=='audio')
+          assert (v['width'],v['height'],v['avg_frame_rate'],v['codec_name'],a['codec_name'])==(720,1280,'30/1','h264','aac')
+          assert 31<=float(probe['format']['duration'])<=32
+          quiet=subprocess.run(['ffmpeg','-hide_banner','-i',str(p),'-af','silencedetect=noise=-45dB:d=3','-vn','-f','null','-'],capture_output=True,text=True,check=True).stderr
+          assert 'silence_start:' not in quiet,'unexpected >=3 second quiet interval'
+          model_name='Systran/faster-whisper-medium'
+          model=WhisperModel(model_name,device='cpu',compute_type='int8',cpu_threads=4)
+          results=[]
+          with tempfile.TemporaryDirectory() as td:
+              for cue in proof['segments']:
+                  q=Path(td)/f"{cue['cue']}.wav"
+                  subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-ss',str(cue['start_seconds']),'-t',str(cue['end_seconds']-cue['start_seconds']),'-i',str(p),'-vn','-ac','1','-ar','16000','-c:a','pcm_s16le',str(q)],check=True)
+                  segments,_=model.transcribe(str(q),language='vi',beam_size=5,condition_on_previous_text=False,word_timestamps=True)
+                  segs=list(segments)
+                  heard=' '.join(s.text.strip() for s in segs)
+                  item={'cue':cue['cue'],'expected':cue['expected_spoken'],'recognized':heard,
+                        'similarity':round(SequenceMatcher(None,tokens(cue['expected_spoken']),tokens(heard),autojunk=False).ratio(),4),
+                        'words':[{'word':w.word,'start':round(w.start+cue['start_seconds'],3),'end':round(w.end+cue['start_seconds'],3),'probability':round(w.probability,4)} for s in segs for w in (s.words or [])]}
+                  results.append(item)
+                  print('FINAL_MP4_ASR',json.dumps(item,ensure_ascii=False),flush=True)
+          result={'video_sha256':digest,'source_capture_sha256':proof['picture_sha256'],'decode':'PASS',
+                  'format':'720x1280 H264 AAC 30fps','quiet_gap_ge3s':False,'model':model_name,'segments':results,
+                  'human_audition':False,'final_approval':False,'approved_for_publication':False}
+          Path('final-countif-qa.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          PY
+      - uses: actions/upload-artifact@v6
+        with:
+          name: countif-exact-mp4-final-asr-qa
+          path: final-countif-qa.json
+          if-no-files-found: error
+          retention-days: 7
