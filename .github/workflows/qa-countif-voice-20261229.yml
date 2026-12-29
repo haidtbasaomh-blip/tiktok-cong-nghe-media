@@ -1,4 +1,4 @@
-name: COUNTIF voice retake QA
+name: COUNTIF native screen voice QA
 on:
   push:
     branches: ['review/countif-voice-20261229']
@@ -29,7 +29,7 @@ jobs:
           fi
           python -m pip install 'vieneu==3.7.1' 'faster-whisper==1.2.1' 'tokenizers==0.23.3' numpy
           python -m pip check
-      - name: Retake four flagged cues and save ASR evidence
+      - name: Render six native-screen cues and save ASR evidence
         env:
           PYTHONPATH: tools
         run: |
@@ -47,12 +47,12 @@ jobs:
           from verify_axibo_narration import decode_for_asr, tokens
 
           cues = (
-              (0, 8, "Bảng có năm phiếu với nhiều trạng thái. Để đếm những phiếu đã hoàn tất, dùng Count If."),
-              (8, 18, "Vùng cần đếm là bê hai đến bê sáu. Hàng một là tiêu đề, nên bắt đầu từ hàng hai."),
-              (18, 29, "Nhập Count If, vùng bê hai đến bê sáu, và điều kiện Hoàn tất, đặt trong dấu ngoặc kép. Sau đó nhấn Enter."),
-              (29, 38, "Pê một linh một và pê một linh bốn đều mang trạng thái Hoàn tất. Công thức trả về hai."),
-              (38, 49, "Đổi pê một không hai từ Chờ duyệt sang Hoàn tất. Kiểm tra lại ô kết quả, số đếm tăng lên ba."),
-              (49, 58, "Bạn có thể đổi điều kiện thành Đang làm. Nếu bảng tính yêu cầu dấu chấm phẩy, hãy dùng dấu chấm phẩy thay cho dấu phẩy giữa hai đối số."),
+              (0, 5, "Bảng có năm phiếu. Dùng hàm Count If để đếm các phiếu đã hoàn tất."),
+              (5, 10.4, "Chọn vùng trạng thái, từ ô bê hai đến ô bê sáu, bỏ hàng tiêu đề."),
+              (10.4, 17.4, "Nhập hàm Count If, vùng dữ liệu, dấu chấm phẩy, rồi chữ Hoàn tất trong ngoặc kép. Nhấn Enter."),
+              (17.4, 22.8, "Hai phiếu mang trạng thái Hoàn tất. Ô kết quả hiện số hai."),
+              (22.8, 28.5, "Đổi phiếu thứ hai sang Hoàn tất. Kết quả tự tăng lên số ba."),
+              (28.5, 36, "Thay điều kiện bằng Đang làm. Bây giờ chỉ có một phiếu thỏa mãn. Kết quả là một."),
           )
           voice = Vieneu(precision="int8")
           if voice.sample_rate != tts.RATE or tts.PRESET != "Anh Khôi":
@@ -62,8 +62,10 @@ jobs:
           output = Path("countif-voice")
           output.mkdir()
           proof = {
-              "picture_sha256": "4c4d265793212ecc5db66b0cadba4cdd96797f5e5e0fb8a210efe2fe3d50ec08",
+              "picture_sha256": "4211452672dc8797a8078194cac604268cb8db5f7e1f536cb2412d9edf205c3c",
               "provider": "VieNeu-TTS-v3-Turbo",
+              "capture": "actual LibreOffice Calc screen, run 52507003584",
+              "final_video_qa": "NOT_YET_ASSEMBLED",
               "license_evidence": tts.LICENSE,
               "preset": tts.PRESET,
               "asr_model": asr_model,
@@ -71,7 +73,7 @@ jobs:
               "approved_for_publication": False,
               "segments": [],
           }
-          retake_indices = {1, 3, 4, 6}
+          retake_indices = {1, 2, 3, 4, 5, 6}
           for index, (start, end, line) in enumerate(cues, 1):
               if index not in retake_indices:
                   continue
@@ -100,7 +102,7 @@ jobs:
           PY
       - uses: actions/upload-artifact@v6
         with:
-          name: countif-anh-khoi-retake-qa
+          name: countif-native-anh-khoi-qa
           path: countif-voice/
           if-no-files-found: error
           retention-days: 2
