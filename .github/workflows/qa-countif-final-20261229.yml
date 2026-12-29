@@ -34,6 +34,7 @@ jobs:
         run: |
           python -u - <<'PY'
           import hashlib, json, subprocess, re, tempfile
+          import numpy as np
           from pathlib import Path
           from difflib import SequenceMatcher
           from faster_whisper import WhisperModel
@@ -61,7 +62,10 @@ jobs:
               for cue in proof['segments']:
                   q=Path(td)/f"{cue['cue']}.wav"
                   subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-ss',str(cue['start_seconds']),'-t',str(cue['end_seconds']-cue['start_seconds']),'-i',str(p),'-vn','-ac','1','-ar','16000','-c:a','pcm_s16le',str(q)],check=True)
-                  segments,_=model.transcribe(str(q),language='vi',beam_size=5,condition_on_previous_text=False,word_timestamps=True)
+                  pcm=subprocess.check_output(['ffmpeg','-nostdin','-v','error','-xerror','-i',str(q),'-map','0:a:0','-ac','1','-ar','16000','-f','f32le','-'])
+                  samples=np.frombuffer(pcm,dtype='<f4')
+                  assert len(samples)>0
+                  segments,_=model.transcribe(samples,language='vi',beam_size=5,condition_on_previous_text=False,word_timestamps=True)
                   segs=list(segments)
                   heard=' '.join(s.text.strip() for s in segs)
                   item={'cue':cue['cue'],'expected':cue['expected_spoken'],'recognized':heard,
