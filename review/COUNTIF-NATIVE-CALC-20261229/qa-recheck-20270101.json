@@ -1,0 +1,101 @@
+{
+  "date_vn": "2027-01-01",
+  "video_sha256": "54bf46f85ea6648b844ff0e5015244594b401cc7354823c4844ece92a187f786",
+  "source_commit": "2ae11757f7782f848edf5c6de9f80a3d6e45bc31",
+  "capture_run": 52507003584,
+  "final_mp4_asr_run": 52528140132,
+  "final_mp4_asr": [
+    {
+      "cue": 1,
+      "expected": "Bảng có năm phiếu với nhiều trạng thái. Để đếm những phiếu đã hoàn tất, dùng Count If.",
+      "recognized": "Bảng có 5 phiếu với nhiều trạng thái để đếm những phiếu đã hoàn tất dùng Count If.",
+      "similarity": 0.9444
+    },
+    {
+      "cue": 2,
+      "expected": "Vùng cần đếm là bê hai đến bê sáu. Hàng một là tiêu đề, nên bắt đầu từ hàng hai.",
+      "recognized": "Vùng cần đếm là B2 đến B6, hàng 1 là tiêu đề nên bắt đầu từ hàng 2.",
+      "similarity": 0.7368
+    },
+    {
+      "cue": 3,
+      "expected": "Nhập hàm Count If, vùng dữ liệu, dấu chấm phẩy, rồi chữ Hoàn tất trong ngoặc kép. Nhấn Enter.",
+      "recognized": "nhập hàm Countif, vùng dữ liệu dấu chấm phẩy, rồi chữ hoàn tất trong hoặc kép, nhấn Enter.",
+      "similarity": 0.8649
+    },
+    {
+      "cue": 4,
+      "expected": "Hai phiếu mang trạng thái Hoàn tất. Ô kết quả hiện số hai.",
+      "recognized": "Hai phiếu mang trạng thái hoàn tất, ổ kết quả hiện số 2.",
+      "similarity": 0.8462
+    },
+    {
+      "cue": 5,
+      "expected": "Đổi phiếu thứ hai sang Hoàn tất. Kết quả tự tăng lên số ba.",
+      "recognized": "Đổi phiếu thứ hai sang hoàn tất, kết quả tự tăng lên số 3.",
+      "similarity": 0.9286
+    },
+    {
+      "cue": 6,
+      "expected": "Thay điều kiện bằng Đang làm. Bây giờ chỉ có một phiếu thỏa mãn. Kết quả là một.",
+      "recognized": "Thay điều kiện bằng đang làm, bây giờ chỉ có một phiếu thỏa mãn, kết quả là một.",
+      "similarity": 1
+    }
+  ],
+  "visual_review": {
+    "sample_times_seconds": [
+      0,
+      3.125,
+      6.25,
+      9.375,
+      12.5,
+      15.625,
+      18.75,
+      21.875,
+      25,
+      28.125,
+      31.25
+    ],
+    "observed": "actual LibreOffice Calc; range B2:B6 and formula bar highlighted; formula and captions legible, results 2,3,1 visible. Sparse samples do not constitute every-frame review."
+  },
+  "human_audition": false,
+  "agent_audio_perception": false,
+  "retake": {
+    "run": 53127764913,
+    "artifact": 18396138362,
+    "commit": "63e42ec09dd36f9467df8e8d5c9d09d57a8f3ef8",
+    "workflow": "success",
+    "critical_speech_qc": "FAIL",
+    "segments": [
+      {
+        "cue": 3,
+        "start_seconds": 10.4,
+        "end_seconds": 16.9,
+        "expected_spoken": "Nhập Count If như hình: dấu chấm phẩy, chữ Hoàn tất giữa hai dấu nháy kép. Nhấn Enter.",
+        "recognized": "Nhập count if như hình, dấu chấm phầy, chữ hoàn tất giữa hai dấu nhảy kép, nhấn Enter.",
+        "similarity": 0.8889,
+        "duration_seconds": 4.994,
+        "tempo": 1,
+        "sha256": "6dbadca49d2d14ae11ec095485ffb0c8afbd9ee8d4ea397b456811a99f12b412",
+        "critical_terms_present": false,
+        "recognized_number_two": null
+      },
+      {
+        "cue": 4,
+        "start_seconds": 16.9,
+        "end_seconds": 21.2,
+        "expected_spoken": "Có hai phiếu đã hoàn tất. Kết quả là số hai.",
+        "recognized": "Có hai phiếu đã hoàn tích, kết quả là số hai.",
+        "similarity": 0.9091,
+        "duration_seconds": 2.57,
+        "tempo": 1,
+        "sha256": "2c8290c2664f1b6b4f0111d8ad7707ffafe8b41fff2bf56f7f2ceab3207a8ce6",
+        "critical_terms_present": false,
+        "recognized_number_two": true
+      }
+    ]
+  },
+  "production_gate": "HOLD: exact 31.5s short candidate, production short-profile not deployed; new voice retakes fail critical term check; do not publish.",
+  "approved_for_buffer": false,
+  "approved_for_publication": false
+}
