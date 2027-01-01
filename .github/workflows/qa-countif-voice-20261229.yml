@@ -1,4 +1,4 @@
-name: COUNTIF native screen voice QA
+name: COUNTIF targeted voice QA (no publication)
 on:
   push:
     branches: ['review/countif-voice-20261229']
@@ -29,13 +29,14 @@ jobs:
           fi
           python -m pip install 'vieneu==3.7.1' 'faster-whisper==1.2.1' 'tokenizers==0.23.3' numpy
           python -m pip check
-      - name: Render six native-screen cues and save ASR evidence
+      - name: Render only two failed pronunciation cues and save ASR evidence
         env:
           PYTHONPATH: tools
         run: |
           python -u - <<'PY'
           import hashlib
           import json
+          import re
           import wave
           from difflib import SequenceMatcher
           from pathlib import Path
@@ -49,8 +50,8 @@ jobs:
           cues = (
               (0, 5, "Bảng có năm phiếu. Dùng hàm Count If để đếm các phiếu đã hoàn tất."),
               (5, 10.4, "Chọn vùng trạng thái, từ ô bê hai đến ô bê sáu, bỏ hàng tiêu đề."),
-              (10.4, 17.4, "Nhập hàm Count If, vùng dữ liệu, dấu chấm phẩy, rồi chữ Hoàn tất trong ngoặc kép. Nhấn Enter."),
-              (17.4, 22.8, "Hai phiếu mang trạng thái Hoàn tất. Ô kết quả hiện số hai."),
+              (10.4, 16.9, "Nhập Count If như hình: dấu chấm phẩy, chữ Hoàn tất giữa hai dấu nháy kép. Nhấn Enter."),
+              (16.9, 21.2, "Có hai phiếu đã hoàn tất. Kết quả là số hai."),
               (22.8, 28.5, "Đổi phiếu thứ hai sang Hoàn tất. Kết quả tự tăng lên số ba."),
               (28.5, 36, "Thay điều kiện bằng Đang làm. Bây giờ chỉ có một phiếu thỏa mãn. Kết quả là một."),
           )
@@ -73,7 +74,7 @@ jobs:
               "approved_for_publication": False,
               "segments": [],
           }
-          retake_indices = {1, 2, 3, 4, 5, 6}
+          retake_indices = {3, 4}
           for index, (start, end, line) in enumerate(cues, 1):
               if index not in retake_indices:
                   continue
@@ -94,6 +95,11 @@ jobs:
                   "duration_seconds": round(len(pcm) / tts.RATE, 3), "tempo": round(tempo, 3),
                   "sha256": hashlib.sha256(wav_path.read_bytes()).hexdigest(),
               }
+              normalized = re.sub(r"[^\w\s]", " ", recognized.casefold())
+              normalized = " ".join(normalized.split()).replace("count if", "countif")
+              critical = ("countif", "chấm phẩy", "hoàn tất", "nháy kép", "enter") if index == 3 else ("phiếu", "hoàn tất", "kết quả")
+              item["critical_terms_present"] = all(term in normalized for term in critical)
+              item["recognized_number_two"] = bool(re.search(r"\b(?:2|hai)\b", normalized)) if index == 4 else None
               proof["segments"].append(item)
               print("CUE_ASR", json.dumps(item, ensure_ascii=False), flush=True)
           (output / "voice-proof.json").write_text(
@@ -102,7 +108,7 @@ jobs:
           PY
       - uses: actions/upload-artifact@v6
         with:
-          name: countif-native-anh-khoi-qa
+          name: countif-native-anh-khoi-targeted-retake-20270101
           path: countif-voice/
           if-no-files-found: error
           retention-days: 2
