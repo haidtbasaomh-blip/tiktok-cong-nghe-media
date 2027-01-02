@@ -1,0 +1,17 @@
+[
+  {
+    "scene": 2,
+    "attempt": 1,
+    "expected": "Trước khi gửi, nhớ nhìn tên tài liệu đã đính kèm.",
+    "transcript": "Trước khi gửi, nhớ nhìn tên tài liệu đã đính kèm.",
+    "similarity": 1.0,
+    "critical_words": [
+      "tài liệu",
+      "đính kèm"
+    ],
+    "pass": true,
+    "wave_sha256": "070780b1ca4c451d9ac725da06a24d67a22592f95a07a18f9c5e2fdb41c74b04",
+    "pcm_sha256": "e70c0e44b8710d6af134ae412017712329eb48016462dc68d9c1bac53ee7ff1f",
+    "voice_seconds": 2.5346875
+  }
+]

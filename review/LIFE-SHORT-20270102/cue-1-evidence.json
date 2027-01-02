@@ -1,0 +1,32 @@
+[
+  {
+    "scene": 0,
+    "attempt": 1,
+    "expected": "Gửi thư xong, mới nhớ quên đính kèm tài liệu.",
+    "transcript": "Người thư xong mới nhớ quên đính kèm tài liệu.",
+    "similarity": 0.9,
+    "critical_words": [
+      "đính kèm",
+      "tài liệu"
+    ],
+    "pass": false,
+    "wave_sha256": "ad4fe12eb9ef8cef9bd5a75f7eb07fe4f53900bc5051154d789878f458803cfc",
+    "pcm_sha256": "71464028aef4eaebd66663220bde4c0d5f07572090ce9a4ed6b0b2133392ff2e",
+    "voice_seconds": 2.184458333333333
+  },
+  {
+    "scene": 0,
+    "attempt": 2,
+    "expected": "Gửi thư xong, mới nhớ quên đính kèm tài liệu.",
+    "transcript": "Gửi thư xong, mới nhớ quên đính kèm tài liệu.",
+    "similarity": 1.0,
+    "critical_words": [
+      "đính kèm",
+      "tài liệu"
+    ],
+    "pass": true,
+    "wave_sha256": "b48fa4781e37f77cf93cf5f5959e12ded841411823ecb5f62f83ca6750c341f0",
+    "pcm_sha256": "fe6a384ec9a4669b3c7ea6a4d0bf64781433bb711a5b23448e59049830a1a3fc",
+    "voice_seconds": 2.336708333333333
+  }
+]

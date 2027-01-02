@@ -1,0 +1,17 @@
+[
+  {
+    "scene": 1,
+    "attempt": 1,
+    "expected": "Bên kia hỏi: tài liệu đâu? Thế là phải gửi lại.",
+    "transcript": "bên kia hỏi tài liệu đâu, thế là phải gửi lại.",
+    "similarity": 1.0,
+    "critical_words": [
+      "tài liệu",
+      "gửi lại"
+    ],
+    "pass": true,
+    "wave_sha256": "95caff4b44ec87fb832be93bcdbd09a3523cc6d5c38678570c9a363cfe923c65",
+    "pcm_sha256": "9417e7e190b1ba86f24f5c3ae803730a72f7387ddc8e45cbcbfda7d582eee4bf",
+    "voice_seconds": 2.4861875
+  }
+]

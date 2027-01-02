@@ -1,0 +1,19 @@
+1
+00:00:00,120 --> 00:00:02,457
+Gửi thư xong, mới nhớ quên đính
+kèm tài liệu.
+
+2
+00:00:05,120 --> 00:00:07,606
+Bên kia hỏi: tài liệu đâu? Thế là
+phải gửi lại.
+
+3
+00:00:10,120 --> 00:00:12,655
+Trước khi gửi, nhớ nhìn tên tài liệu
+đã đính kèm.
+
+4
+00:00:15,120 --> 00:00:17,562
+Kiểm tra một lần, khỏi mất công
+gửi thêm lần nữa.

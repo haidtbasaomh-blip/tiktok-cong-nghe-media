@@ -1,0 +1,31 @@
+{
+  "sha256": "137a28384daeb836cba80641c4493e646e28f6e86d4a8a31b481d151cc27ecf5",
+  "method": "faster-whisper-medium via FFmpeg PCM, exact final bytes",
+  "human_audition": false,
+  "rows": [
+    {
+      "scene": 0,
+      "expected": "Gửi thư xong, mới nhớ quên đính kèm tài liệu.",
+      "transcript": "Gửi thư xong, mới nhớ quên đính kèm tài liệu.",
+      "similarity": 1.0
+    },
+    {
+      "scene": 1,
+      "expected": "Bên kia hỏi: tài liệu đâu? Thế là phải gửi lại.",
+      "transcript": "Bên kia hỏi, tài liệu đâu, thế là phải gửi lại.",
+      "similarity": 1.0
+    },
+    {
+      "scene": 2,
+      "expected": "Trước khi gửi, nhớ nhìn tên tài liệu đã đính kèm.",
+      "transcript": "Trước khi gửi, nhớ nhìn tên tài liệu đã đính kèm.",
+      "similarity": 1.0
+    },
+    {
+      "scene": 3,
+      "expected": "Kiểm tra một lần, khỏi mất công gửi thêm lần nữa.",
+      "transcript": "kiểm tra một lần, khỏi mất công gửi thêm lần nữa.",
+      "similarity": 1.0
+    }
+  ]
+}

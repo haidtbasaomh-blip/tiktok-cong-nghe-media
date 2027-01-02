@@ -1,0 +1,32 @@
+[
+  {
+    "scene": 3,
+    "attempt": 1,
+    "expected": "Kiểm tra một lần, khỏi mất công gửi thêm lần nữa.",
+    "transcript": "Tiểm tra một lần, khỏi mất công gửi thêm lần nữa.",
+    "similarity": 0.9091,
+    "critical_words": [
+      "kiểm tra",
+      "gửi thêm"
+    ],
+    "pass": false,
+    "wave_sha256": "f5dd7848e1dbf304ba57ca08eab1214940bd5a0b82d22447562819938efcefa3",
+    "pcm_sha256": "2c3e6db73f6377add3e5673b212349f7493d0eefab1e8cc2810ccf55d1dfc74a",
+    "voice_seconds": 2.59475
+  },
+  {
+    "scene": 3,
+    "attempt": 2,
+    "expected": "Kiểm tra một lần, khỏi mất công gửi thêm lần nữa.",
+    "transcript": "kiểm tra một lần, khỏi mất công gửi thêm lần nữa.",
+    "similarity": 1.0,
+    "critical_words": [
+      "kiểm tra",
+      "gửi thêm"
+    ],
+    "pass": true,
+    "wave_sha256": "db4bb179f6f14f0c1089132cfd6227ec1e2df8c39d07e05aae9b514d82d2b448",
+    "pcm_sha256": "cd96cbac40346f563059baa0a8f072e1420c28f67855df87dc3f20c73890f0f0",
+    "voice_seconds": 2.442270833333333
+  }
+]

@@ -1,0 +1,57 @@
+{
+  "id": "LF009",
+  "title": "Hài công sở: gửi thư quên đính kèm",
+  "caption": "Gửi thư xong mới nhớ quên tài liệu? Kiểm tra đính kèm trước khi gửi. Hư cấu, hoạt hình tự vẽ, giọng AI Anh Khôi. #CongNghe #ChuyenVui",
+  "kind": "original_fiction_comedy",
+  "duration_seconds": 20,
+  "voice_preset": "Anh Khôi",
+  "voice_sdk": "vieneu==3.7.1",
+  "voice_license_reference": "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo#-usage-rights--licensing-faq",
+  "sha256": "137a28384daeb836cba80641c4493e646e28f6e86d4a8a31b481d151cc27ecf5",
+  "original_script": true,
+  "original_vector_art": true,
+  "third_party_audio_or_video": false,
+  "caption_count": 4,
+  "pacing": [
+    {
+      "scene": 0,
+      "start": 0,
+      "duration": 5,
+      "line": "Gửi thư xong, mới nhớ quên đính kèm tài liệu.",
+      "voice_seconds": 2.336708333333333,
+      "tempo": 1.0
+    },
+    {
+      "scene": 1,
+      "start": 5,
+      "duration": 5,
+      "line": "Bên kia hỏi: tài liệu đâu? Thế là phải gửi lại.",
+      "voice_seconds": 2.4861875,
+      "tempo": 1.0
+    },
+    {
+      "scene": 2,
+      "start": 10,
+      "duration": 5,
+      "line": "Trước khi gửi, nhớ nhìn tên tài liệu đã đính kèm.",
+      "voice_seconds": 2.5346875,
+      "tempo": 1.0
+    },
+    {
+      "scene": 3,
+      "start": 15,
+      "duration": 5,
+      "line": "Kiểm tra một lần, khỏi mất công gửi thêm lần nữa.",
+      "voice_seconds": 2.442270833333333,
+      "tempo": 1.0
+    }
+  ],
+  "decode": "PASS",
+  "publication_status": "RENDERED_NEEDS_INDEPENDENT_AUTOMATED_QA",
+  "human_audition": false,
+  "agent_audition": false,
+  "approved_for_publication": false,
+  "approved_for_buffer": false,
+  "art_provenance": "New first-party vector compose panel, envelope, reply bubble, attachment card and checklist; original fictional script; no people or imported media",
+  "source_renderer_commit": "b1f310b246515a229297336bd2bdc4253eb2570a"
+}

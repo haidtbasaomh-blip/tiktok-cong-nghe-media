@@ -1,0 +1,96 @@
+{
+  "all_cues_pass": true,
+  "attempts": [
+    {
+      "scene": 0,
+      "attempt": 1,
+      "expected": "Gửi thư xong, mới nhớ quên đính kèm tài liệu.",
+      "transcript": "Người thư xong mới nhớ quên đính kèm tài liệu.",
+      "similarity": 0.9,
+      "critical_words": [
+        "đính kèm",
+        "tài liệu"
+      ],
+      "pass": false,
+      "wave_sha256": "ad4fe12eb9ef8cef9bd5a75f7eb07fe4f53900bc5051154d789878f458803cfc",
+      "pcm_sha256": "71464028aef4eaebd66663220bde4c0d5f07572090ce9a4ed6b0b2133392ff2e",
+      "voice_seconds": 2.184458333333333
+    },
+    {
+      "scene": 0,
+      "attempt": 2,
+      "expected": "Gửi thư xong, mới nhớ quên đính kèm tài liệu.",
+      "transcript": "Gửi thư xong, mới nhớ quên đính kèm tài liệu.",
+      "similarity": 1.0,
+      "critical_words": [
+        "đính kèm",
+        "tài liệu"
+      ],
+      "pass": true,
+      "wave_sha256": "b48fa4781e37f77cf93cf5f5959e12ded841411823ecb5f62f83ca6750c341f0",
+      "pcm_sha256": "fe6a384ec9a4669b3c7ea6a4d0bf64781433bb711a5b23448e59049830a1a3fc",
+      "voice_seconds": 2.336708333333333
+    },
+    {
+      "scene": 1,
+      "attempt": 1,
+      "expected": "Bên kia hỏi: tài liệu đâu? Thế là phải gửi lại.",
+      "transcript": "bên kia hỏi tài liệu đâu, thế là phải gửi lại.",
+      "similarity": 1.0,
+      "critical_words": [
+        "tài liệu",
+        "gửi lại"
+      ],
+      "pass": true,
+      "wave_sha256": "95caff4b44ec87fb832be93bcdbd09a3523cc6d5c38678570c9a363cfe923c65",
+      "pcm_sha256": "9417e7e190b1ba86f24f5c3ae803730a72f7387ddc8e45cbcbfda7d582eee4bf",
+      "voice_seconds": 2.4861875
+    },
+    {
+      "scene": 2,
+      "attempt": 1,
+      "expected": "Trước khi gửi, nhớ nhìn tên tài liệu đã đính kèm.",
+      "transcript": "Trước khi gửi, nhớ nhìn tên tài liệu đã đính kèm.",
+      "similarity": 1.0,
+      "critical_words": [
+        "tài liệu",
+        "đính kèm"
+      ],
+      "pass": true,
+      "wave_sha256": "070780b1ca4c451d9ac725da06a24d67a22592f95a07a18f9c5e2fdb41c74b04",
+      "pcm_sha256": "e70c0e44b8710d6af134ae412017712329eb48016462dc68d9c1bac53ee7ff1f",
+      "voice_seconds": 2.5346875
+    },
+    {
+      "scene": 3,
+      "attempt": 1,
+      "expected": "Kiểm tra một lần, khỏi mất công gửi thêm lần nữa.",
+      "transcript": "Tiểm tra một lần, khỏi mất công gửi thêm lần nữa.",
+      "similarity": 0.9091,
+      "critical_words": [
+        "kiểm tra",
+        "gửi thêm"
+      ],
+      "pass": false,
+      "wave_sha256": "f5dd7848e1dbf304ba57ca08eab1214940bd5a0b82d22447562819938efcefa3",
+      "pcm_sha256": "2c3e6db73f6377add3e5673b212349f7493d0eefab1e8cc2810ccf55d1dfc74a",
+      "voice_seconds": 2.59475
+    },
+    {
+      "scene": 3,
+      "attempt": 2,
+      "expected": "Kiểm tra một lần, khỏi mất công gửi thêm lần nữa.",
+      "transcript": "kiểm tra một lần, khỏi mất công gửi thêm lần nữa.",
+      "similarity": 1.0,
+      "critical_words": [
+        "kiểm tra",
+        "gửi thêm"
+      ],
+      "pass": true,
+      "wave_sha256": "db4bb179f6f14f0c1089132cfd6227ec1e2df8c39d07e05aae9b514d82d2b448",
+      "pcm_sha256": "cd96cbac40346f563059baa0a8f072e1420c28f67855df87dc3f20c73890f0f0",
+      "voice_seconds": 2.442270833333333
+    }
+  ],
+  "method": "before-render cue AAC PCM ASR, preserve passed original waveform; no human audition"
+}
