@@ -1,0 +1,219 @@
+{
+  "sdk": "vieneu==3.7.1",
+  "license_reference": "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo#-usage-rights--licensing-faq",
+  "scope": "official bundled preset voices only, commercial synthetic audio permitted; no cloning",
+  "method": "full source waveform, independent PCM ASR; no human audition; review only",
+  "summary": {
+    "Anh Khôi": {
+      "samples_pass": 2,
+      "total": 4
+    },
+    "Ngọc Huyền": {
+      "samples_pass": 1,
+      "total": 4
+    },
+    "Mạnh Dũng": {
+      "samples_pass": 3,
+      "total": 4
+    },
+    "Mai Anh": {
+      "samples_pass": 2,
+      "total": 4
+    }
+  },
+  "rows": [
+    {
+      "voice": "Anh Khôi",
+      "sample": 1,
+      "expected": "Trước khi gửi, nhớ kiểm tra tài liệu.",
+      "transcript": "Trước khi gửi, nhớ kiểm tra tài liệu.",
+      "similarity": 1.0,
+      "sha256": "26805857be5abeb5aedf8a95595d2266aedb099d4ba0207573ea68a91ba5516e",
+      "seconds": 1.92,
+      "file": "voice-1-1.wav",
+      "status": "ASR_PASS",
+      "human_audition": false
+    },
+    {
+      "voice": "Anh Khôi",
+      "sample": 2,
+      "expected": "Chuột không dây chưa bật công tắc.",
+      "transcript": "chuột không dây chiếu bật công tác.",
+      "similarity": 0.7143,
+      "sha256": "6beb1a59ecaf5df9d0c5b8ac101673b5019f1fcc3b7ece469d7902a781b2a330",
+      "seconds": 1.6,
+      "file": "voice-1-2.wav",
+      "status": "ASR_HOLD",
+      "human_audition": false
+    },
+    {
+      "voice": "Anh Khôi",
+      "sample": 3,
+      "expected": "Chữ trên trang này bỗng to quá.",
+      "transcript": "Chữ trên trang này bỗng to quá.",
+      "similarity": 1.0,
+      "sha256": "e3c3a06ff844d74dba3136c2b91f7d2cd94f251c6e72dddb4789c7899c37b0fa",
+      "seconds": 1.68,
+      "file": "voice-1-3.wav",
+      "status": "ASR_PASS",
+      "human_audition": false
+    },
+    {
+      "voice": "Anh Khôi",
+      "sample": 4,
+      "expected": "Ngày và giờ phải được kiểm tra.",
+      "transcript": "Ngay và giờ phải được kiểm tra.",
+      "similarity": 0.8571,
+      "sha256": "4c535159650045525a1edce6fd719a16e91ff7474b8401a02fe343ecf3e6f3f5",
+      "seconds": 1.6,
+      "file": "voice-1-4.wav",
+      "status": "ASR_HOLD",
+      "human_audition": false
+    },
+    {
+      "voice": "Ngọc Huyền",
+      "sample": 1,
+      "expected": "Trước khi gửi, nhớ kiểm tra tài liệu.",
+      "transcript": "Trước khi gửi, nhớ kiểm tra tài liệu.",
+      "similarity": 1.0,
+      "sha256": "ab8cb43dfbd92fbfb856838b3f97efe1e91fe380109be769a8be167e1f35a485",
+      "seconds": 2.16,
+      "file": "voice-2-1.wav",
+      "status": "ASR_PASS",
+      "human_audition": false
+    },
+    {
+      "voice": "Ngọc Huyền",
+      "sample": 2,
+      "expected": "Chuột không dây chưa bật công tắc.",
+      "transcript": "Chùa không dây chưa bật công tác.",
+      "similarity": 0.7143,
+      "sha256": "4bc8e5725e728ca51956af665ec90a70bb6eed5502a55fa746cc4d744b1a368d",
+      "seconds": 1.76,
+      "file": "voice-2-2.wav",
+      "status": "ASR_HOLD",
+      "human_audition": false
+    },
+    {
+      "voice": "Ngọc Huyền",
+      "sample": 3,
+      "expected": "Chữ trên trang này bỗng to quá.",
+      "transcript": "Chứ trên trang này bỗng to quá!",
+      "similarity": 0.8571,
+      "sha256": "ddb0f46933addd03b39a1c06cac996597914b09c8d9ddb26fa24352d84b71074",
+      "seconds": 1.84,
+      "file": "voice-2-3.wav",
+      "status": "ASR_HOLD",
+      "human_audition": false
+    },
+    {
+      "voice": "Ngọc Huyền",
+      "sample": 4,
+      "expected": "Ngày và giờ phải được kiểm tra.",
+      "transcript": "Ngay vào giờ phải được kiểm tra.",
+      "similarity": 0.7143,
+      "sha256": "192095063664402db884fe2d66b53da9ec57fb73e01227e79ea0b2c91b446340",
+      "seconds": 1.76,
+      "file": "voice-2-4.wav",
+      "status": "ASR_HOLD",
+      "human_audition": false
+    },
+    {
+      "voice": "Mạnh Dũng",
+      "sample": 1,
+      "expected": "Trước khi gửi, nhớ kiểm tra tài liệu.",
+      "transcript": "Trước khi gửi, nhớ kiểm tra tài liệu.",
+      "similarity": 1.0,
+      "sha256": "f4c9900aee89b736c3d1b8df86f0f8e961f6738ce2c228528f64b60d21a79f47",
+      "seconds": 1.84,
+      "file": "voice-3-1.wav",
+      "status": "ASR_PASS",
+      "human_audition": false
+    },
+    {
+      "voice": "Mạnh Dũng",
+      "sample": 2,
+      "expected": "Chuột không dây chưa bật công tắc.",
+      "transcript": "Chuột không dây chưa bật công tắc",
+      "similarity": 1.0,
+      "sha256": "ea7295a8584cf6b854a1d1693c9f4da3de9f40cca6db4effd1a343bba43317f9",
+      "seconds": 1.6,
+      "file": "voice-3-2.wav",
+      "status": "ASR_PASS",
+      "human_audition": false
+    },
+    {
+      "voice": "Mạnh Dũng",
+      "sample": 3,
+      "expected": "Chữ trên trang này bỗng to quá.",
+      "transcript": "Chữ trên trang này bỗng to quá.",
+      "similarity": 1.0,
+      "sha256": "66a54b9e93b055488308fefbf2207860e66b5ce021027d1e1c05ac7ddcdf7c48",
+      "seconds": 1.76,
+      "file": "voice-3-3.wav",
+      "status": "ASR_PASS",
+      "human_audition": false
+    },
+    {
+      "voice": "Mạnh Dũng",
+      "sample": 4,
+      "expected": "Ngày và giờ phải được kiểm tra.",
+      "transcript": "ngay và giờ phải được kiểm tra.",
+      "similarity": 0.8571,
+      "sha256": "cc7c64accf6413bbdf62a8d6cf80a1c929e16e2b2e8d90f1822a321cdad34004",
+      "seconds": 1.68,
+      "file": "voice-3-4.wav",
+      "status": "ASR_HOLD",
+      "human_audition": false
+    },
+    {
+      "voice": "Mai Anh",
+      "sample": 1,
+      "expected": "Trước khi gửi, nhớ kiểm tra tài liệu.",
+      "transcript": "Trước khi gửi nhớ kiểm tra tài liệu.",
+      "similarity": 1.0,
+      "sha256": "389168d1279726dd8b6aba2932ef81e7eedc19bb640a616f759ddc4d1607c288",
+      "seconds": 2.0,
+      "file": "voice-4-1.wav",
+      "status": "ASR_PASS",
+      "human_audition": false
+    },
+    {
+      "voice": "Mai Anh",
+      "sample": 2,
+      "expected": "Chuột không dây chưa bật công tắc.",
+      "transcript": "Chuột không dây chưa bật công tác.",
+      "similarity": 0.8571,
+      "sha256": "fde2019ce947f5f07dc06a82dadc450af14db449ab55851f27e2f2c649f3b2d1",
+      "seconds": 1.76,
+      "file": "voice-4-2.wav",
+      "status": "ASR_HOLD",
+      "human_audition": false
+    },
+    {
+      "voice": "Mai Anh",
+      "sample": 3,
+      "expected": "Chữ trên trang này bỗng to quá.",
+      "transcript": "Chứ trên trăng này bỗng to quá!",
+      "similarity": 0.7143,
+      "sha256": "1443f5897f1e906da2ce4a4fdd6f1bfcffa87e76606bcd9a23d4ba630a44a014",
+      "seconds": 2.0,
+      "file": "voice-4-3.wav",
+      "status": "ASR_HOLD",
+      "human_audition": false
+    },
+    {
+      "voice": "Mai Anh",
+      "sample": 4,
+      "expected": "Ngày và giờ phải được kiểm tra.",
+      "transcript": "ngày và giờ phải được kiểm tra.",
+      "similarity": 1.0,
+      "sha256": "54bbb020b9a539596e31e9d29b0e679d581aa5119c534f7fe9997226c5e292c9",
+      "seconds": 1.84,
+      "file": "voice-4-4.wav",
+      "status": "ASR_PASS",
+      "human_audition": false
+    }
+  ],
+  "authorized_for_publication": false
+}
