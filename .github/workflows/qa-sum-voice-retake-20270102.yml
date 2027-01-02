@@ -1,0 +1,85 @@
+name: Native Calc SUM narration targeted retake (no publish)
+on:
+  push:
+    branches: ['review/calc-sum-average-20270102']
+    paths: ['.github/workflows/qa-sum-voice-retake-20270102.yml']
+permissions:
+  contents: read
+jobs:
+  narration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      OMP_NUM_THREADS: '4'
+      OPENBLAS_NUM_THREADS: '2'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      ORT_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install existing speech and ASR tools
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get -o Acquire::Retries=2 update
+            sudo apt-get -o Acquire::Retries=2 install --yes --no-install-recommends ffmpeg
+          fi
+          python -m pip install 'vieneu==3.7.1' 'faster-whisper==1.2.1' 'tokenizers==0.23.3' numpy
+          python -m pip check
+      - name: One bounded retry for cues 2 and 7
+        env:
+          PYTHONPATH: tools
+        run: |
+          python -u - <<'PY'
+          import hashlib, json, wave
+          from difflib import SequenceMatcher
+          from pathlib import Path
+          from faster_whisper import WhisperModel
+          from vieneu import Vieneu
+          import render_axibo_narration as tts
+          from verify_axibo_narration import decode_for_asr, tokens
+          cues = (
+              ("01_fixture", "Bạn có một bảng giá gồm năm mặt hàng, muốn biết tổng tiền và giá trung bình? Hãy làm trực tiếp trên bảng tính."),
+              ("02_select_range", "Chọn cột số tiền trong bảng, từ dòng thứ hai đến dòng thứ sáu. Bỏ dòng tên cột."),
+              ("03_sum", "Tại ô kết quả đầu tiên, nhập công thức tính tổng như trên màn hình rồi nhấn Enter. Tổng là năm trăm nghìn đồng."),
+              ("04_average", "Tiếp theo, nhập công thức tính trung bình cho cùng vùng dữ liệu. Kết quả là một trăm nghìn đồng mỗi mặt hàng."),
+              ("05_count", "Muốn biết có bao nhiêu giá trị dạng số, nhập công thức đếm ở dòng thứ ba. Kết quả hiện ra là năm."),
+              ("06_edit", "Bây giờ sửa giá của mặt hàng cuối cùng, từ năm mươi nghìn thành một trăm năm mươi nghìn đồng. Nhấn Enter để lưu."),
+              ("07_recalculated", "Tổng mới là sáu trăm nghìn, trung bình một trăm hai mươi nghìn. Số mặt hàng vẫn là năm. Các kết quả tự cập nhật."),
+          )
+          voice=Vieneu(precision="int8")
+          assert voice.sample_rate == tts.RATE and tts.PRESET == "Anh Khôi"
+          recognizer=WhisperModel("Systran/faster-whisper-medium",device="cpu",compute_type="int8",cpu_threads=4)
+          out=Path("sum-average-voice-retake"); out.mkdir()
+          proof={"provider":"VieNeu-TTS-v3-Turbo","preset":tts.PRESET,"license_evidence":tts.LICENSE,
+                 "model":"Systran/faster-whisper-medium","human_audition":False,"approved_for_publication":False,
+                 "final_video_qa":"NOT_ASSEMBLED","planned_duration_seconds":56,"segments":[]}
+          for i,(stage,line) in enumerate(cues,1):
+              if i not in (2,7): continue
+              tts.WINDOW=int(7.57*tts.RATE)
+              pcm,tempo=tts.fit_narration(voice.infer(line,voice=tts.PRESET,temperature=0.35))
+              p=out/f"{i:02d}.wav"
+              with wave.open(str(p),"wb") as w:
+                  w.setparams((1,2,tts.RATE,0,"NONE","not compressed"))
+                  w.writeframes(pcm.tobytes())
+              segments,_=recognizer.transcribe(decode_for_asr(p),language="vi",beam_size=5,condition_on_previous_text=False)
+              heard=" ".join(s.text.strip() for s in segments)
+              item={"cue":i,"stage":stage,"start_seconds":(i-1)*8,"end_seconds":i*8,
+                    "expected_spoken":line,"recognized":heard,
+                    "similarity":round(SequenceMatcher(None,tokens(line),tokens(heard),autojunk=False).ratio(),4),
+                    "duration_seconds":round(len(pcm)/tts.RATE,3),"tempo":round(tempo,3),
+                    "sha256":hashlib.sha256(p.read_bytes()).hexdigest()}
+              proof["segments"].append(item)
+              print("CUE_ASR",json.dumps(item,ensure_ascii=False),flush=True)
+              (out/"voice-proof.json").write_text(json.dumps(proof,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          PY
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: sum-average-anh-khoi-voice-retake
+          path: sum-average-voice-retake/
+          if-no-files-found: warn
+          retention-days: 3
