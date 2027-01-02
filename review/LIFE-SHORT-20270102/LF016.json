@@ -1,0 +1,52 @@
+{
+  "id": "LF016",
+  "title": "Chuyện vui: máy sắp hết pin khi làm việc",
+  "caption": "Máy sắp hết pin? Lưu tài liệu đang làm và kiểm tra bộ sạc phù hợp. Hư cấu, hoạt hình tự vẽ, giọng AI Anh Khôi. #CongNghe #DoiSong",
+  "kind": "original_fiction_comedy",
+  "duration_seconds": 18,
+  "voice_preset": "Anh Khôi",
+  "voice_sdk": "vieneu==3.7.1",
+  "voice_license_reference": "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo#-usage-rights--licensing-faq",
+  "sha256": "424711aacef56487e11be302d8a2f6680bee75bac089808df1a4f9bd0b2ada9a",
+  "original_script": true,
+  "original_vector_art": true,
+  "third_party_audio_or_video": false,
+  "caption_count": 3,
+  "pacing": [
+    {
+      "scene": 0,
+      "start": 0,
+      "duration": 6,
+      "line": "Đang làm việc thì máy tính hiện thông báo sắp hết pin.",
+      "voice_seconds": 3.0579791666666667,
+      "tempo": 1.0
+    },
+    {
+      "scene": 1,
+      "start": 6,
+      "duration": 6,
+      "line": "Trước tiên, nhớ lưu lại tài liệu đang làm trên máy tính.",
+      "voice_seconds": 3.3299375,
+      "tempo": 1.0
+    },
+    {
+      "scene": 2,
+      "start": 12,
+      "duration": 6,
+      "line": "Khi cần sạc, hãy kiểm tra bộ sạc phù hợp với máy.",
+      "voice_seconds": 3.2592708333333333,
+      "tempo": 1.0
+    }
+  ],
+  "decode": "PASS",
+  "publication_status": "RENDERED_NEEDS_INDEPENDENT_AUTOMATED_QA",
+  "human_audition": false,
+  "agent_audition": false,
+  "approved_for_publication": false,
+  "approved_for_buffer": false,
+  "art_provenance": "New first-party device and object vector artwork and fictional script; no people or imported media",
+  "base_renderer_commit": "44f3372f37f47d07b85d4e52430a6cbe5beb04dc",
+  "source_sample_rate": 48000,
+  "voice_atempo": 0.86,
+  "renderer_sha256": "a1bdc2aa18210631ad7b5557e8f17f617b0e5e704daf2e5866b6caa22a4fbb80"
+}

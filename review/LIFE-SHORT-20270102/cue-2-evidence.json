@@ -1,0 +1,17 @@
+[
+  {
+    "scene": 1,
+    "attempt": 1,
+    "expected": "Trước tiên, nhớ lưu lại tài liệu đang làm trên máy tính.",
+    "transcript": "Trước tiên, nhớ lưu lại tài liệu đang làm trên máy tính.",
+    "similarity": 1.0,
+    "critical_words": [
+      "lưu",
+      "tài liệu"
+    ],
+    "pass": true,
+    "wave_sha256": "1540e63c37e766b989061b075fddfa9f419929e82403c77b691322417a44de6b",
+    "pcm_sha256": "75155a7dbbf76fefa47ee21d68809980dd7c1d2279ed184faf04f599a029c99f",
+    "voice_seconds": 3.3299375
+  }
+]

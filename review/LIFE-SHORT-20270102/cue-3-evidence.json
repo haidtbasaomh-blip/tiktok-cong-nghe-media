@@ -1,0 +1,32 @@
+[
+  {
+    "scene": 2,
+    "attempt": 1,
+    "expected": "Khi cần sạc, hãy kiểm tra bộ sạc phù hợp với máy.",
+    "transcript": "Ký cần sạc. Hãy kiểm tra bộ sạp phù hợp với máy.",
+    "similarity": 0.8333,
+    "critical_words": [
+      "bộ sạc",
+      "phù hợp"
+    ],
+    "pass": false,
+    "wave_sha256": "3365553049e390854633a3f7d5321786314da89b72749ed2e56dab9860b9f0e2",
+    "pcm_sha256": "3c02b9675179df40386e7e9779ef742b03698ddbb7adc02a3c48511286cee506",
+    "voice_seconds": 3.240270833333333
+  },
+  {
+    "scene": 2,
+    "attempt": 2,
+    "expected": "Khi cần sạc, hãy kiểm tra bộ sạc phù hợp với máy.",
+    "transcript": "Khi cần sạc, hãy kiểm tra bộ sạc phù hợp với máy.",
+    "similarity": 1.0,
+    "critical_words": [
+      "bộ sạc",
+      "phù hợp"
+    ],
+    "pass": true,
+    "wave_sha256": "61ecb25e369519a1a548ae1e5f875e4090a2006b3fd5601018cac2240b871da6",
+    "pcm_sha256": "5dfffacfd1b9aa14a6528c937123467e9855c62aec6eb073f2b26d776b2f76fd",
+    "voice_seconds": 3.2592708333333333
+  }
+]

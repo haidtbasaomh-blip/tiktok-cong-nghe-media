@@ -1,0 +1,14 @@
+1
+00:00:00,120 --> 00:00:03,178
+Đang làm việc thì máy tính hiện
+thông báo sắp hết pin.
+
+2
+00:00:06,120 --> 00:00:09,450
+Trước tiên, nhớ lưu lại tài liệu
+đang làm trên máy tính.
+
+3
+00:00:12,120 --> 00:00:15,379
+Khi cần sạc, hãy kiểm tra bộ sạc
+phù hợp với máy.

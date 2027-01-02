@@ -1,0 +1,81 @@
+{
+  "all_cues_pass": true,
+  "attempts": [
+    {
+      "scene": 0,
+      "attempt": 1,
+      "expected": "Đang làm việc thì máy tính hiện thông báo sắp hết pin.",
+      "transcript": "đang làm việc khi máy tính hiện thông báo sắp hết pin.",
+      "similarity": 0.9167,
+      "critical_words": [
+        "máy tính",
+        "hết pin"
+      ],
+      "pass": false,
+      "wave_sha256": "1121df55b2459a83493e86b237c3713b7746235346356924385da5930d895afe",
+      "pcm_sha256": "63853143f9a4dc3d2840c1def1b630594ca9100e8f5f44bc494f9b391b0b596c",
+      "voice_seconds": 3.147
+    },
+    {
+      "scene": 0,
+      "attempt": 2,
+      "expected": "Đang làm việc thì máy tính hiện thông báo sắp hết pin.",
+      "transcript": "Đang làm việc thì máy tính hiện thông báo sắp hết pin.",
+      "similarity": 1.0,
+      "critical_words": [
+        "máy tính",
+        "hết pin"
+      ],
+      "pass": true,
+      "wave_sha256": "57b5fb8ae5c795bc93120e59ab64fac806741aeeaa2cc2b43a32c569fc32269f",
+      "pcm_sha256": "b03e37db51e536ecd935183b98ffc1b18c47ee46b441b0983a4b2f2bac66f937",
+      "voice_seconds": 3.0579791666666667
+    },
+    {
+      "scene": 1,
+      "attempt": 1,
+      "expected": "Trước tiên, nhớ lưu lại tài liệu đang làm trên máy tính.",
+      "transcript": "Trước tiên, nhớ lưu lại tài liệu đang làm trên máy tính.",
+      "similarity": 1.0,
+      "critical_words": [
+        "lưu",
+        "tài liệu"
+      ],
+      "pass": true,
+      "wave_sha256": "1540e63c37e766b989061b075fddfa9f419929e82403c77b691322417a44de6b",
+      "pcm_sha256": "75155a7dbbf76fefa47ee21d68809980dd7c1d2279ed184faf04f599a029c99f",
+      "voice_seconds": 3.3299375
+    },
+    {
+      "scene": 2,
+      "attempt": 1,
+      "expected": "Khi cần sạc, hãy kiểm tra bộ sạc phù hợp với máy.",
+      "transcript": "Ký cần sạc. Hãy kiểm tra bộ sạp phù hợp với máy.",
+      "similarity": 0.8333,
+      "critical_words": [
+        "bộ sạc",
+        "phù hợp"
+      ],
+      "pass": false,
+      "wave_sha256": "3365553049e390854633a3f7d5321786314da89b72749ed2e56dab9860b9f0e2",
+      "pcm_sha256": "3c02b9675179df40386e7e9779ef742b03698ddbb7adc02a3c48511286cee506",
+      "voice_seconds": 3.240270833333333
+    },
+    {
+      "scene": 2,
+      "attempt": 2,
+      "expected": "Khi cần sạc, hãy kiểm tra bộ sạc phù hợp với máy.",
+      "transcript": "Khi cần sạc, hãy kiểm tra bộ sạc phù hợp với máy.",
+      "similarity": 1.0,
+      "critical_words": [
+        "bộ sạc",
+        "phù hợp"
+      ],
+      "pass": true,
+      "wave_sha256": "61ecb25e369519a1a548ae1e5f875e4090a2006b3fd5601018cac2240b871da6",
+      "pcm_sha256": "5dfffacfd1b9aa14a6528c937123467e9855c62aec6eb073f2b26d776b2f76fd",
+      "voice_seconds": 3.2592708333333333
+    }
+  ],
+  "method": "before-render cue AAC PCM ASR, preserve passed original waveform; no human audition"
+}

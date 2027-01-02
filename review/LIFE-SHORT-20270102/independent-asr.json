@@ -1,0 +1,25 @@
+{
+  "sha256": "424711aacef56487e11be302d8a2f6680bee75bac089808df1a4f9bd0b2ada9a",
+  "method": "faster-whisper-medium via FFmpeg PCM, exact final bytes",
+  "human_audition": false,
+  "rows": [
+    {
+      "scene": 0,
+      "expected": "Đang làm việc thì máy tính hiện thông báo sắp hết pin.",
+      "transcript": "Đang làm việc thì máy tính hiện thông báo sắp hết pin.",
+      "similarity": 1.0
+    },
+    {
+      "scene": 1,
+      "expected": "Trước tiên, nhớ lưu lại tài liệu đang làm trên máy tính.",
+      "transcript": "Trước tiên, nhớ lưu lại tài liệu đang làm trên máy tính.",
+      "similarity": 1.0
+    },
+    {
+      "scene": 2,
+      "expected": "Khi cần sạc, hãy kiểm tra bộ sạc phù hợp với máy.",
+      "transcript": "Khi cần sạc, hãy kiểm tra bộ sạc phù hợp với máy.",
+      "similarity": 1.0
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "scene": 0,
+    "attempt": 1,
+    "expected": "Đang làm việc thì máy tính hiện thông báo sắp hết pin.",
+    "transcript": "đang làm việc khi máy tính hiện thông báo sắp hết pin.",
+    "similarity": 0.9167,
+    "critical_words": [
+      "máy tính",
+      "hết pin"
+    ],
+    "pass": false,
+    "wave_sha256": "1121df55b2459a83493e86b237c3713b7746235346356924385da5930d895afe",
+    "pcm_sha256": "63853143f9a4dc3d2840c1def1b630594ca9100e8f5f44bc494f9b391b0b596c",
+    "voice_seconds": 3.147
+  },
+  {
+    "scene": 0,
+    "attempt": 2,
+    "expected": "Đang làm việc thì máy tính hiện thông báo sắp hết pin.",
+    "transcript": "Đang làm việc thì máy tính hiện thông báo sắp hết pin.",
+    "similarity": 1.0,
+    "critical_words": [
+      "máy tính",
+      "hết pin"
+    ],
+    "pass": true,
+    "wave_sha256": "57b5fb8ae5c795bc93120e59ab64fac806741aeeaa2cc2b43a32c569fc32269f",
+    "pcm_sha256": "b03e37db51e536ecd935183b98ffc1b18c47ee46b441b0983a4b2f2bac66f937",
+    "voice_seconds": 3.0579791666666667
+  }
+]
