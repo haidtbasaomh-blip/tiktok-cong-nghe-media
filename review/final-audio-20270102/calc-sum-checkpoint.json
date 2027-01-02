@@ -1,0 +1,73 @@
+{
+  "status": "HOLD_PRONUNCIATION_CHECKPOINT",
+  "video_sha256": "fd4d565e9920c52a0107e8882b8e7b78966db0ee1bad7c7d669176855756beb2",
+  "video_library_id": "libfile_51669ed4051481919e9d77b3e37f4689",
+  "decoded_pcm_sha256": "5e4f6eb586f0d95b25604ff8ca32c1a3432a8e47749704f23ea0d07026f482c9",
+  "source_capture_run": 53226493757,
+  "one_voice_retake_run": 53226887574,
+  "asr": {
+    "run": 53232942410,
+    "job": 164850019871,
+    "cues": [
+      {
+        "start": 0,
+        "end": 8.4,
+        "expected": "Bạn có một bảng giá gồm năm mặt hàng, muốn biết tổng tiền và giá trung bình? Hãy làm trực tiếp trên bảng tính.",
+        "cue": 1,
+        "recognized": "Bạn có một bảng giá gồm 5 mặt hàng, muốn biết tổng tiền và giá trung bình, hãy làm trực tiếp trên bảng tính.",
+        "similarity": 1
+      },
+      {
+        "start": 8.4,
+        "end": 15.233333333333333,
+        "expected": "Chọn cột số tiền trong bảng, từ dòng thứ hai đến dòng thứ sáu. Bỏ dòng tên cột.",
+        "cue": 2,
+        "recognized": "Chọn cuộc số tiền trong bảng, từ dòng thứ hai đến dòng thứ sáu, bỏ dòng tên cột.",
+        "similarity": 0.9444
+      },
+      {
+        "start": 15.233333333333333,
+        "end": 23.6,
+        "expected": "Tại ô kết quả đầu tiên, nhập công thức tính tổng như trên màn hình rồi nhấn Enter. Tổng là năm trăm nghìn đồng.",
+        "cue": 3,
+        "recognized": "Tại ô kết quả đầu tiên, nhập công thức tính tổng như trên màn hình rồi nhấn Enter, tổng là 500.000 đồng.",
+        "similarity": 0.9565
+      },
+      {
+        "start": 23.6,
+        "end": 31.533333333333335,
+        "expected": "Tiếp theo, nhập công thức tính trung bình cho cùng vùng dữ liệu. Kết quả là một trăm nghìn đồng mỗi mặt hàng.",
+        "cue": 4,
+        "recognized": "Tiếp theo, nhập công thức tính trung bình cho cùng vùng dữ liệu. Kết quả là 100.000 đồng mỗi mặt hàng.",
+        "similarity": 0.9545
+      },
+      {
+        "start": 31.533333333333335,
+        "end": 39.6,
+        "expected": "Muốn biết có bao nhiêu giá trị dạng số, nhập công thức đếm ở dòng thứ ba. Kết quả hiện ra là năm.",
+        "cue": 5,
+        "recognized": "muốn biết có bao nhiêu giá trị dạng số nhập công thức đếm ở dòng thứ 3, kết quả hiện ra là 5.",
+        "similarity": 0.9565
+      },
+      {
+        "start": 39.6,
+        "end": 47.766666666666666,
+        "expected": "Bây giờ sửa giá của mặt hàng cuối cùng, từ năm mươi nghìn thành một trăm năm mươi nghìn đồng. Nhấn Enter để lưu.",
+        "cue": 6,
+        "recognized": "Bây giờ, sửa giá của mặt hàng cuối cùng từ 50.000 thành 150.000 đồng. Nhấn Enter để lưu.",
+        "similarity": 0.9
+      },
+      {
+        "start": 47.766666666666666,
+        "end": 56,
+        "expected": "Tổng mới là sáu trăm nghìn, trung bình một trăm hai mươi nghìn. Số mặt hàng vẫn là năm. Các kết quả tự cập nhật.",
+        "cue": 7,
+        "recognized": "Tổng mới là 600 nghìn, trung bình 120 nghìn, số mặt hàng vẫn là 5. Các kết quả tự cập nhật.",
+        "similarity": 1
+      }
+    ]
+  },
+  "assessment": "6 of 7 cues reproduce intended meaning after number/ordinal formatting comparison; cue 2 still ASR cột -> cuộc. This does not establish actual audible mispronunciation, but QA cannot pass without an actual audition or validated correction. One retake already used; no further retake this turn.",
+  "approved_for_publication": false,
+  "human_audition": false
+}
