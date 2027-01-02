@@ -1,0 +1,39 @@
+name: Exact final render audio QA (review only)
+on:
+  push:
+    branches: ['review/final-audio-20270102']
+    paths: ['.github/workflows/qa-final-audio-20270102.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        item: [figure-v9, calc-sum]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      OMP_NUM_THREADS: '4'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get -o Acquire::Retries=2 update
+            sudo apt-get -o Acquire::Retries=2 install --yes --no-install-recommends ffmpeg
+          fi
+          python -m pip install 'faster-whisper==1.2.1' 'tokenizers==0.23.3'
+      - run: python -u review/final-audio-20270102/verify.py ${{ matrix.item }}
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: final-audio-${{ matrix.item }}
+          path: final-audio-report/
+          if-no-files-found: warn
+          retention-days: 3

@@ -1,0 +1,166 @@
+{
+  "status": "READ_ONLY_QA_NOT_APPROVAL",
+  "final_media_not_uploaded": "Exact audio extracted losslessly and decoded PCM SHA compared locally against final MP4.",
+  "items": {
+    "figure-v9": {
+      "video_sha256": "2397ddbe063833162b3ad2baaedc637409dc887854cc7644a36b01b8a02973f9",
+      "audio_sha256": "153a783cebc1026cbd2b95639a024797aebe77165357645bced120549dc8f8e1",
+      "pcm_sha256": "9dc868231f01258c53b9799b6b8eb39cde061424919278135f39576025f4ee2a",
+      "model": "Systran/faster-whisper-small",
+      "source": "https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale",
+      "prior_source_video_sha256": "2f640582beae80347525739291306bd15ade18020310c60cae94d75d5ae8eb3b",
+      "prior_source_asr": {
+        "input": "exact AAC of final MP4",
+        "model": "Systran/faster-whisper-small",
+        "cues": [
+          {
+            "scene": 1,
+            "expected": "Bốn trăm robot cùng tập một việc.",
+            "transcript": "400 robots cùng tập một việc.",
+            "similarity": 1,
+            "critical_missing": []
+          },
+          {
+            "scene": 2,
+            "expected": "Tất cả làm việc tại cùng một nơi.",
+            "transcript": "Tất cả làm việc tại cùng một nơi.",
+            "similarity": 1,
+            "critical_missing": []
+          },
+          {
+            "scene": 3,
+            "expected": "Theo Figure, khoảng năm phút một lần, đội robot gửi dữ liệu về một nơi.",
+            "transcript": "Theo figure, khoảng 5 phút một lần, đội robot gửi dữ liệu về một nơi.",
+            "similarity": 1,
+            "critical_missing": []
+          },
+          {
+            "scene": 4,
+            "expected": "Họ lưu cả lần làm đúng và lần làm sai.",
+            "transcript": "họ lưu cả lần làm đúng và lần làm sai.",
+            "similarity": 1,
+            "critical_missing": []
+          },
+          {
+            "scene": 5,
+            "expected": "Từ kết quả đó, họ tìm cách làm tốt hơn.",
+            "transcript": "Từ kết quả đó, họ tìm cách làm tốt hơn.",
+            "similarity": 1,
+            "critical_missing": []
+          },
+          {
+            "scene": 6,
+            "expected": "Đội robot nhận hướng dẫn mới.",
+            "transcript": "Đội robot nhận hướng dẫn mới.",
+            "similarity": 1,
+            "critical_missing": []
+          },
+          {
+            "scene": 7,
+            "expected": "Mỗi nhóm có một cách làm riêng.",
+            "transcript": "Mỗi nhóm có một cách làm riêng.",
+            "similarity": 1,
+            "critical_missing": []
+          },
+          {
+            "scene": 8,
+            "expected": "Hãng chưa công bố kết quả tại nhà.",
+            "transcript": "Hãng chưa công bố kết quả tại nhà.",
+            "similarity": 1,
+            "critical_missing": []
+          }
+        ],
+        "normalization": "Numbers 400, 22/12 in voiced word forms when present, 5 phút; robot versus English plural robots after 400 in scene 1."
+      },
+      "license": "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo#-usage-rights--licensing-faq",
+      "visual_review": "Eight midpoints 1.5, 5.5, 10, 14.5, 18.5, 22.5, 26.5, 30.5s reviewed; original diagrams labelled; exact next release needs complete QA.",
+      "cues": [
+        {
+          "start": 0,
+          "end": 3.5,
+          "expected": "Bốn trăm robot cùng tập một việc."
+        },
+        {
+          "start": 3.5,
+          "end": 7.5,
+          "expected": "Tất cả làm việc tại cùng một nơi."
+        },
+        {
+          "start": 7.5,
+          "end": 12.5,
+          "expected": "Theo Figure, khoảng năm phút một lần, đội robot gửi dữ liệu về một nơi."
+        },
+        {
+          "start": 12.5,
+          "end": 16.5,
+          "expected": "Họ lưu cả lần làm đúng và lần làm sai."
+        },
+        {
+          "start": 16.5,
+          "end": 20.5,
+          "expected": "Từ kết quả đó, họ tìm cách làm tốt hơn."
+        },
+        {
+          "start": 20.5,
+          "end": 24.5,
+          "expected": "Đội robot nhận hướng dẫn mới."
+        },
+        {
+          "start": 24.5,
+          "end": 28.5,
+          "expected": "Mỗi nhóm có một cách làm riêng."
+        },
+        {
+          "start": 28.5,
+          "end": 32.5,
+          "expected": "Hãng chưa công bố kết quả tại nhà."
+        }
+      ]
+    },
+    "calc-sum": {
+      "video_sha256": "fd4d565e9920c52a0107e8882b8e7b78966db0ee1bad7c7d669176855756beb2",
+      "audio_sha256": "6ea2cff70594f95da1464be472c193596ecc9b594bbaf64f90698ac7080dc9c8",
+      "pcm_sha256": "5e4f6eb586f0d95b25604ff8ca32c1a3432a8e47749704f23ea0d07026f482c9",
+      "model": "Systran/faster-whisper-medium",
+      "license": "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo#-usage-rights--licensing-faq",
+      "source_video_sha256": "b60921636d471be8ee2c112e2015ae87a3adbc68d86d94e66cf65d587db6bbdd",
+      "cues": [
+        {
+          "start": 0,
+          "end": 8.4,
+          "expected": "Bạn có một bảng giá gồm năm mặt hàng, muốn biết tổng tiền và giá trung bình? Hãy làm trực tiếp trên bảng tính."
+        },
+        {
+          "start": 8.4,
+          "end": 15.233333333333333,
+          "expected": "Chọn cột số tiền trong bảng, từ dòng thứ hai đến dòng thứ sáu. Bỏ dòng tên cột."
+        },
+        {
+          "start": 15.233333333333333,
+          "end": 23.6,
+          "expected": "Tại ô kết quả đầu tiên, nhập công thức tính tổng như trên màn hình rồi nhấn Enter. Tổng là năm trăm nghìn đồng."
+        },
+        {
+          "start": 23.6,
+          "end": 31.533333333333335,
+          "expected": "Tiếp theo, nhập công thức tính trung bình cho cùng vùng dữ liệu. Kết quả là một trăm nghìn đồng mỗi mặt hàng."
+        },
+        {
+          "start": 31.533333333333335,
+          "end": 39.6,
+          "expected": "Muốn biết có bao nhiêu giá trị dạng số, nhập công thức đếm ở dòng thứ ba. Kết quả hiện ra là năm."
+        },
+        {
+          "start": 39.6,
+          "end": 47.766666666666666,
+          "expected": "Bây giờ sửa giá của mặt hàng cuối cùng, từ năm mươi nghìn thành một trăm năm mươi nghìn đồng. Nhấn Enter để lưu."
+        },
+        {
+          "start": 47.766666666666666,
+          "end": 56,
+          "expected": "Tổng mới là sáu trăm nghìn, trung bình một trăm hai mươi nghìn. Số mặt hàng vẫn là năm. Các kết quả tự cập nhật."
+        }
+      ]
+    }
+  }
+}
