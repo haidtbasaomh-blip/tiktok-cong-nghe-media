@@ -2,6 +2,7 @@ import hashlib,json,re,sys,subprocess,tempfile,unicodedata
 from pathlib import Path
 from difflib import SequenceMatcher
 from faster_whisper import WhisperModel
+import numpy as np
 ROOT=Path("review/final-audio-20270102")
 item=sys.argv[1]; m=json.loads((ROOT/"manifest.json").read_text())[ "items" ][item]
 p=ROOT/(item+".m4a")
@@ -23,7 +24,10 @@ with tempfile.TemporaryDirectory() as d:
  for i,c in enumerate(m["cues"],1):
     w=Path(d)/f"{i}.wav"
     subprocess.run(["ffmpeg","-v","error","-y","-ss",str(c["start"]),"-i",str(p),"-t",str(c["end"]-c["start"]),"-ar","16000","-ac","1",str(w)],check=True)
-    seg,_=model.transcribe(str(w),language="vi",beam_size=5,condition_on_previous_text=False,vad_filter=False)
+    decoded=subprocess.check_output(["ffmpeg","-v","error","-i",str(w),"-ar","16000","-ac","1","-f","f32le","-"])
+    wave=np.frombuffer(decoded,dtype="<f4").copy()
+    assert wave.size>0 and np.isfinite(wave).all(),"ASR_ARRAY_INVALID"
+    seg,_=model.transcribe(wave,language="vi",beam_size=5,condition_on_previous_text=False,vad_filter=False)
     heard=" ".join(s.text.strip() for s in seg)
     r={**c,"cue":i,"recognized":heard,"similarity":round(SequenceMatcher(None,words(c["expected"]),words(heard),autojunk=False).ratio(),4)}
     report["cues"].append(r);print("FINAL_CUE_ASR",json.dumps(r,ensure_ascii=False),flush=True)
