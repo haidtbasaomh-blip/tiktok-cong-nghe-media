@@ -8,10 +8,10 @@ W,H,FPS,RATE=720,1280,30,48000
 VID="LF007"
 DURATION=20
 SCENES=[
- (5,"HAI BẢN HAY HAI MƯƠI?","Lan cần hai bản báo cáo, nhưng lại nhập nhầm hai mươi bản."),
- (5,"MÁY IN ĐANG CHẠY!","Vừa thấy giấy ra liên tục, Lan vội mở hàng đợi máy in."),
- (5,"DỪNG LỆNH IN NHẦM","Lan hủy lệnh in nhầm. May quá, không phải in cả chồng giấy!"),
- (5,"NHỚ KIỂM TRA SỐ BẢN","Từ hôm đó, Lan luôn nhìn số bản trước khi bấm in.")
+ (5,"HAI BẢN HAY HAI MƯƠI?","Cần in hai bản báo cáo, nhưng lại chọn nhầm hai mươi bản."),
+ (5,"MÁY IN ĐANG CHẠY!","Giấy ra liên tục. Phải mở danh sách lệnh in ngay!"),
+ (5,"DỪNG LỆNH IN NHẦM","Hủy lệnh in nhầm. May quá, đã dừng kịp lúc!"),
+ (5,"NHỚ KIỂM TRA SỐ BẢN","Lần sau, nhìn kỹ số bản trước khi bấm in nhé.")
 ]
 assert sum(x[0] for x in SCENES)==DURATION
 INK="#213149"; RED="#E44A44"; TEAL="#176E76"; SKIN="#F2BD96"
