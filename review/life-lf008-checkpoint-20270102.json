@@ -1,0 +1,18 @@
+{
+  "id": "LF008",
+  "status": "HOLD_AFTER_ONE_RETAKE",
+  "first_run": 53258178188,
+  "retake_run": 53258453480,
+  "final_sha256": "8c353e30f4bf66c41f015884ad094cd3b07fe73602a54202cbfc0f6788b6ed63",
+  "decode": "PASS",
+  "captions": "PASS",
+  "asr_scene_scores": [
+    0.9231,
+    0.8333,
+    1,
+    1
+  ],
+  "blocker": "LF008_ASR_HOLD; retake fixed cue 3 and 4 but cue 2 regressed Huy mở từng bản -> khi mở tương bản; number equivalence not enough. No second retake.",
+  "approved_for_publication": false,
+  "recommendation": "For new candidates validate independently each synthesized cue before final render, preserve exact passed WAVs across targeted retakes; re-ASR exact MP4. Do not regenerate passed cues."
+}
