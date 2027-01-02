@@ -10,8 +10,8 @@ DURATION=20
 SCENES=[
  (5,"BẢN CUỐI NÀO MỚI ĐÚNG?","Huy lưu ba bản báo cáo, bản nào cũng đặt tên bản cuối."),
  (5,"ĐẾN LÚC PHẢI GỬI","Huy mở từng bản mà vẫn không biết đâu là bản mới."),
- (5,"ĐẶT TÊN CÓ PHIÊN BẢN","Bạn nhắc: thêm ngày và số phiên bản ngay trong tên tệp."),
- (5,"BẢN MỚI NHÌN LÀ BIẾT","Từ đó Huy biết bản nào cần gửi, không còn nhầm nữa!")
+ (5,"ĐẶT TÊN CÓ PHIÊN BẢN","Khi đặt tên, nhớ ghi ngày và số phiên bản."),
+ (5,"BẢN MỚI NHÌN LÀ BIẾT","Bây giờ Huy biết bản nào cần gửi, không còn nhầm nữa!")
 ]
 assert sum(x[0] for x in SCENES)==DURATION
 INK="#213149"; RED="#E44A44"; TEAL="#176E76"; SKIN="#F2BD96"
