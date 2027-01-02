@@ -1,0 +1,19 @@
+{
+  "date_vn": "2027-01-02",
+  "excluded": {
+    "id": "LF006",
+    "reason": "SEMANTIC_DUPLICATE_OF_LF004",
+    "prior_sent_buffer_id": "6b243f5692cfc3eb97a65a31",
+    "prior_permalink": "https://www.tiktok.com/@pcgiatot.vn/video/7720365319734316308",
+    "audit_run": 53256732408,
+    "render_run": 53257923609,
+    "approved_for_publication": false
+  },
+  "candidate": {
+    "id": "LF007",
+    "topic": "Fictional print settings: two copies versus twenty",
+    "status": "RENDER_AND_QA_ONLY",
+    "prior_topic_review": "Checked CN001-CN015 and 18 out-of-legacy published titles; no matching print-count topic, one blank legacy-external title remains unknown. Fresh full Buffer dedupe required before any release.",
+    "approved_for_publication": false
+  }
+}
