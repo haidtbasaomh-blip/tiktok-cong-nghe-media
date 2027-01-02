@@ -1,0 +1,25 @@
+{
+  "sha256": "1e5d5c523cdd6b128f818d5e22dcc2855f4fd431626e3e85393a0f462d632067",
+  "method": "faster-whisper-medium via FFmpeg PCM, exact final bytes",
+  "human_audition": false,
+  "rows": [
+    {
+      "scene": 0,
+      "expected": "Trong cuộc họp, mọi người thấy hình ảnh của bạn quá tối.",
+      "transcript": "Trong cuộc họp, mọi người thấy hình ảnh của bạn quá tối.",
+      "similarity": 1.0
+    },
+    {
+      "scene": 1,
+      "expected": "Thử đổi vị trí để ánh sáng chiếu từ phía trước.",
+      "transcript": "Thử đổi vị trí để ánh sáng chiếu từ phía trước.",
+      "similarity": 1.0
+    },
+    {
+      "scene": 2,
+      "expected": "Xem lại hình ảnh trước khi tham gia cuộc họp.",
+      "transcript": "xem lại hình ảnh trước khi tham gia cuộc họp.",
+      "similarity": 1.0
+    }
+  ]
+}

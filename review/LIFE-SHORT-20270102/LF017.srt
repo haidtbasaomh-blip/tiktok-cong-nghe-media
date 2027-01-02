@@ -1,0 +1,14 @@
+1
+00:00:00,120 --> 00:00:03,546
+Trong cuộc họp, mọi người thấy
+hình ảnh của bạn quá tối.
+
+2
+00:00:06,120 --> 00:00:09,089
+Thử đổi vị trí để ánh sáng chiếu từ
+phía trước.
+
+3
+00:00:12,120 --> 00:00:14,807
+Xem lại hình ảnh trước khi tham
+gia cuộc họp.

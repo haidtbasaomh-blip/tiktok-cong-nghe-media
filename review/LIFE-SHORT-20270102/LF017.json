@@ -1,0 +1,52 @@
+{
+  "id": "LF017",
+  "title": "Chuyện vui: hình ảnh quá tối khi họp trực tuyến",
+  "caption": "Hình ảnh họp trực tuyến quá tối? Đổi hướng ánh sáng, kiểm tra hình trước khi vào họp. Hư cấu, tự vẽ, giọng AI Anh Khôi. #CongNghe",
+  "kind": "original_fiction_comedy",
+  "duration_seconds": 18,
+  "voice_preset": "Anh Khôi",
+  "voice_sdk": "vieneu==3.7.1",
+  "voice_license_reference": "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo#-usage-rights--licensing-faq",
+  "sha256": "1e5d5c523cdd6b128f818d5e22dcc2855f4fd431626e3e85393a0f462d632067",
+  "original_script": true,
+  "original_vector_art": true,
+  "third_party_audio_or_video": false,
+  "caption_count": 3,
+  "pacing": [
+    {
+      "scene": 0,
+      "start": 0,
+      "duration": 6,
+      "line": "Trong cuộc họp, mọi người thấy hình ảnh của bạn quá tối.",
+      "voice_seconds": 3.4260208333333333,
+      "tempo": 1.0
+    },
+    {
+      "scene": 1,
+      "start": 6,
+      "duration": 6,
+      "line": "Thử đổi vị trí để ánh sáng chiếu từ phía trước.",
+      "voice_seconds": 2.9690208333333334,
+      "tempo": 1.0
+    },
+    {
+      "scene": 2,
+      "start": 12,
+      "duration": 6,
+      "line": "Xem lại hình ảnh trước khi tham gia cuộc họp.",
+      "voice_seconds": 2.686916666666667,
+      "tempo": 1.0
+    }
+  ],
+  "decode": "PASS",
+  "publication_status": "RENDERED_NEEDS_INDEPENDENT_AUTOMATED_QA",
+  "human_audition": false,
+  "agent_audition": false,
+  "approved_for_publication": false,
+  "approved_for_buffer": false,
+  "art_provenance": "New first-party device and object vector artwork and fictional script; no imported media; generic self-drawn shapes",
+  "base_renderer_commit": "f77cd5e2f514683740158e400d21f0eca42d3d2a",
+  "source_sample_rate": 48000,
+  "voice_atempo": 0.86,
+  "renderer_sha256": "80574779e45a09cf102f57a182c810a0c0197f652fa8ecb41c72b294751924da"
+}

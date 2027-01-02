@@ -1,0 +1,17 @@
+[
+  {
+    "scene": 2,
+    "attempt": 1,
+    "expected": "Xem lại hình ảnh trước khi tham gia cuộc họp.",
+    "transcript": "xem lại hình ảnh trước khi tham gia cuộc họp.",
+    "similarity": 1.0,
+    "critical_words": [
+      "hình ảnh",
+      "cuộc họp"
+    ],
+    "pass": true,
+    "wave_sha256": "c14b76b77dca2c44b846c4b1b898720abdafa0fe4c280cdeaacd2a55e7759abc",
+    "pcm_sha256": "0e76976682fe78a207220980b19d09be9df8860692f255a77fde1853718c8841",
+    "voice_seconds": 2.686916666666667
+  }
+]

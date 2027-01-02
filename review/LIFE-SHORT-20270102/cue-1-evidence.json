@@ -1,0 +1,32 @@
+[
+  {
+    "scene": 0,
+    "attempt": 1,
+    "expected": "Trong cuộc họp, mọi người thấy hình ảnh của bạn quá tối.",
+    "transcript": "Trong cuộc họp, mọi người thấy hình ảnh của bạn quáp tối.",
+    "similarity": 0.9167,
+    "critical_words": [
+      "cuộc họp",
+      "quá tối"
+    ],
+    "pass": false,
+    "wave_sha256": "cebff5e4131fd2f920155b9bf86befabe35b85c972f5e6948d732c0bd17d4b1d",
+    "pcm_sha256": "4b58bd93aa469305fccf80ef684ac312086d65140f67b505a13b318dfa621a7f",
+    "voice_seconds": 3.1475
+  },
+  {
+    "scene": 0,
+    "attempt": 2,
+    "expected": "Trong cuộc họp, mọi người thấy hình ảnh của bạn quá tối.",
+    "transcript": "Trong cuộc họp, mọi người thấy hình ảnh của bạn quá tối.",
+    "similarity": 1.0,
+    "critical_words": [
+      "cuộc họp",
+      "quá tối"
+    ],
+    "pass": true,
+    "wave_sha256": "774c8e98dc82a113353d1d7bebd90d41ed054fadaa140aad1e187d0c2f886518",
+    "pcm_sha256": "b394b76e5d441afa210e649dfe44ca266b201474c00a8c52ce0155ecd65fd2ee",
+    "voice_seconds": 3.4260208333333333
+  }
+]

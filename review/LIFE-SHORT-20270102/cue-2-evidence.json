@@ -1,0 +1,17 @@
+[
+  {
+    "scene": 1,
+    "attempt": 1,
+    "expected": "Thử đổi vị trí để ánh sáng chiếu từ phía trước.",
+    "transcript": "Thử đổi vị trí để ánh sáng chiếu từ phía trước.",
+    "similarity": 1.0,
+    "critical_words": [
+      "ánh sáng",
+      "phía trước"
+    ],
+    "pass": true,
+    "wave_sha256": "357cdd888219132d2f843d887750eeb31fa0b27b39b7e140b08a853d31b47380",
+    "pcm_sha256": "adf592336320c5aea896718c44b3198eed8cf243ae75d4254a6c80d22993a695",
+    "voice_seconds": 2.9690208333333334
+  }
+]
