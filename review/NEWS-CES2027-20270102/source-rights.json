@@ -1,0 +1,25 @@
+{
+  "date_vn": "2027-01-02",
+  "status": "HOLD_NO_FOOTAGE_YET",
+  "publish": false,
+  "topic": "CES 2027 - triển lãm công nghệ sắp diễn ra",
+  "facts": [
+    {
+      "claim": "CES diễn ra 6–9/1/2027 tại Las Vegas",
+      "source": "https://www.ces.tech/attend/registration-notification"
+    },
+    {
+      "claim": "Media Days 4–5/1, Tech Trends to Watch 4/1",
+      "source": "https://www.ces.tech/media-guides/media-opportunities/"
+    }
+  ],
+  "rights": {
+    "official_broll": "https://www.ces.tech/media-guides/media-opportunities/",
+    "evidence": "The official page states broadcast-quality video for TV and online coverage; CES 2027 assets will be available during the show.",
+    "historical_photos": "https://www.ces.tech/media-guides/media-photos/",
+    "attribution": "Consumer Technology Association (CTA)",
+    "restrictions": "Existing photos explicitly from CES 2026. Do not depict them as 2027. Check terms for each actual clip, commercial/social use scope, audio rights and any third-party material before acquisition and release. No downloaded assets in this manifest."
+  },
+  "planned_original_script": "Đầu năm 2027, triển lãm CES sắp mở cửa tại Las Vegas, từ ngày 6 đến 9 tháng một. Các sự kiện dành cho báo chí diễn ra trước đó, ngày 4 và 5. Kênh PC Giá Tốt sẽ tập trung vào những công nghệ có ứng dụng thực tế, kiểm chứng thông tin từ ban tổ chức và nhà sản xuất.",
+  "next": "Check media b-roll availability during event; retain per-asset attribution/rights, explicit temporal labels; render only when verified; do not alter published workflow."
+}
