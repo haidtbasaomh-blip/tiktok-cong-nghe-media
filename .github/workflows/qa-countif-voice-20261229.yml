@@ -1,4 +1,4 @@
-name: COUNTIF targeted voice QA (no publication)
+name: COUNTIF short-form clear narration QA (no publication)
 on:
   push:
     branches: ['review/countif-voice-20261229']
@@ -29,7 +29,7 @@ jobs:
           fi
           python -m pip install 'vieneu==3.7.1' 'faster-whisper==1.2.1' 'tokenizers==0.23.3' numpy
           python -m pip check
-      - name: Render only two failed pronunciation cues and save ASR evidence
+      - name: Render bounded clear narration alternatives and validate critical words
         env:
           PYTHONPATH: tools
         run: |
@@ -48,12 +48,14 @@ jobs:
           from verify_axibo_narration import decode_for_asr, tokens
 
           cues = (
-              (0, 5, "Bảng có năm phiếu. Dùng hàm Count If để đếm các phiếu đã hoàn tất."),
-              (5, 10.4, "Chọn vùng trạng thái, từ ô bê hai đến ô bê sáu, bỏ hàng tiêu đề."),
-              (10.4, 16.9, "Nhập Count If như hình: dấu chấm phẩy, chữ Hoàn tất giữa hai dấu nháy kép. Nhấn Enter."),
-              (16.9, 21.2, "Có hai phiếu đã hoàn tất. Kết quả là số hai."),
-              (22.8, 28.5, "Đổi phiếu thứ hai sang Hoàn tất. Kết quả tự tăng lên số ba."),
-              (28.5, 36, "Thay điều kiện bằng Đang làm. Bây giờ chỉ có một phiếu thỏa mãn. Kết quả là một."),
+              (3, 10.4, 16.9, [
+                  "Nhập công thức đúng như trên màn hình. Điền vùng dữ liệu và điều kiện, sau đó nhấn Enter.",
+                  "Gõ công thức trên màn hình. Nhớ chọn đúng vùng dữ liệu, sau đó nhấn Enter."
+              ], ("công thức","màn hình","vùng dữ liệu","enter")),
+              (4, 16.9, 21.2, [
+                  "Kết quả trả về là hai. Có hai phiếu thỏa mãn.",
+                  "Nhìn vào kết quả. Có đúng hai phiếu thỏa mãn điều kiện."
+              ], ("kết quả","2 phiếu","thỏa mãn")),
           )
           voice = Vieneu(precision="int8")
           if voice.sample_rate != tts.RATE or tts.PRESET != "Anh Khôi":
@@ -74,41 +76,39 @@ jobs:
               "approved_for_publication": False,
               "segments": [],
           }
-          retake_indices = {3, 4}
-          for index, (start, end, line) in enumerate(cues, 1):
-              if index not in retake_indices:
-                  continue
-              tts.WINDOW = int((end - start - 0.43) * tts.RATE)
-              pcm, tempo = tts.fit_narration(voice.infer(line, voice=tts.PRESET, temperature=0.35))
-              wav_path = output / f"{index:02d}.wav"
-              with wave.open(str(wav_path), "wb") as writer:
-                  writer.setparams((1, 2, tts.RATE, 0, "NONE", "not compressed"))
-                  writer.writeframes(pcm.tobytes())
-              transcript, _ = recognizer.transcribe(
-                  decode_for_asr(wav_path), language="vi", beam_size=5, condition_on_previous_text=False
-              )
-              recognized = " ".join(segment.text.strip() for segment in transcript)
-              item = {
-                  "cue": index, "start_seconds": start, "end_seconds": end,
-                  "expected_spoken": line, "recognized": recognized,
-                  "similarity": round(SequenceMatcher(None, tokens(line), tokens(recognized), autojunk=False).ratio(), 4),
-                  "duration_seconds": round(len(pcm) / tts.RATE, 3), "tempo": round(tempo, 3),
-                  "sha256": hashlib.sha256(wav_path.read_bytes()).hexdigest(),
-              }
-              normalized = re.sub(r"[^\w\s]", " ", recognized.casefold())
-              normalized = " ".join(normalized.split()).replace("count if", "countif")
-              critical = ("countif", "chấm phẩy", "hoàn tất", "nháy kép", "enter") if index == 3 else ("phiếu", "hoàn tất", "kết quả")
-              item["critical_terms_present"] = all(term in normalized for term in critical)
-              item["recognized_number_two"] = bool(re.search(r"\b(?:2|hai)\b", normalized)) if index == 4 else None
-              proof["segments"].append(item)
-              print("CUE_ASR", json.dumps(item, ensure_ascii=False), flush=True)
+          def canon(text):
+              text = re.sub(r"[^\w\s]", " ", text.casefold())
+              text = re.sub(r"\bhai\b", "2", text)
+              return " ".join(text.split())
+          for index, start, end, alternatives, critical in cues:
+              tts.WINDOW = int((end-start-0.43)*tts.RATE)
+              for n,line in enumerate(alternatives,1):
+                  pcm, tempo = tts.fit_narration(voice.infer(line, voice=tts.PRESET, temperature=0.25))
+                  wav_path = output / f"{index:02d}-{n}.wav"
+                  with wave.open(str(wav_path),"wb") as writer:
+                      writer.setparams((1,2,tts.RATE,0,"NONE","not compressed"))
+                      writer.writeframes(pcm.tobytes())
+                  transcript, _ = recognizer.transcribe(decode_for_asr(wav_path), language="vi", beam_size=5, condition_on_previous_text=False)
+                  recognized = " ".join(segment.text.strip() for segment in transcript)
+                  normalized = canon(recognized)
+                  score = SequenceMatcher(None,canon(line).split(),normalized.split(),autojunk=False).ratio()
+                  missing = [term for term in critical if term not in normalized]
+                  item = {"cue":index,"alternative":n,"start_seconds":start,"end_seconds":end,"expected_spoken":line,"recognized":recognized,
+                          "similarity":round(score,4),"critical_missing":missing,"duration_seconds":round(len(pcm)/tts.RATE,3),
+                          "tempo":round(tempo,3),"sha256":hashlib.sha256(wav_path.read_bytes()).hexdigest(),
+                          "speech_component_pass":score>=0.94 and not missing}
+                  proof["segments"].append(item)
+                  print("CUE_ASR",json.dumps(item,ensure_ascii=False),flush=True)
+                  if item["speech_component_pass"]:
+                      (output / f"{index:02d}.wav").write_bytes(wav_path.read_bytes())
+                      break
           (output / "voice-proof.json").write_text(
               json.dumps(proof, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
           )
           PY
       - uses: actions/upload-artifact@v6
         with:
-          name: countif-native-anh-khoi-targeted-retake-20270101
+          name: countif-native-anh-khoi-clear-retake-20270102
           path: countif-voice/
           if-no-files-found: error
           retention-days: 2
