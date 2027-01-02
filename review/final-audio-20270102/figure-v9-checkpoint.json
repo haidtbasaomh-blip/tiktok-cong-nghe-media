@@ -1,0 +1,120 @@
+{
+  "status": "TECHNICAL_AND_FACTUAL_QA_PASS_HOLD_FINAL_APPROVAL",
+  "checked_at_vn": "2027-01-02T09:02:00+07:00",
+  "video_library_id": "libfile_5fd5dc13a9148191ad39534767c9ae0b",
+  "video_sha256": "2397ddbe063833162b3ad2baaedc637409dc887854cc7644a36b01b8a02973f9",
+  "decoded_pcm_sha256": "9dc868231f01258c53b9799b6b8eb39cde061424919278135f39576025f4ee2a",
+  "duration_seconds": 32.5,
+  "format": "720x1280 h264/aac 24fps",
+  "decode": "PASS",
+  "audio_metrics": {
+    "mean_dbfs": -21.9,
+    "peak_dbfs": -2.4,
+    "silence_ge_3s_at_minus45_dbfs": 0,
+    "near_static_region_ge_3s": 0
+  },
+  "facts_source": "https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale",
+  "facts_checked": "22 December 2026 The Loop research facility, 400 robots, experience shared every five minutes, successes/failures, models fine-tuned and updated, controlled groups. Final sentence about at-home results must be contextualized as The Loop program, not a general statement about all Figure research; Figure reported separate Helix 2.5 home tests 2026-09-17.",
+  "other_source": "https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization",
+  "visual_review_sampled": {
+    "times_seconds": [
+      1.5,
+      5.5,
+      10,
+      14.5,
+      18.5,
+      22.5,
+      26.5,
+      30.5
+    ],
+    "status": "PASS_SAMPLES_ONLY",
+    "observed": "Eight cues with Vietnamese caption, source date, labelled original schematic; arrow in update scene; no Figure footage/marks in sampled frames."
+  },
+  "visual_provenance_prior_manifest": "libfile_26cb3b268fb08191b5ba235002f8b7fc",
+  "voice_provenance": {
+    "preset": "Anh Khôi",
+    "provider": "VieNeu-TTS-v3-Turbo",
+    "source_manifest": "libfile_26cb3b268fb08191b5ba235002f8b7fc",
+    "commercial_rights_source": "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo#-usage-rights--licensing-faq",
+    "commercial_rights_checked": "Model card allows commercial use of bundled presets/generated audio; no extra fee."
+  },
+  "asr": {
+    "run": 53232942410,
+    "job": 164850020253,
+    "model": "Systran/faster-whisper-small",
+    "cues": [
+      {
+        "start": 0,
+        "end": 3.5,
+        "expected": "Bốn trăm robot cùng tập một việc.",
+        "cue": 1,
+        "recognized": "400 robots cùng tập một việc.",
+        "similarity": 1
+      },
+      {
+        "start": 3.5,
+        "end": 7.5,
+        "expected": "Tất cả làm việc tại cùng một nơi.",
+        "cue": 2,
+        "recognized": "Tất cả làm việc tại cùng một nơi.",
+        "similarity": 1
+      },
+      {
+        "start": 7.5,
+        "end": 12.5,
+        "expected": "Theo Figure, khoảng năm phút một lần, đội robot gửi dữ liệu về một nơi.",
+        "cue": 3,
+        "recognized": "theo figure khoảng 5 phút một lần, đội robot gửi dữ liệu về một nơi.",
+        "similarity": 1
+      },
+      {
+        "start": 12.5,
+        "end": 16.5,
+        "expected": "Họ lưu cả lần làm đúng và lần làm sai.",
+        "cue": 4,
+        "recognized": "họ lưu cả lần làm đúng và lần làm sai.",
+        "similarity": 1
+      },
+      {
+        "start": 16.5,
+        "end": 20.5,
+        "expected": "Từ kết quả đó, họ tìm cách làm tốt hơn.",
+        "cue": 5,
+        "recognized": "Từ kết quả đó, họ tìm cách làm tốt hơn.",
+        "similarity": 1
+      },
+      {
+        "start": 20.5,
+        "end": 24.5,
+        "expected": "Đội robot nhận hướng dẫn mới.",
+        "cue": 6,
+        "recognized": "Đội robot nhận hướng dẫn mới.",
+        "similarity": 1
+      },
+      {
+        "start": 24.5,
+        "end": 28.5,
+        "expected": "Mỗi nhóm có một cách làm riêng.",
+        "cue": 7,
+        "recognized": "Mỗi nhóm có một cách làm riêng.",
+        "similarity": 1
+      },
+      {
+        "start": 28.5,
+        "end": 32.5,
+        "expected": "Hãng chưa công bố kết quả tại nhà.",
+        "cue": 8,
+        "recognized": "Hãng chưa công bố kết quả tại nhà.",
+        "similarity": 1
+      }
+    ]
+  },
+  "buffer_audit": 53232577460,
+  "human_audition": false,
+  "approved_for_buffer": false,
+  "approved_for_publication": false,
+  "blocks": [
+    "Existing reviewed MX ledger requires final listening and independent review signoffs. No claim of listening or approval.",
+    "Need final full visual/audio review and precise caption narrowing The Loop home claim before mutation. Recheck Buffer at release time."
+  ]
+}
