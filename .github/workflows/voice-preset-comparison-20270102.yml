@@ -1,0 +1,51 @@
+name: Compare official Northern voice presets - review only
+on:
+  push:
+    branches: ['review/voice-preset-comparison-20270102']
+    paths: ['tools/compare_voice_presets_20270102.py','.github/workflows/voice-preset-comparison-20270102.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: voice-preset-comparison-20270102
+  cancel-in-progress: false
+jobs:
+  compare:
+    if: github.ref == 'refs/heads/review/voice-preset-comparison-20270102'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      ORT_DISABLE_TELEMETRY: '1'
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install pinned free voice software and ASR
+        run: |
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update && sudo apt-get install --yes ffmpeg; fi
+          python -m pip install 'vieneu==3.7.1' 'tokenizers==0.23.3' 'faster-whisper==1.2.1' numpy
+          python -m pip check
+      - name: List actual preset IDs and synthesize sample WAVs; independent ASR
+        run: python -u tools/compare_voice_presets_20270102.py
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: voice-preset-comparison-20270102
+          path: voice-samples/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Archive samples and evidence; no publishing or approval
+        run: |
+          test "$(git ls-remote origin "$GITHUB_REF" | cut -f1)" = "$GITHUB_SHA"
+          test -s voice-samples/comparison.json
+          mkdir -p review/VOICE-PRESETS-20270102
+          cp -R voice-samples/. review/VOICE-PRESETS-20270102/
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add review/VOICE-PRESETS-20270102/
+          git commit -m 'Archive real TTS preset samples and automated comparison, no approval'
+          git push origin HEAD:"$GITHUB_REF"
