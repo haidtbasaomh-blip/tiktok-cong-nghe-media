@@ -7,13 +7,38 @@
     "prior_permalink": "https://www.tiktok.com/@pcgiatot.vn/video/7720365319734316308",
     "audit_run": 53256732408,
     "render_run": 53257923609,
-    "approved_for_publication": false
+    "approved_for_publication": false,
+    "render_result": {
+      "status": "FAIL",
+      "code": "LF006_ASR_HOLD",
+      "sha256": "3b5f7780ba3d8d967351f13a698e4a1f43dd17bd53dedb6a12ceb8847e11769c",
+      "decode": "PASS",
+      "scene_scores": [
+        0.6923,
+        0.8333,
+        0.9091,
+        0.9167
+      ],
+      "reason": "Duplicate topic already published; no retry or release"
+    }
   },
   "candidate": {
     "id": "LF007",
     "topic": "Fictional print settings: two copies versus twenty",
-    "status": "RENDER_AND_QA_ONLY",
+    "status": "HOLD_AFTER_ONE_RETAKE",
     "prior_topic_review": "Checked CN001-CN015 and 18 out-of-legacy published titles; no matching print-count topic, one blank legacy-external title remains unknown. Fresh full Buffer dedupe required before any release.",
-    "approved_for_publication": false
+    "approved_for_publication": false,
+    "first_run": 53258062634,
+    "retake_run": 53258329973,
+    "final_hash": "b9898f0f38c1f7082c6811e266e26abcb202e9c72a3781b5222219de6631f079",
+    "decode": "PASS",
+    "captions": "PASS",
+    "asr_scene_scores": [
+      0.8,
+      1,
+      0.9,
+      0.9091
+    ],
+    "blocker": "LF007_ASR_HOLD; first cue Cần -> Tấn, numeric notation 20 equivalent but lexical error remains unverified; no second retry"
   }
 }
