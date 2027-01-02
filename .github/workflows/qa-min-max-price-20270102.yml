@@ -1,0 +1,69 @@
+name: Native Calc MIN MAX video evidence (no publish)
+on:
+  push:
+    branches: ['review/calc-min-max-price-20270102']
+    paths: ['tools/capture_min_max_price.py', 'tools/render_min_max_price.py', '.github/workflows/qa-min-max-price-20270102.yml']
+permissions:
+  contents: read
+jobs:
+  native_capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Install disposable native Calc desktop
+        run: |
+          sudo apt-get -o Acquire::Retries=2 update
+          sudo apt-get -o Acquire::Retries=2 install --yes --no-install-recommends libreoffice-calc python3-uno xvfb xauth xdotool xclip openbox wmctrl fonts-dejavu-core ffmpeg
+      - name: Capture real MIN MAX differences and recalculation on fictional workbook
+        run: |
+          /usr/bin/python3 -m py_compile tools/capture_min_max_price.py
+          xvfb-run -a -s '-screen 0 1280x900x24 -nolisten tcp' /usr/bin/python3 -u tools/capture_min_max_price.py
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: min-max-price-native-capture
+          path: min-max-price-native-capture/
+          if-no-files-found: warn
+          retention-days: 7
+  final_video_review:
+    needs: native_capture
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      OMP_NUM_THREADS: '4'
+      OPENBLAS_NUM_THREADS: '2'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      ORT_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v7
+        with:
+          name: min-max-price-native-capture
+          path: min-max-price-native-capture
+      - name: Install approved local TTS and ASR tools
+        run: |
+          sudo apt-get -o Acquire::Retries=2 update
+          sudo apt-get -o Acquire::Retries=2 install --yes --no-install-recommends ffmpeg fonts-dejavu-core
+          python -m pip install 'vieneu==3.7.1' 'faster-whisper==1.2.1' 'tokenizers==0.23.3' numpy Pillow
+          python -m pip check
+      - name: Render exact final MP4 and verify full per-cue ASR
+        env:
+          PYTHONPATH: tools
+        run: |
+          python -m py_compile tools/render_min_max_price.py
+          python -u tools/render_min_max_price.py
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: min-max-price-review
+          path: min-max-price-review/
+          if-no-files-found: warn
+          retention-days: 7
